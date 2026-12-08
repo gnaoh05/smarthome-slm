@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.vscode/
+.idea/
+Thumbs.db
+*.log
+data/*.jsonl
+data/*.csv
+data/*.wav
+data/*.mp3
+*.gguf
+*.bin
+*.pt
+*.onnx
