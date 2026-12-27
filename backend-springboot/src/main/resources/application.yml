@@ -21,10 +21,6 @@ ollama:
   retry-temperature: 0.2
   retry-num-predict: 420
 
-slm:
-  guardrails:
-    enabled: true
-
 whisper:
   python-path: 'D:\smarthome-slm\.venv\Scripts\python.exe'
   script-path: 'D:\smarthome-slm\server\transcribe.py'

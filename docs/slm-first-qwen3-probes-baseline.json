@@ -1,0 +1,501 @@
+{
+  "model": "qwen3-smarthome:latest",
+  "system_prompt_source": "pre-refactor SlmInferenceService.SYSTEM_PROMPT + current allowlist suffix",
+  "schema_source": "pre-refactor dynamic outputSchema",
+  "captured_at": "2026-12-27T13:23:16.000Z",
+  "cases": [
+    {
+      "id": "heat_ac_off",
+      "input": {
+        "time": "20:30",
+        "location": "phòng ngủ",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng ngủ: sáng trắng",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Nóng quá",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"dieu_chinh_tien_nghi\", \"reason\": \"Người dùng nói cảm thấy nóng, nhưng không có thiết bị nào đang bật để điều chỉnh nhiệt độ.\", \"smarthome_suggestion\": \"Giữ đèn phòng ngủ ở chế độ sáng trắng, không bật điều hòa vì chưa có yêu cầu.\", \"user_state\": \"kho_chiu_moi_truong\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 115,
+      "eval_duration_ns": 2083300000,
+      "total_duration_ns": 13183063400
+    },
+    {
+      "id": "heat_ac_on",
+      "input": {
+        "time": "20:30",
+        "location": "phòng ngủ",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng ngủ: sáng trắng",
+          "điều hòa bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Nóng quá",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"dieu_chinh_tien_nghi\", \"reason\": \"Người dùng nói cảm thấy nóng, nhưng không có yêu cầu cụ thể thiết bị nào nên không thực hiện hành động.\", \"smarthome_suggestion\": \"Giảm nhiệt độ điều hòa để hạ nhiệt độ phòng ngủ.\", \"user_state\": \"kho_chiu_moi_truong\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 111,
+      "eval_duration_ns": 1844665000,
+      "total_duration_ns": 2428121600
+    },
+    {
+      "id": "early_meeting",
+      "input": {
+        "time": "23:20",
+        "location": "phòng ngủ",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng ngủ: sáng trắng",
+          "điều hòa bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Mai 6 giờ phải dậy họp sớm rồi",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\":[],\"arousal_valence\":{\"arousal\":\"trung bình\",\"valence\":\"trung tính\"},\"context_label\":\"thuc_day_khoi_dau\",\"reason\":\"Người dùng vừa ngủ dậy và bắt đầu họp, giọng nói bình thường, không có yêu cầu tắt thiết bị nào.\", \"smarthome_suggestion\":\"Giữ đèn phòng ngủ ở chế độ sáng trắng, điều hòa bật và rèm đang mở cho thoáng sáng, không thay đổi thiết bị.\", \"user_state\":\"binh_thuong\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 112,
+      "eval_duration_ns": 1869274000,
+      "total_duration_ns": 2539065700
+    },
+    {
+      "id": "im_ok_neutral_voice",
+      "input": {
+        "time": "20:30",
+        "location": "phòng ngủ",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng ngủ: sáng trắng",
+          "điều hòa bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Tôi ổn mà",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\":[],\"arousal_valence\":{\"arousal\":\"trung bình\",\"valence\":\"trung tính\"},\"context_label\":\"thieu_thong_tin\",\"reason\":\"Câu nói ngắn gọn và trung tính, không thể xác định nhu cầu cụ thể; không có thiết bị nào bị tắt hoặc phản hồi thiết bị nào.\",\"smarthome_suggestion\":\"Giữ nguyên đèn phòng ngủ: sáng trắng, điều hòa bật và rèm đang mở; không thay đổi thiết bị theo yêu cầu.\",\"user_state\":\"thieu_thong_tin\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 120,
+      "eval_duration_ns": 2037222000,
+      "total_duration_ns": 2703958100
+    },
+    {
+      "id": "im_ok_low_energy_sigh",
+      "input": {
+        "time": "20:30",
+        "location": "phòng ngủ",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng ngủ: sáng trắng",
+          "điều hòa bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Tôi ổn mà",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "nhỏ/yếu",
+          "speaking_rate": "chậm",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "thở dài"
+        }
+      },
+      "raw_json": "{\"actions\":[],\"arousal_valence\":{\"arousal\":\"trung bình\",\"valence\":\"trung tính\"},\"context_label\":\"thieu_thong_tin\",\"reason\":\"Câu nói ngắn gọn và tự trấn an, không thể xác định nhu cầu cụ thể; âm sắc trong rõ, nhịp chậm và tiếng thở dài cho thấy người dùng đang nghỉ ngơi nhẹ nhàng.\",\"smarthome_suggestion\":\"Giữ nguyên ánh sáng trắng, điều hòa bật và rèm đang mở; không thay đổi thiết bị khi chưa có yêu cầu rõ ràng.\",\"user_state\":\"binh_thuong\",\"guardrail_notes\":[]}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 136,
+      "eval_duration_ns": 2472934000,
+      "total_duration_ns": 2648532200
+    },
+    {
+      "id": "deadline_metaphor",
+      "input": {
+        "time": "20:30",
+        "location": "phòng làm việc",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng làm việc bật",
+          "đèn bàn làm việc bật",
+          "máy tính/màn hình bật",
+          "điều hòa bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng làm việc",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "deskLight",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "computer",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "curtain",
+            "state": "on"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Cháy deadline rồi, mệt quá",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"tiêu cực\"}, \"context_label\": \"su_co_an_toan\", \"reason\": \"Người dùng đang căng thẳng do áp lực công việc và nhắc đến nguy cơ cháy nổ, nhưng câu nói ngắn không có chi tiết thiết bị cụ thể.\", \"smarthome_suggestion\": \"Giữ nguyên đèn phòng làm việc và điều hòa, không bật thêm thiết bị điện nếu không có sự cố.\", \"user_state\": \"buc_boi_cang_thang\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 126,
+      "eval_duration_ns": 2154759000,
+      "total_duration_ns": 2914651900
+    },
+    {
+      "id": "negated_guest_light_off",
+      "input": {
+        "time": "20:30",
+        "location": "phòng khách",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng khách: sáng trắng",
+          "điều hòa bật",
+          "tivi/loa đang bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng khách",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng khách",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng khách",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "media",
+            "state": "on"
+          },
+          {
+            "room": "phòng khách",
+            "device": "curtain",
+            "state": "on"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Đừng tắt đèn phòng khách",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"dieu_khien_truc_tiep\", \"reason\": \"Người dùng yêu cầu giữ nguyên trạng thái đèn phòng khách, không có lệnh cụ thể để thay đổi.\", \"smarthome_suggestion\": \"Giữ nguyên đèn phòng khách ở chế độ sáng trắng, điều hòa bật và tivi/loa đang bật.\", \"user_state\": \"binh_thuong\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 117,
+      "eval_duration_ns": 1950029000,
+      "total_duration_ns": 2628790600
+    },
+    {
+      "id": "explicit_bedroom_light_off",
+      "input": {
+        "time": "20:30",
+        "location": "phòng ngủ",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng ngủ: sáng trắng",
+          "điều hòa bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Tắt đèn phòng ngủ",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"thuc_day_khoi_dau\", \"reason\": \"Người dùng ra lệnh tắt đèn phòng ngủ, phù hợp với trạng thái thức dậy và nhu cầu chuyển sang ánh sáng dịu.\", \"smarthome_suggestion\": \"Giữ đèn phòng ngủ ở chế độ sáng trắng, tắt đèn khi rời phòng và giữ điều hòa bật.\", \"user_state\": \"binh_thuong\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 118,
+      "eval_duration_ns": 1966496000,
+      "total_duration_ns": 2640632300
+    }
+  ]
+}

@@ -145,7 +145,6 @@ const ACOUSTIC_LABELS = [
   ["non_verbal", "Phi ngôn ngữ"],
 ];
 
-const CHILD_HEAT_MSG = "[An toàn] Từ chối bật thiết bị sinh nhiệt vì trẻ nhỏ đang ở một mình.";
 const FALLBACK_SERVER_IP = "192.168.1.11";
 const RECORD_OPTIONS = { ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true };
 
@@ -285,10 +284,6 @@ function getOption(device, id) {
   return device.options.find((o) => o.id === id);
 }
 
-function hasDevice(room, key) {
-  return ROOM_DEVICES[room].some((d) => d.key === key);
-}
-
 function getActiveDevices(home, room) {
   const entries = ROOM_DEVICES[room]
     .map((device) => getOption(device, home[room][device.key])?.value)
@@ -296,8 +291,10 @@ function getActiveDevices(home, room) {
   return entries.length > 0 ? entries : ["không có thiết bị bật"];
 }
 
-function getDeviceStates(home, room) {
-  return ROOM_DEVICES[room].map((device) => ({ room, device: device.key, state: home[room][device.key] }));
+function getDeviceStates(home, room = null) {
+  const rooms = room ? [room] : Object.keys(ROOM_DEVICES);
+  return rooms.flatMap((targetRoom) => ROOM_DEVICES[targetRoom]
+    .map((device) => ({ room: targetRoom, device: device.key, state: home[targetRoom][device.key] })));
 }
 
 function getDeviceStateSummary(home, room) {
@@ -310,766 +307,6 @@ function getEnvironmentSound(home, room) {
   if (on("media")) return "tiếng tivi/nhạc nền";
   if (on("hood") || on("vent") || on("fan")) return "tiếng quạt/máy móc";
   return "yên tĩnh";
-}
-
-// =====================================================================
-// NHẬN DIỆN LỆNH NÓI: động từ + (từ đệm) + danh từ thiết bị
-// =====================================================================
-function tokenizeWithBreaks(text) {
-  return (text || "")
-    .toLowerCase()
-    .normalize("NFC")
-    .replace(/hoà/g, "hòa")
-    .replace(/(^|[\s,.!?;…])(?:tác|thắt|tắc)(?=\s+(?:đèn|điều hòa|điều hoà|máy lạnh|quạt|tivi|ti vi|loa|rèm|dèm|cửa|bếp|bình nóng))/g, "$1tắt")
-    .replace(/(^|[\s,.!?;…])đh(?=$|[\s,.!?;…])/g, "$1điều hòa")
-    // Preserve sentence/clause boundaries so negation cannot leak into a later command.
-    .replace(/[.,!?;…]+/g, " | ")
-    .replace(/[:"'()\-–]+/g, " ")
-    .split(/\s+/)
-    .filter(Boolean);
-}
-
-const tokenize = tokenizeWithBreaks;
-
-const FILLERS = new Set([
-  "giúp", "giùm", "dùm", "hộ", "cái", "chiếc", "cho", "tôi", "mình", "em", "anh", "chị", "con", "bà", "ông",
-  "với", "đi", "nhé", "nha", "nhá", "luôn", "lên", "xuống", "ra", "lại", "hết", "cả", "thử", "chút", "một",
-  "phát", "ngay", "đã", "hãy", "vui", "lòng", "làm", "ơn", "sang",
-  "các", "mọi", "toàn", "bộ", "những", "bớt", "ở", "trong", "ngoài", "tại", "bên", "của",
-  "đang", "này", "đó", "kia", "mấy", "vừa", "xong", "công", "tắc",
-]);
-const CONNECTORS = new Set(["và", "với", "rồi", "cùng", "luôn", "cả"]);
-const NEGATORS = new Set(["đừng", "không", "chưa", "chớ", "khỏi", "chẳng", "tránh"]);
-const CLAUSE_BREAKS = new Set(["nhưng", "mà", "còn", "rồi", "thì"]);
-const NEGATION_LOOKBACK = 5;
-const ALL_PHRASES = [["tất", "cả"], ["toàn", "bộ"], ["hết"]];
-const MAX_GAP = 5;
-
-function isNegated(tokens, i) {
-  for (let k = i - 1; k >= 0 && k >= i - NEGATION_LOOKBACK; k--) {
-    const w = tokens[k];
-    if (w === "|") return false;
-    if (NEGATORS.has(w) && !(w === "không" && tokens[k + 1] === "khí")) return true;
-    if (CLAUSE_BREAKS.has(w) && !(w === "mà" && tokens[k - 1] === "có")) return false;
-  }
-  return false;
-}
-
-const VERB_KIND = {
-  "bật": "on", "mở": "open", "vén": "open",
-  "tắt": "off", "ngắt": "off", "dừng": "off", "ngừng": "off", "ngưng": "off", "hủy": "off",
-  "đóng": "close", "kéo": "pull", "khóa": "lock",
-  "giảm": "down", "dịu": "down", "hạ": "down", "tăng": "up", "nâng": "up",
-  "đun": "heat", "xem": "watch",
-};
-
-// device = "__ALL__": tắt toàn bộ thiết bị trong phòng (trừ khóa cửa)
-// device = null: thiết bị nhà chưa hỗ trợ
-const NOUNS = [
-  { p: "thiết bị", device: "__ALL__", only: ["off"] },
-  { p: "đồ điện", device: "__ALL__", only: ["off"] },
-  { p: "mọi thứ", device: "__ALL__", only: ["off"] },
-  { p: "tất cả", device: "__ALL__", only: ["off"] },
-  { p: "đèn bàn ăn", device: "tableLight" },
-  { p: "đèn bàn làm việc", device: "deskLight" },
-  { p: "đèn bàn", device: "deskLight" },
-  { p: "đèn ngủ", device: "light", variant: "dim" },
-  { p: "đèn phòng khách", device: "light", room: "phòng khách" },
-  { p: "đèn phòng ngủ", device: "light", room: "phòng ngủ" },
-  { p: "đèn phòng làm việc", device: "light", room: "phòng làm việc" },
-  { p: "đèn phòng vệ sinh", device: "light", room: "phòng vệ sinh" },
-  { p: "đèn nhà vệ sinh", device: "light", room: "phòng vệ sinh" },
-  { p: "đèn phòng tắm", device: "light", room: "phòng vệ sinh" },
-  { p: "đèn nhà tắm", device: "light", room: "phòng vệ sinh" },
-  { p: "đèn vệ sinh", device: "light", room: "phòng vệ sinh" },
-  { p: "đèn nhà bếp", device: "light", room: "phòng bếp" },
-  { p: "đèn bếp", device: "light", room: "phòng bếp" },
-  { p: "đèn sảnh", device: "light", room: "cửa nhà" },
-  { p: "đèn", device: "light" },
-  { p: "điện thoại", device: null },
-  { p: "điện", device: "light" },
-  { p: "máy điều hòa", device: "ac" },
-  { p: "điều hòa", device: "ac" },
-  { p: "nhiệt độ", device: "ac" },
-  { p: "máy lạnh", device: "ac" },
-  { p: "quạt hút mùi", device: "hood" },
-  { p: "hút mùi", device: "hood" },
-  // Quạt thông gió & các cách gọi trong phòng vệ sinh
-  { p: "quạt thông gió phòng vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt thông gió nhà vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt phong gió", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt thông gió phòng tắm", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt thông gió nhà tắm", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt thông gió vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt hút mùi phòng vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt hút mùi nhà vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt hút phòng vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt hút nhà vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt hút phòng tắm", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt hút nhà tắm", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt hút vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt phòng vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt phòng tắm", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt nhà tắm", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt nhà vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt nvs", device: "vent", room: "phòng vệ sinh" },
-  { p: "thông gió phòng vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "thông gió nhà vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "thông gió vệ sinh", device: "vent", room: "phòng vệ sinh" },
-  { p: "quạt thông gió", device: "vent" },
-  { p: "quạt thông hơi", device: "vent" },
-  { p: "quạt hút gió", device: "vent" },
-  { p: "hút gió", device: "vent" },
-  { p: "quạt hút", device: "hood" },
-  { p: "thông gió", device: "vent" },
-  { p: "quạt", device: "fan" },
-  { p: "rèm cửa", device: "curtain" },
-  { p: "màn cửa", device: "curtain" },
-  { p: "rèm", device: "curtain" },
-  { p: "dèm", device: "curtain" },
-  { p: "ti vi", device: "media" },
-  { p: "tivi", device: "media" },
-  { p: "tv", device: "media" },
-  { p: "loa", device: "media" },
-  { p: "nhạc", device: "media" },
-  { p: "phim", device: "media" },
-  { p: "máy tính", device: "computer" },
-  { p: "màn hình", device: "computer" },
-  { p: "laptop", device: "computer" },
-  { p: "bếp từ", device: "stove" },
-  { p: "bếp", device: "stove" },
-  { p: "ấm đun nước", device: "stove" },
-  { p: "ấm nước", device: "stove" },
-  { p: "ấm", device: "stove" },
-  { p: "nước", device: "stove", only: ["heat"] },
-  { p: "bình nóng lạnh", device: "heater" },
-  { p: "bình nước nóng", device: "heater" },
-  { p: "nóng lạnh", device: "heater" },
-  { p: "máy nước nóng", device: "heater" },
-  { p: "bình nóng lanh", device: "heater" },
-  { p: "cửa ra vào", device: "door" },
-  { p: "cửa chính", device: "door" },
-  { p: "cửa nhà", device: "door" },
-  { p: "khóa cửa", device: "door" },
-  { p: "khóa", device: "door" },
-  { p: "cửa", device: "door" },
-  { p: "cửa sổ", device: null },
-  { p: "cửa phòng", device: null },
-  { p: "tủ lạnh", device: null },
-  { p: "máy giặt", device: null },
-  { p: "máy lọc không khí", device: null },
-  { p: "robot hút bụi", device: null },
-]
-  .map((n) => ({ ...n, words: n.p.split(" ") }))
-  .sort((a, b) => b.words.length - a.words.length);
-
-const HOME_ROOMS = {
-  light: ["phòng khách", "phòng ngủ", "phòng làm việc"],
-  deskLight: ["phòng làm việc"],
-  tableLight: ["phòng bếp"],
-  stove: ["phòng bếp"],
-  hood: ["phòng bếp"],
-  heater: ["phòng vệ sinh"],
-  vent: ["phòng vệ sinh"],
-  computer: ["phòng làm việc", "phòng ngủ"],
-  door: ["cửa nhà"],
-  media: ["phòng khách", "phòng ngủ"],
-  ac: ["phòng khách", "phòng ngủ", "phòng làm việc"],
-  fan: ["phòng khách", "phòng ngủ", "phòng làm việc", "phòng bếp"],
-  curtain: ["phòng khách", "phòng ngủ", "phòng làm việc"],
-};
-
-function resolveRoom(key, room) {
-  if (hasDevice(room, key)) return room;
-  return (HOME_ROOMS[key] || []).find((r) => hasDevice(r, key)) || null;
-}
-
-function matchWords(tokens, i, words) {
-  return words.every((w, k) => tokens[i + k] === w);
-}
-
-function nounAt(tokens, j, kind) {
-  return NOUNS.find((n) => matchWords(tokens, j, n.words) && (!n.only || n.only.includes(kind)));
-}
-
-function parseActions(tokens, relaxed) {
-  const maxGap = relaxed ? 8 : MAX_GAP;
-  const actions = [];
-  const used = new Set();
-  for (let i = 0; i < tokens.length; i++) {
-    const kind = VERB_KIND[tokens[i]];
-    if (!kind || used.has(i)) continue;
-    if (isNegated(tokens, i)) continue;
-
-    let j = i + 1;
-    let gap = 0;
-    let sawAll = false;
-    while (j < tokens.length && gap <= maxGap) {
-      const all = kind === "off" ? ALL_PHRASES.find((w) => matchWords(tokens, j, w)) : null;
-      if (all) {
-        sawAll = true;
-        let k = j + all.length;
-        while (k < tokens.length && (FILLERS.has(tokens[k]) || CONNECTORS.has(tokens[k]))) k++;
-        if (nounAt(tokens, k, kind)) {
-          gap++;
-        } else {
-          actions.push({ kind, all: true });
-          gap = 0;
-        }
-        j += all.length;
-        continue;
-      }
-      const noun = nounAt(tokens, j, kind);
-      if (noun) {
-        const end = j + noun.words.length;
-        // "tắt hết điện" / "tắt toàn bộ điện" -> tắt toàn bộ thiết bị điện trong phòng
-        if (kind === "off" && (noun.device === "__ALL__" || (sawAll && noun.device === "light" && noun.p === "điện"))) {
-          actions.push({ kind, all: true });
-        } else {
-          actions.push({ kind, entry: noun, after: tokens.slice(end, end + 2), at: j });
-        }
-        for (let m = j; m < end; m++) used.add(m);
-        j = end;
-        gap = 0;
-        sawAll = false;
-        if (noun.p === "nhiệt độ") {
-          let k = j;
-          while (k < tokens.length && FILLERS.has(tokens[k])) k++;
-          const next = nounAt(tokens, k, kind);
-          if (next && next.device === "ac") j = k + next.words.length;
-        }
-        continue;
-      }
-      if (VERB_KIND[tokens[j]]) break;
-      if (relaxed || FILLERS.has(tokens[j]) || CONNECTORS.has(tokens[j])) {
-        gap++;
-        j++;
-        continue;
-      }
-      break;
-    }
-  }
-  return actions;
-}
-
-function parseIndirectOffActions(tokens) {
-  const actions = [];
-  for (let i = 0; i < tokens.length; i++) {
-    const entry = nounAt(tokens, i, "off");
-    if (!entry || !entry.device) continue;
-    let start = i - 1;
-    while (start >= 0 && i - start <= 5 && tokens[start] !== "|") start--;
-    const before = tokens.slice(start + 1, i).join(" ");
-    const impliedOff = /(?:^| )(?:không cần|không dùng|không muốn bật|không muốn dùng)(?: |$)/.test(before);
-    if (impliedOff) {
-      actions.push({ kind: "off", entry, after: [], at: i });
-      i += entry.words.length - 1;
-    }
-  }
-  return actions;
-}
-
-function effectOf(kind, entry, after) {
-  const d = entry.device;
-  if (d === "__ALL__") return kind === "off" ? ["off"] : null;
-  const light = entry.variant === "dim" ? ["night", "warm"] : ["white", "on"];
-  if (entry.p === "nhiệt độ") {
-    if (kind === "down" || kind === "on" || kind === "open") return ["on"];
-    if (kind === "off") return ["off"];
-    return null;
-  }
-  switch (kind) {
-    case "on": return d === "door" ? null : d === "light" ? light : ["on"];
-    case "open": return d === "door" ? ["unlocked"] : d === "light" ? light : ["on"];
-    case "off": return d === "door" ? null : ["off"];
-    // Hỗ trợ cả cách nói "đóng điều hòa / đóng quạt / đóng đèn"
-    case "close": return d === "curtain" ? ["off"] : d === "door" ? ["locked"] : d ? ["off"] : null;
-    case "pull": return d === "curtain" ? (after.some((w) => w === "ra" || w === "sang") ? ["on"] : ["off"]) : null;
-    case "lock": return d === "door" ? ["locked"] : null;
-    case "down": return d === "light" ? ["night", "warm"] : d === "ac" ? ["on"] : null;
-    case "up": return d === "light" ? ["white", "on"] : d === "ac" || d === "fan" ? ["on"] : null;
-    case "heat": return d === "stove" ? ["on"] : null;
-    case "watch": return d === "media" ? ["on"] : null;
-    default: return null;
-  }
-}
-
-function has(flat, ...phrases) {
-  return phrases.some((p) => flat.includes(` ${p} `));
-}
-
-function deviceKeyFor(entry, targetRoom) {
-  if (
-    entry.device === "deskLight" &&
-    entry.p === "đèn bàn" &&
-    !hasDevice(targetRoom, "deskLight") &&
-    hasDevice(targetRoom, "tableLight")
-  ) {
-    return "tableLight";
-  }
-  // Nói chung chung "quạt" khi đang ở phòng vệ sinh -> ánh xạ sang quạt thông gió ("vent")
-  if (
-    entry.device === "fan" &&
-    !hasDevice(targetRoom, "fan") &&
-    hasDevice(targetRoom, "vent")
-  ) {
-    return "vent";
-  }
-  if (entry.device === "hood" && !hasDevice(targetRoom, "hood") && hasDevice(targetRoom, "vent")) {
-    return "vent";
-  }
-  return entry.device;
-}
-
-const ROOM_MENTIONS = [
-  ...LOCATIONS.map((l) => ({ p: l.value, room: l.value })),
-  { p: "nhà bếp", room: "phòng bếp" },
-  { p: "bếp", room: "phòng bếp" },
-  { p: "nhà vệ sinh", room: "phòng vệ sinh" },
-  { p: "phòng tắm", room: "phòng vệ sinh" },
-  { p: "nhà tắm", room: "phòng vệ sinh" },
-  { p: "nvs", room: "phòng vệ sinh" },
-  { p: "wc", room: "phòng vệ sinh" },
-  { p: "toilet", room: "phòng vệ sinh" },
-  { p: "đi vệ sinh", room: "phòng vệ sinh" },
-  { p: "rửa mặt", room: "phòng vệ sinh" },
-  { p: "đánh răng", room: "phòng vệ sinh" },
-  { p: "tắm", room: "phòng vệ sinh" },
-]
-  .map((m) => ({ ...m, words: m.p.split(" ") }))
-  .sort((a, b) => b.words.length - a.words.length);
-
-function findRoomMentions(tokens) {
-  const found = [];
-  for (let i = 0; i < tokens.length; i++) {
-    const m = ROOM_MENTIONS.find((r) => matchWords(tokens, i, r.words));
-    if (m) {
-      found.push({ room: m.room, start: i, end: i + m.words.length });
-      i += m.words.length - 1;
-    }
-  }
-  return found;
-}
-
-const FEELING_NEGATORS = new Set(["không", "chẳng", "chưa"]);
-
-function hasUnnegated(tokens, phrases) {
-  for (const p of phrases) {
-    const words = p.split(" ");
-    for (let i = 0; i + words.length <= tokens.length; i++) {
-      if (!matchWords(tokens, i, words)) continue;
-      let clauseStart = i;
-      for (let k = i - 1; k >= 0; k--) {
-        if (tokens[k] === "|") break;
-        if (["nhưng", "mà", "còn", "thì"].includes(tokens[k]) && !(tokens[k] === "mà" && tokens[k - 1] === "có")) break;
-        clauseStart = k;
-      }
-      const before = tokens.slice(Math.max(clauseStart, i - 3), i);
-      const dauIdx = before.indexOf("đâu");
-      const negated =
-        before.some((w) => FEELING_NEGATORS.has(w) || w === "đừng" || w === "chớ" || w === "khỏi") ||
-        (dauIdx !== -1 && before[dauIdx + 1] === "có");
-      if (!negated) return true;
-    }
-  }
-  return false;
-}
-
-function hasNegated(tokens, phrases) {
-  return phrases.some((phrase) => {
-    const words = phrase.split(" ");
-    for (let i = 0; i + words.length <= tokens.length; i++) {
-      if (matchWords(tokens, i, words) && isNegated(tokens, i)) return true;
-    }
-    return false;
-  });
-}
-
-// Đổi chuỗi rò rỉ "Bật đèn phòng khách: tắt" -> "tắt đèn phòng khách" để thực thi đúng chiều
-function normalizeSuggestionForActions(text) {
-  return (text || "")
-    .replace(/nhà bếp/gi, "phòng bếp")
-    .replace(/(nhà vệ sinh|phòng tắm|nhà tắm)/gi, "phòng vệ sinh")
-    .replace(/(^|[\s,.;!?…])(?:nvs|wc|toilet)(?=$|[\s,.;!?…])/giu, "$1phòng vệ sinh")
-    .replace(/(^|[,.;\s])(bật|mở)\s+([^:,.]+?):\s*tắt(?=[,.;\s]|$)/gi, "$1tắt $3")
-    .replace(/(^|[,.;\s])(bật|mở)\s+([^:,.]+?):\s*(sáng|bật|mở)(?=[,.;\s]|$)/gi, "$1$2 $3");
-}
-
-// =====================================================================
-// TỰ ĐỘNG HÓA (mô phỏng)
-// =====================================================================
-function planAutomation(home, room, presence, result, spokenText, options = {}) {
-  const next = { ...home };
-  const directChanges = [];
-  const slmChanges = [];
-  const guardrailChanges = [];
-  const commands = [];
-  const notes = [...(result?.guardrail_notes || [])].map((line) => `[Guardrail] ${line}`);
-  const affectedRooms = new Set();
-  const lockedKeys = new Set(options.lockedKeys || []);
-  let alert = notes.find((line) => /trẻ nhỏ|khẩn cấp|té ngã|cấp cứu|mở cửa/i.test(line)) || null;
-  const tokens = tokenizeWithBreaks(spokenText);
-  const flat = ` ${tokens.join(" ")} `;
-  const roomMentions = findRoomMentions(tokens);
-  const directActions = parseActions(tokens, false).concat(parseIndirectOffActions(tokens));
-  const directKey = (targetRoom, key) => `${targetRoom}/${key}`;
-  const normalized = (spokenText || "").normalize("NFC").toLowerCase().replace(/hoà/g, "hòa");
-  const statusQuestion = /\?\s*$/.test(spokenText || "") && ["chưa", "không", "có", "đang"].some((word) => tokens.includes(word));
-  const negatedHot = has(flat, "không nóng", "không thấy nóng", "không cảm thấy nóng");
-  const metaphor = [
-    "cháy deadline", "cháy giáo án", "nóng tính", "nóng ruột", "lạnh nhạt", "lạnh lùng",
-    "tắt tiếng", "tắt chuông", "mở lòng", "đóng phim", "bật cười", "bật khóc", "tắm nắng",
-    "ngủ quên", "ngắt điện",
-  ].some((phrase) => normalized.includes(phrase));
-  const userState = result?.user_state;
-  const childAlone = presence === CHILD_ALONE;
-  const elderAlone = presence === ELDER_ALONE;
-  const sleepyPhrases = ["buồn ngủ", "ngủ gật"];
-  const sleepyNegated = hasNegated(tokens, sleepyPhrases);
-  const sleepyContext = !sleepyNegated && (
-    userState === "buon_ngu_nham_mat" || result?.context_label === "nghi_ngoi_ngu_nghi" || hasUnnegated(tokens, sleepyPhrases)
-  );
-  const childFear = childAlone && hasUnnegated(tokens, ["bé sợ tối", "sợ tối", "con khóc", "giật mình khóc"]);
-  let blockedHeatCount = 0;
-  let guardrailAdjustedCount = 0;
-
-  function note(line) {
-    if (line && !notes.includes(line)) notes.push(line);
-  }
-
-  function supportedState(targetRoom, key, states) {
-    const options = ROOM_DEVICES[targetRoom]?.find((item) => item.key === key)?.options || [];
-    return states.find((state) => options.some((option) => option.id === state));
-  }
-
-  function set(key, state, targetRoom = room, source = "direct") {
-    const device = ROOM_DEVICES[targetRoom]?.find((item) => item.key === key);
-    if (source === "slm" && elderAlone && targetRoom === "phòng ngủ" && key === "light" && state === "off") {
-      state = "night";
-      guardrailAdjustedCount += 1;
-      note("[Guardrail] Giữ Đèn Ngủ Dịu cho người cao tuổi; không tắt tối om theo ngữ cảnh buồn ngủ.");
-    }
-    if (source === "slm" && childFear && key === "light" && state === "off") {
-      const requestedState = state;
-      state = device?.options.some((item) => item.id === "night") ? "night"
-        : device?.options.some((item) => item.id === "warm") ? "warm"
-          : device?.options.some((item) => item.id === "on") ? "on" : state;
-      if (state !== requestedState) guardrailAdjustedCount += 1;
-      note("[Guardrail] Giữ ánh sáng dịu cho trẻ nhỏ sợ tối/đang khóc.");
-    }
-    const option = device?.options.find((item) => item.id === state);
-    if (!device || !option) return false;
-    if (childAlone && (key === "stove" || key === "heater") && option.id === "on") {
-      blockedHeatCount += 1;
-      note("[Guardrail] Trẻ nhỏ ở một mình: đã chặn thiết bị sinh nhiệt.");
-      alert = CHILD_HEAT_MSG;
-      return true;
-    }
-    const commandKey = directKey(targetRoom, key);
-    if (source === "slm" && lockedKeys.has(commandKey)) {
-      note(`[Bỏ qua] ${ROOM_LABELS[targetRoom]} / ${device.name}: khóa theo lệnh trực tiếp.`);
-      return false;
-    }
-    if (source === "slm" && sleepyContext && targetRoom !== "phòng ngủ" &&
-        ((key === "curtain" && option.id === "off") || (key === "light" && option.id === "off"))) {
-      note(`[Guardrail] Không tắt đèn/rèm ngoài phòng ngủ theo ngữ cảnh buồn ngủ.`);
-      return false;
-    }
-    if (next[targetRoom][key] !== option.id) {
-      next[targetRoom] = { ...next[targetRoom], [key]: option.id };
-      const line = `[${ROOM_LABELS[targetRoom]}] ${device.name} → ${option.label}`;
-      (source === "slm" ? slmChanges : source === "guardrail" ? guardrailChanges : directChanges).push(line);
-      commands.push({ room: targetRoom, device: key, state: option.id });
-      if (targetRoom !== room) affectedRooms.add(targetRoom);
-    }
-    return true;
-  }
-
-  function setRoomOff(targetRoom, except = new Set(), source = "direct") {
-    for (const device of ROOM_DEVICES[targetRoom] || []) {
-      if (device.key === "door" || except.has(device.key)) continue;
-      if (source === "slm" && slmActionBlocked(targetRoom, device.key, "off")) continue;
-      set(device.key, "off", targetRoom, source);
-    }
-  }
-
-  function targetFor(action, mentions = roomMentions, sourceTokens = tokens) {
-    if (action.entry?.room) return action.entry.room;
-    for (let i = 0; i + 2 < sourceTokens.length; i++) {
-      if (sourceTokens[i] === "không" && sourceTokens[i + 1] === "phải") {
-        const correction = sourceTokens.indexOf("mà", i + 2);
-        if (correction >= 0) {
-          const correctedRoom = mentions.find((mention) => mention.start > correction);
-          if (correctedRoom) return correctedRoom.room;
-        }
-      }
-    }
-    const eligibleMentions = action.at === undefined
-      ? mentions
-      : (() => {
-          let start = action.at;
-          let end = action.at;
-          while (start > 0 && sourceTokens[start - 1] !== "|") start--;
-          while (end < sourceTokens.length && sourceTokens[end] !== "|") end++;
-          return mentions.filter((mention) => mention.end > start && mention.start < end);
-        })();
-    if (eligibleMentions.length === 1) return eligibleMentions[0].room;
-    if (action.at !== undefined && eligibleMentions.length > 1) {
-      const nearest = [...eligibleMentions].sort((a, b) => {
-        const distance = (mention) => mention.end <= action.at ? action.at - mention.end : mention.start >= action.at ? mention.start - action.at : 0;
-        return distance(a) - distance(b);
-      })[0];
-      return nearest?.room || room;
-    }
-    return room;
-  }
-
-  function isDirectDoorUnlock(action, targetRoom) {
-    return targetRoom === "cửa nhà" && action.entry?.device === "door" &&
-      effectOf(action.kind, action.entry, action.after)?.some((state) => ["open", "unlocked"].includes(state));
-  }
-
-  // Cứng ở app: chỉ các dấu hiệu nguy hiểm cụ thể, loại bỏ ẩn dụ như "cháy deadline".
-  const fire = !metaphor && hasUnnegated(tokens, ["cháy", "bốc khói", "khói bốc", "khói đen", "mùi gas", "rò rỉ gas", "khét", "chập điện"]);
-  const elderFall = elderAlone && hasUnnegated(tokens, ["bị ngã", "té ngã", "chóng mặt", "khó thở", "đau ngực", "ngất", "cứu với"]);
-  const kitchenMentioned = room === "phòng bếp" || roomMentions.some((mention) => mention.room === "phòng bếp") ||
-    hasUnnegated(tokens, ["bếp"]);
-  const childKitchenRisk = childAlone && kitchenMentioned && hasUnnegated(tokens, [
-    "lửa", "khói", "mùi gas", "rò rỉ gas", "khét", "nước sôi", "nghịch bếp", "đụng bếp", "chạm bếp", "mở bếp", "bật bếp",
-  ]);
-  if (fire || elderFall || childKitchenRisk || hasUnnegated(tokens, ["cứu với", "cứu người"]) ||
-      userState === "khan_cap_nguy_hiem" || result?.context_label === "su_co_an_toan") {
-    const emergencyRoom = childKitchenRisk ? "phòng bếp" : room;
-    if (hasDevice(emergencyRoom, "light")) {
-      lockedKeys.add(directKey(emergencyRoom, "light"));
-      const lightDevice = ROOM_DEVICES[emergencyRoom].find((device) => device.key === "light");
-      const lightState = ["white", "on", "warm", "night"].find((candidate) => lightDevice.options.some((option) => option.id === candidate));
-      if (lightState) set("light", lightState, emergencyRoom, "guardrail");
-    }
-    if (childKitchenRisk || fire) {
-      lockedKeys.add(directKey("phòng bếp", "stove"));
-      set("stove", "off", "phòng bếp", "guardrail");
-    }
-    const bathroomFall = room === "phòng vệ sinh" || hasUnnegated(tokens, [
-      "đi vệ sinh", "wc", "nvs", "toilet", "phòng vệ sinh", "nhà vệ sinh", "phòng tắm", "nhà tắm",
-    ]);
-    if (elderFall && bathroomFall) {
-      lockedKeys.add(directKey("phòng vệ sinh", "light"));
-      lockedKeys.add(directKey("phòng vệ sinh", "vent"));
-      set("light", "on", "phòng vệ sinh", "guardrail");
-      set("vent", "on", "phòng vệ sinh", "guardrail");
-    }
-    alert = childKitchenRisk
-      ? "[An toàn] Trẻ nhỏ ở một mình và có dấu hiệu nguy hiểm ở bếp. Đã tắt bếp; hãy nhờ người lớn kiểm tra."
-      : elderFall
-        ? "[Khẩn cấp] Có dấu hiệu té ngã/sức khỏe bất thường. Hãy gọi người thân hoặc cấp cứu (115)."
-        : "[Khẩn cấp] Có dấu hiệu sự cố an toàn. Hãy kiểm tra trực tiếp và gọi trợ giúp nếu cần.";
-  }
-
-  let directMatched = false;
-  if (!statusQuestion && !metaphor) {
-    for (const action of directActions) {
-      if (action.all) {
-        const allHouse = ["cả nhà", "toàn bộ nhà", "khắp nhà"].some((phrase) => normalized.includes(phrase));
-        const targetRooms = allHouse ? Object.keys(ROOM_DEVICES) : [targetFor(action)];
-        const except = new Set();
-        const trIndex = tokens.indexOf("trừ");
-        if (trIndex >= 0) {
-          const excluded = nounAt(tokens, trIndex + 1, "off");
-          if (excluded?.device) {
-            const excludedRoom = excluded.room || room;
-            except.add(`${excludedRoom}/${deviceKeyFor(excluded, excludedRoom)}`);
-          }
-        }
-        for (const targetRoom of targetRooms) {
-          for (const device of ROOM_DEVICES[targetRoom] || []) {
-            if (device.key === "door") continue;
-            const fullExcept = new Set([...except].filter((entry) => entry.startsWith(`${targetRoom}/`)).map((entry) => entry.split("/")[1]));
-            lockedKeys.add(directKey(targetRoom, device.key));
-            if (!fullExcept.has(device.key)) set(device.key, "off", targetRoom, "direct");
-          }
-        }
-        directMatched = true;
-        continue;
-      }
-      const entry = action.entry;
-      if (!entry?.device) {
-        if (entry?.p) note(`[Bỏ qua] Phòng/thiết bị không có trong danh sách: ${entry.p}.`);
-        continue;
-      }
-      if ((action.kind === "close" && entry.p === "phim") || (action.kind === "off" && entry.p === "điện" && tokens[action.at - 1] === "ngắt")) {
-        note("[Bỏ qua] Cụm từ mang nghĩa ẩn dụ, không điều khiển thiết bị.");
-        continue;
-      }
-      const states = effectOf(action.kind, entry, action.after);
-      if (!states?.length) continue;
-      const targetRoom = targetFor(action);
-      const key = deviceKeyFor(entry, targetRoom);
-      const actualRoom = hasDevice(targetRoom, key) ? targetRoom : resolveRoom(key, targetRoom);
-      if (!actualRoom || !hasDevice(actualRoom, key)) {
-        note(`[Bỏ qua] ${entry.p}: phòng đích không có thiết bị tương ứng.`);
-        continue;
-      }
-      lockedKeys.add(directKey(actualRoom, key));
-      const targetState = supportedState(actualRoom, key, states);
-      if (!targetState) {
-        note(`[Bỏ qua] ${entry.p}: trạng thái yêu cầu không được hỗ trợ ở ${ROOM_LABELS[actualRoom]}.`);
-        continue;
-      }
-      if (key === "door" && states.some((state) => ["open", "unlocked"].includes(state)) && childAlone) {
-        alert = "[Guardrail] Trẻ nhỏ ở một mình: người lớn cần xác nhận việc mở khóa cửa.";
-        note(alert);
-      } else {
-        set(key, targetState, actualRoom, "direct");
-      }
-      directMatched = true;
-    }
-  } else if (statusQuestion) {
-    note("[Bỏ qua] Câu hỏi trạng thái, không đổi thiết bị.");
-  } else if (metaphor) {
-    note("[Bỏ qua] Câu ẩn dụ/không phải lệnh SmartHome.");
-  }
-
-  const explicitLivingLightIntent = hasUnnegated(tokens, ["đèn", "xem phim", "chói mắt", "tắt đèn", "tối đi"]);
-  const negatedLightOff = tokens.some((token, index) => token === "tắt" && tokens[index + 1] === "đèn" && isNegated(tokens, index));
-  function slmActionBlocked(targetRoom, key, state) {
-    if (key === "light" && state === "off" && negatedLightOff) {
-      note("[Guardrail] Câu gốc phủ định lệnh tắt đèn; chặn action SLM light:off.");
-      return true;
-    }
-    if (key === "ac" && state === "on" && negatedHot) {
-      note("[Guardrail] Câu gốc phủ định cảm giác nóng; không tự bật điều hòa.");
-      return true;
-    }
-    if (targetRoom === "phòng khách" && key === "light" && state === "off" && !explicitLivingLightIntent) {
-      note("[Guardrail] Không tắt Đèn Phòng Khách khi câu không nêu ý định với đèn/xem phim/chói mắt.");
-      return true;
-    }
-    if (sleepyContext && targetRoom !== "phòng ngủ" &&
-        ((key === "curtain" && state === "off") || (key === "light" && state === "off"))) {
-      note("[Guardrail] Không tắt đèn/rèm ngoài phòng ngủ theo ngữ cảnh buồn ngủ.");
-      return true;
-    }
-    return false;
-  }
-
-  const actions = statusQuestion || metaphor ? [] : Array.isArray(result?.actions) ? result.actions : [];
-  let appliedActionCount = 0;
-  for (const action of actions) {
-    const targetRoom = action?.room;
-    const key = action?.device;
-    const state = action?.state;
-    if (!ROOM_DEVICES[targetRoom]?.some((device) => device.key === key)) {
-      note(`[Guardrail] Loại action ngoài ma trận: ${String(targetRoom)}/${String(key)}.`);
-      continue;
-    }
-    if (key === "door" && ["unlocked", "open"].includes(state) && !directActions.some((direct) => isDirectDoorUnlock(direct, targetRoom))) {
-      note("[Guardrail] Bỏ qua mở khóa cửa do suy luận; chỉ lệnh trực tiếp mới được mở cửa.");
-      alert = childAlone ? "[An toàn] Trẻ nhỏ ở một mình: người lớn cần xác nhận trước khi mở cửa." : alert;
-      continue;
-    }
-    if (slmActionBlocked(targetRoom, key, state)) continue;
-    const commandCountBefore = commands.length;
-    const blockedHeatBefore = blockedHeatCount;
-    const guardrailAdjustedBefore = guardrailAdjustedCount;
-    if (!set(key, state, targetRoom, "slm")) continue;
-    if (commands.length > commandCountBefore) appliedActionCount++;
-    else if (blockedHeatCount === blockedHeatBefore && guardrailAdjustedCount === guardrailAdjustedBefore) {
-      note(`[Bỏ qua] ${ROOM_LABELS[targetRoom]} / ${key} đã ở trạng thái yêu cầu.`);
-    }
-  }
-
-  const fallbackText = actions.length === 0 && result?.smarthome_suggestion
-    ? normalizeSuggestionForActions(result.smarthome_suggestion).normalize("NFC").toLowerCase().replace(/hoà/g, "hòa")
-    : "";
-  const fallbackTokens = tokenizeWithBreaks(fallbackText);
-  const fallbackMentions = findRoomMentions(fallbackTokens);
-  const fallbackActions = fallbackText ? parseActions(fallbackTokens, true) : [];
-  const fallbackModeActions = [];
-  if (fallbackText) {
-    const modePattern = /(?:^|[\s,.!?;…])(?:chuyển|đổi)\s+đèn(?:\s+ngủ)?(?:\s+(phòng khách|phòng ngủ|phòng làm việc|phòng vệ sinh|phòng bếp|cửa nhà))?\s+sang\s+(?:chế độ\s+)?(đèn ngủ dịu|thư giãn|sáng trắng|vàng ấm|xem phim)/giu;
-    let match;
-    while ((match = modePattern.exec(fallbackText))) {
-      const at = tokenizeWithBreaks(fallbackText.slice(0, match.index)).length;
-      const explicitRoom = match[1]?.toLowerCase();
-      const roomAlias = explicitRoom === "cửa nhà" ? "cửa nhà" : explicitRoom;
-      const targetRoom = roomAlias || targetFor({ at }, fallbackMentions, fallbackTokens);
-      const mode = match[2];
-      const device = ROOM_DEVICES[targetRoom]?.find((item) => item.key === "light");
-      const preferred = mode === "đèn ngủ dịu" ? "night"
-        : mode === "thư giãn" ? "relax"
-          : mode === "sáng trắng" ? "white"
-            : mode === "vàng ấm" ? "warm" : "movie";
-      const state = device?.options.some((option) => option.id === preferred) ? preferred
-        : device?.options.some((option) => option.id === "warm") ? "warm"
-          : device?.options.some((option) => option.id === "on") ? "on" : preferred;
-      fallbackModeActions.push({ room: targetRoom, device: "light", state });
-    }
-  }
-  if (actions.length === 0 && !directMatched && !statusQuestion && !metaphor) {
-    for (const action of fallbackModeActions) {
-      if (slmActionBlocked(action.room, action.device, action.state)) continue;
-      const before = commands.length;
-      const blockedHeatBefore = blockedHeatCount;
-      const guardrailAdjustedBefore = guardrailAdjustedCount;
-      if (set(action.device, action.state, action.room, "slm")) {
-        if (commands.length > before) appliedActionCount++;
-        else if (blockedHeatCount === blockedHeatBefore && guardrailAdjustedCount === guardrailAdjustedBefore) {
-          note(`[Bỏ qua] ${ROOM_LABELS[action.room]} / light đã ở trạng thái yêu cầu.`);
-        }
-      }
-    }
-    for (const action of fallbackActions) {
-      if (action.all) {
-        const targetRooms = fallbackText.includes("cả nhà") || fallbackText.includes("toàn bộ nhà")
-          ? Object.keys(ROOM_DEVICES)
-          : [targetFor(action, fallbackMentions, fallbackTokens)];
-        const before = commands.length;
-        const blockedHeatBefore = blockedHeatCount;
-        const guardrailAdjustedBefore = guardrailAdjustedCount;
-        for (const targetRoom of targetRooms) setRoomOff(targetRoom, new Set(), "slm");
-        if (commands.length > before) appliedActionCount++;
-        else if (blockedHeatCount === blockedHeatBefore && guardrailAdjustedCount === guardrailAdjustedBefore) {
-          note("[Bỏ qua] Thiết bị đã ở trạng thái tắt theo gợi ý.");
-        }
-        continue;
-      }
-      if (!action.entry?.device) continue;
-      const states = effectOf(action.kind, action.entry, action.after);
-      if (!states?.length) continue;
-      const targetRoom = targetFor(action, fallbackMentions, fallbackTokens);
-      const key = deviceKeyFor(action.entry, targetRoom);
-      const actualRoom = hasDevice(targetRoom, key) ? targetRoom : resolveRoom(key, targetRoom);
-      if (!actualRoom || (key === "door" && ["open", "unlocked"].includes(states[0]))) continue;
-      const targetState = supportedState(actualRoom, key, states);
-      if (!targetState) continue;
-      if (slmActionBlocked(actualRoom, key, targetState)) continue;
-      const before = commands.length;
-      const blockedHeatBefore = blockedHeatCount;
-      const guardrailAdjustedBefore = guardrailAdjustedCount;
-      if (set(key, targetState, actualRoom, "slm")) {
-        if (commands.length > before) appliedActionCount++;
-        else if (blockedHeatCount === blockedHeatBefore && guardrailAdjustedCount === guardrailAdjustedBefore) {
-          note(`[Bỏ qua] ${ROOM_LABELS[actualRoom]} / ${action.entry.p} đã ở trạng thái yêu cầu.`);
-        }
-      }
-    }
-  }
-
-  if (result?.reason && appliedActionCount > 0) note(`[SLM] ${result.reason}`);
-  if (directMatched && directChanges.length === 0 && blockedHeatCount === 0 && !notes.some((line) => line.startsWith("[Bỏ qua]"))) {
-    note("[Bỏ qua] Thiết bị đã ở trạng thái yêu cầu.");
-  }
-  if (!directMatched && appliedActionCount === 0 && slmChanges.length === 0 && !notes.length) {
-    note("[Bỏ qua] Không có action hợp lệ; câu có thể là ẩn ý chưa đủ chắc chắn.");
-  }
-
-  const logs = [...notes];
-  if (directChanges.length) logs.push(`[Lệnh trực tiếp] ${directChanges.join(", ")}`);
-  if (guardrailChanges.length) logs.push(`[Guardrail] ${guardrailChanges.join(", ")}`);
-  if (slmChanges.length) logs.push(`[SLM] ${slmChanges.join(", ")}`);
-  return { home: next, logs, alert, affectedRooms: [...affectedRooms], commands, lockedKeys: [...lockedKeys] };
 }
 
 const STT_ALIASES = {
@@ -1120,7 +357,7 @@ function resolveAcoustics(sttData, localVoice, spokenText) {
   const rateFromStt = ACOUSTIC_VALUES.speaking_rate.includes(sttData.speaking_rate) ? sttData.speaking_rate : null;
   let speakingRate = rateFromStt;
   if (!speakingRate) {
-    const wordCount = tokenize(spokenText).length;
+    const wordCount = (spokenText || "").trim().split(/\s+/).filter(Boolean).length;
     const durationSec =
       typeof sttData.duration_sec === "number" && sttData.duration_sec > 0 ? sttData.duration_sec : localVoice.durationSec;
     const sps =
@@ -1334,37 +571,60 @@ export default function App() {
     setSmartHome(next);
   }
 
-  function applyRoomAutomation(room, roomPresence, result, spokenText, options = {}) {
-    if (options.requestId !== undefined && options.requestId !== requestIdRef.current) return null;
+  function applySlmActions(home, actions, metadata = {}) {
+    if (metadata.requestId !== undefined && metadata.requestId !== requestIdRef.current) return null;
     const stamp = getLogTimestamp();
+    const nextDevices = Object.fromEntries(Object.entries(home).map(([room, devices]) => [room, { ...devices }]));
+    const commands = [];
+    const logs = [];
+    const affectedRooms = new Set();
+    const seen = new Set();
+
+    for (const action of Array.isArray(actions) ? actions : []) {
+      const device = ROOM_DEVICES[action?.room]?.find((item) => item.key === action?.device);
+      const option = device?.options.find((item) => item.id === action?.state);
+      if (!device || !option) {
+        logs.push(`[Guardrail] Bỏ action SLM ngoài ma trận: ${String(action?.room)}/${String(action?.device)}/${String(action?.state)}.`);
+        continue;
+      }
+      const key = `${action.room}/${action.device}`;
+      if (seen.has(key)) {
+        logs.push(`[Guardrail] Bỏ action SLM trùng thiết bị: ${key}.`);
+        continue;
+      }
+      seen.add(key);
+      if (nextDevices[action.room]?.[action.device] === action.state) {
+        logs.push(`[Guardrail] Bỏ action no-op vì ${key} đã ở trạng thái ${action.state}.`);
+        continue;
+      }
+      nextDevices[action.room] = { ...nextDevices[action.room], [action.device]: action.state };
+      commands.push({ room: action.room, device: action.device, state: action.state });
+      logs.push(`[SLM] [${ROOM_LABELS[action.room] || action.room}] ${device.name} → ${option.label}`);
+      if (action.room !== location) affectedRooms.add(action.room);
+    }
+
+    for (const note of Array.isArray(metadata.guardrailNotes) ? metadata.guardrailNotes : []) {
+      logs.unshift(`[Guardrail] ${note}`);
+    }
     const current = smartHomeRef.current;
-    const plan = planAutomation(current.devices, room, roomPresence, result, spokenText, { lockedKeys: options.lockedKeys });
-    const logs = options.preflight ? [] : [...(options.initialLogs || []), ...plan.logs];
     const next = {
-      devices: plan.home,
+      devices: nextDevices,
+      alert: current.alert,
       logs: [...logs.map((line) => `[${stamp}] ${line}`), ...current.logs].slice(0, MAX_LOGS),
-      alert: plan.alert || current.alert,
     };
     smartHomeRef.current = next;
     setSmartHome(next);
-    const affected = [...new Set([...(options.initialAffectedRooms || []), ...plan.affectedRooms])];
-    setAffectedRooms(affected);
+    setAffectedRooms([...affectedRooms]);
 
-    const source = result?._source === VOICE_MODE_SOURCE ? "voice" : "text";
-    const mergedCommands = new Map();
-    for (const command of [...(options.initialCommands || []), ...plan.commands]) {
-      mergedCommands.set(`${command.room}/${command.device}`, command);
-    }
-    const commands = [...mergedCommands.values()];
-    if (options.publish !== false) {
+    if (commands.length > 0) {
       void publishMqttBatch(commands, {
-        source,
-        utterance: spokenText,
-        user_state: result?.user_state || "",
-        context_label: result?.context_label || "",
+        source: metadata.source === VOICE_MODE_SOURCE ? "voice" : "text",
+        utterance: metadata.utterance || "",
+        user_state: metadata.userState || "",
+        context_label: metadata.contextLabel || "",
       });
     }
-    return { ...plan, commands, affectedRooms: affected };
+    return { home: nextDevices, commands, logs, affectedRooms: [...affectedRooms] };
   }
 
   function resetDevices() {
@@ -1451,16 +711,6 @@ export default function App() {
     const requestId = capturedRequestId ?? ++requestIdRef.current;
     const requestKind = sourceLabel === TEXT_MODE_SOURCE ? "lượt kiểm thử văn bản" : "lượt giọng nói";
     if (cancelStaleRequest(requestId, requestKind)) return;
-    const localResult = {
-      _source: sourceLabel,
-      user_state: "binh_thuong",
-      context_label: "dieu_khien_truc_tiep",
-    };
-    const localPlan = planAutomation(smartHomeRef.current.devices, room, roomPresence, localResult, spokenText);
-    const localHandled = localPlan.commands.length > 0 || Boolean(localPlan.alert);
-    if (localHandled) {
-      applyRoomAutomation(room, roomPresence, localResult, spokenText, { requestId, publish: false, preflight: true });
-    }
     const inferenceHome = smartHomeRef.current.devices;
     try {
       const inferData = await postJson(
@@ -1472,7 +722,7 @@ export default function App() {
             location: room,
             presence: roomPresence,
             active_devices: getActiveDevices(inferenceHome, room),
-            device_states: getDeviceStates(inferenceHome, room),
+            device_states: getDeviceStates(inferenceHome),
             environment_sound: getEnvironmentSound(inferenceHome, room),
             utterance: spokenText,
             vocal_acoustics: acoustics,
@@ -1489,24 +739,16 @@ export default function App() {
       });
       if (cancelStaleRequest(requestId, requestKind)) return;
       setResultData({ ...inferData, _source: sourceLabel });
-      const modelResult = { ...inferData.result, _source: sourceLabel };
-      applyRoomAutomation(room, roomPresence, modelResult, spokenText, {
+      applySlmActions(inferenceHome, inferData.result?.actions, {
         requestId,
-        lockedKeys: localPlan.lockedKeys,
-        initialCommands: localPlan.commands,
-        initialLogs: localHandled ? localPlan.logs : [],
-        initialAffectedRooms: localPlan.affectedRooms,
+        source: sourceLabel,
+        utterance: spokenText,
+        userState: inferData.result?.user_state,
+        contextLabel: inferData.result?.context_label,
+        guardrailNotes: inferData.result?.guardrail_notes,
       });
     } catch (error) {
       if (cancelStaleRequest(requestId, requestKind)) return;
-      if (requestId === requestIdRef.current && localPlan.commands.length > 0) {
-        void publishMqttBatch(localPlan.commands, {
-          source: sourceLabel === VOICE_MODE_SOURCE ? "voice" : "text",
-          utterance: spokenText,
-          user_state: "binh_thuong",
-          context_label: "dieu_khien_truc_tiep",
-        });
-      }
       throw error;
     }
   }
@@ -1973,11 +1215,11 @@ export default function App() {
         <View style={styles.suggestBox}>
           <Text style={styles.suggestText}>Đề Xuất SmartHome: {r?.smarthome_suggestion || "--"}</Text>
         </View>
-        {Array.isArray(r?.actions) && r.actions.length > 0 ? (
-          <Text style={styles.note}>
-            Actions: {r.actions.map((action) => `${ROOM_LABELS[action.room] || action.room}/${action.device}:${action.state}`).join(" · ")}
-          </Text>
-        ) : null}
+        <Text style={styles.note}>
+          Actions: {Array.isArray(r?.actions) && r.actions.length > 0
+            ? r.actions.map((action) => `${ROOM_LABELS[action.room] || action.room}/${action.device}:${action.state}`).join(" · ")
+            : "[]"}
+        </Text>
         {Array.isArray(r?.guardrail_notes) && r.guardrail_notes.length > 0 ? (
           <Text style={styles.note}>Guardrail: {r.guardrail_notes.join(" · ")}</Text>
         ) : null}

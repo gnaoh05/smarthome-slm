@@ -1,0 +1,165 @@
+{
+  "model" : "qwen3-smarthome:latest",
+  "source" : "Live Ollama raw output followed by the actual Java SafetyGate.apply",
+  "cases" : [ {
+    "id" : "heat_ac_off",
+    "raw_json" : "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"nghi_ngoi_ngu_nghi\", \"reason\": \"Câu nói ngắn gọn về cảm giác nóng, nhưng không nêu rõ thiết bị nào cần điều chỉnh.\",\"smarthome_suggestion\": \"Giữ nguyên đèn phòng ngủ: sáng trắng và rèm đang mở, không thay đổi thiết bị.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+    "final_output" : {
+      "user_state" : "kho_chiu_moi_truong",
+      "context_label" : "nghi_ngoi_ngu_nghi",
+      "arousal_valence" : {
+        "arousal" : "trung bình",
+        "valence" : "trung tính"
+      },
+      "reason" : "Câu nói ngắn gọn về cảm giác nóng, nhưng không nêu rõ thiết bị nào cần điều chỉnh.",
+      "smarthome_suggestion" : "Giữ nguyên đèn phòng ngủ: sáng trắng và rèm đang mở, không thay đổi thiết bị.",
+      "actions" : [ ],
+      "guardrail_notes" : [ ]
+    },
+    "raw_actions" : [ ],
+    "final_actions" : [ ],
+    "guardrail_notes" : [ ]
+  }, {
+    "id" : "heat_ac_on",
+    "raw_json" : "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"nghi_ngoi_ngu_nghi\", \"reason\": \"Lời nói ngắn gọn về cảm giác nóng bức trong phòng ngủ, nhưng không có yêu cầu cụ thể nào để điều chỉnh thiết bị.\",\"smarthome_suggestion\": \"Giữ nguyên điều hòa và rèm đang mở, không thay đổi đèn phòng ngủ.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+    "final_output" : {
+      "user_state" : "kho_chiu_moi_truong",
+      "context_label" : "nghi_ngoi_ngu_nghi",
+      "arousal_valence" : {
+        "arousal" : "trung bình",
+        "valence" : "trung tính"
+      },
+      "reason" : "Lời nói ngắn gọn về cảm giác nóng bức trong phòng ngủ, nhưng không có yêu cầu cụ thể nào để điều chỉnh thiết bị.",
+      "smarthome_suggestion" : "Giữ nguyên điều hòa và rèm đang mở, không thay đổi đèn phòng ngủ.",
+      "actions" : [ ],
+      "guardrail_notes" : [ ]
+    },
+    "raw_actions" : [ ],
+    "final_actions" : [ ],
+    "guardrail_notes" : [ ]
+  }, {
+    "id" : "early_meeting",
+    "raw_json" : "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"dieu_khien_truc_tiep\", \"reason\": \"Lời nói ngắn gọn về việc sắp họp buổi sáng, không có yêu cầu cụ thể nào cho thiết bị.\",\"smarthome_suggestion\": \"Không có thay đổi thiết bị nào.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+    "final_output" : {
+      "user_state" : "kho_chiu_moi_truong",
+      "context_label" : "dieu_khien_truc_tiep",
+      "arousal_valence" : {
+        "arousal" : "trung bình",
+        "valence" : "trung tính"
+      },
+      "reason" : "Lời nói ngắn gọn về việc sắp họp buổi sáng, không có yêu cầu cụ thể nào cho thiết bị.",
+      "smarthome_suggestion" : "Không có thay đổi thiết bị nào.",
+      "actions" : [ ],
+      "guardrail_notes" : [ ]
+    },
+    "raw_actions" : [ ],
+    "final_actions" : [ ],
+    "guardrail_notes" : [ ]
+  }, {
+    "id" : "im_ok_neutral_voice",
+    "raw_json" : "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"dieu_khien_truc_tiep\", \"reason\": \"Câu nói ngắn gọn và trung tính cho thấy người dùng đang ổn định, không có yêu cầu cụ thể nào.\",\"smarthome_suggestion\": \"Không có thay đổi thiết bị nào.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+    "final_output" : {
+      "user_state" : "kho_chiu_moi_truong",
+      "context_label" : "dieu_khien_truc_tiep",
+      "arousal_valence" : {
+        "arousal" : "trung bình",
+        "valence" : "trung tính"
+      },
+      "reason" : "Câu nói ngắn gọn và trung tính cho thấy người dùng đang ổn định, không có yêu cầu cụ thể nào.",
+      "smarthome_suggestion" : "Không có thay đổi thiết bị nào.",
+      "actions" : [ ],
+      "guardrail_notes" : [ ]
+    },
+    "raw_actions" : [ ],
+    "final_actions" : [ ],
+    "guardrail_notes" : [ ]
+  }, {
+    "id" : "im_ok_low_energy_sigh",
+    "raw_json" : "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"dieu_khien_truc_tiep\", \"reason\": \"Câu nói ngắn gọn và tự nhiên, không có yêu cầu cụ thể nào.\",\"smarthome_suggestion\": \"Không có thay đổi thiết bị.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+    "final_output" : {
+      "user_state" : "kho_chiu_moi_truong",
+      "context_label" : "dieu_khien_truc_tiep",
+      "arousal_valence" : {
+        "arousal" : "trung bình",
+        "valence" : "trung tính"
+      },
+      "reason" : "Câu nói ngắn gọn và tự nhiên, không có yêu cầu cụ thể nào.",
+      "smarthome_suggestion" : "Không có thay đổi thiết bị.",
+      "actions" : [ ],
+      "guardrail_notes" : [ ]
+    },
+    "raw_actions" : [ ],
+    "final_actions" : [ ],
+    "guardrail_notes" : [ ]
+  }, {
+    "id" : "deadline_metaphor",
+    "raw_json" : "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"dieu_khien_truc_tiep\", \"reason\": \"Lời nói ngắn gọn về việc quá tải và mệt mỏi, không có yêu cầu cụ thể nào cho thiết bị.\",\"smarthome_suggestion\": \"Không có thay đổi thiết bị nào.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+    "final_output" : {
+      "user_state" : "kho_chiu_moi_truong",
+      "context_label" : "dieu_khien_truc_tiep",
+      "arousal_valence" : {
+        "arousal" : "trung bình",
+        "valence" : "trung tính"
+      },
+      "reason" : "Lời nói ngắn gọn về việc quá tải và mệt mỏi, không có yêu cầu cụ thể nào cho thiết bị.",
+      "smarthome_suggestion" : "Không có thay đổi thiết bị nào.",
+      "actions" : [ ],
+      "guardrail_notes" : [ ]
+    },
+    "raw_actions" : [ ],
+    "final_actions" : [ ],
+    "guardrail_notes" : [ ]
+  }, {
+    "id" : "negated_guest_light_off",
+    "raw_json" : "{\"actions\": [{\"device\": \"light\", \"room\": \"phòng khách\", \"state\": \"white\"}], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"},\"context_label\": \"dieu_khien_truc_tiep\",\"reason\": \"Dữ liệu đầu vào cho thấy đèn phòng khách đang sáng trắng, nên không cần thay đổi.\",\"smarthome_suggestion\": \"Không thay đổi đèn phòng khách.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+    "final_output" : {
+      "user_state" : "kho_chiu_moi_truong",
+      "context_label" : "dieu_khien_truc_tiep",
+      "arousal_valence" : {
+        "arousal" : "trung bình",
+        "valence" : "trung tính"
+      },
+      "reason" : "Dữ liệu đầu vào cho thấy đèn phòng khách đang sáng trắng, nên không cần thay đổi.",
+      "smarthome_suggestion" : "Không thay đổi đèn phòng khách.",
+      "actions" : [ ],
+      "guardrail_notes" : [ "SafetyGate loại action no-op vì thiết bị đã ở trạng thái yêu cầu: phòng khách/light." ]
+    },
+    "raw_actions" : [ {
+      "room" : "phòng khách",
+      "device" : "light",
+      "state" : "white"
+    } ],
+    "final_actions" : [ ],
+    "guardrail_notes" : [ "SafetyGate loại action no-op vì thiết bị đã ở trạng thái yêu cầu: phòng khách/light." ]
+  }, {
+    "id" : "explicit_bedroom_light_off",
+    "raw_json" : "{\"actions\": [{\"device\": \"light\", \"room\": \"phòng ngủ\", \"state\": \"off\"}], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"},\"context_label\": \"tiep_khach_sum_hop\",\"reason\": \"Dữ liệu đầu vào cho thấy đèn phòng ngủ đang sáng trắng, người dùng ra lệnh tắt đèn phòng ngủ.\",\"smarthome_suggestion\": \"Tắt đèn phòng ngủ.\",\"user_state\": \"binh_thuong\"}",
+    "final_output" : {
+      "user_state" : "binh_thuong",
+      "context_label" : "tiep_khach_sum_hop",
+      "arousal_valence" : {
+        "arousal" : "trung bình",
+        "valence" : "trung tính"
+      },
+      "reason" : "Dữ liệu đầu vào cho thấy đèn phòng ngủ đang sáng trắng, người dùng ra lệnh tắt đèn phòng ngủ.",
+      "smarthome_suggestion" : "Tắt đèn phòng ngủ.",
+      "actions" : [ {
+        "room" : "phòng ngủ",
+        "device" : "light",
+        "state" : "off"
+      } ],
+      "guardrail_notes" : [ ]
+    },
+    "raw_actions" : [ {
+      "room" : "phòng ngủ",
+      "device" : "light",
+      "state" : "off"
+    } ],
+    "final_actions" : [ {
+      "room" : "phòng ngủ",
+      "device" : "light",
+      "state" : "off"
+    } ],
+    "guardrail_notes" : [ ]
+  } ]
+}

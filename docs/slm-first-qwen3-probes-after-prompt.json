@@ -1,0 +1,1346 @@
+{
+  "model": "qwen3-smarthome:latest",
+  "system_prompt_source": "refactored SlmInferenceService.SYSTEM_PROMPT + current allowlist suffix",
+  "schema_source": "refactored dynamic outputSchema",
+  "captured_at": "2026-12-27T13:38:14.830Z",
+  "cases": [
+    {
+      "id": "heat_ac_off",
+      "input": {
+        "time": "20:30",
+        "location": "phòng ngủ",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng ngủ: sáng trắng",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng khách",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng khách",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng khách",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "stove",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "tableLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "hood",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "deskLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "computer",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "curtain",
+            "state": "off"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "door",
+            "state": "locked"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "light",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "vent",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "heater",
+            "state": "off"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Nóng quá",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"nghi_ngoi_ngu_nghi\", \"reason\": \"Câu nói ngắn gọn về cảm giác nóng, nhưng không nêu rõ thiết bị nào cần điều chỉnh.\",\"smarthome_suggestion\": \"Giữ nguyên đèn phòng ngủ: sáng trắng và rèm đang mở, không thay đổi thiết bị.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 129,
+      "eval_duration_ns": 2918101000,
+      "total_duration_ns": 6079003200
+    },
+    {
+      "id": "heat_ac_on",
+      "input": {
+        "time": "20:30",
+        "location": "phòng ngủ",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng ngủ: sáng trắng",
+          "điều hòa bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng khách",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng khách",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng khách",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "stove",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "tableLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "hood",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "deskLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "computer",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "curtain",
+            "state": "off"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "door",
+            "state": "locked"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "light",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "vent",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "heater",
+            "state": "off"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Nóng quá",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"nghi_ngoi_ngu_nghi\", \"reason\": \"Lời nói ngắn gọn về cảm giác nóng bức trong phòng ngủ, nhưng không có yêu cầu cụ thể nào để điều chỉnh thiết bị.\",\"smarthome_suggestion\": \"Giữ nguyên điều hòa và rèm đang mở, không thay đổi đèn phòng ngủ.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 132,
+      "eval_duration_ns": 2935292000,
+      "total_duration_ns": 4397528400
+    },
+    {
+      "id": "early_meeting",
+      "input": {
+        "time": "23:20",
+        "location": "phòng ngủ",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng ngủ: sáng trắng",
+          "điều hòa bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng khách",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng khách",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng khách",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "stove",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "tableLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "hood",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "deskLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "computer",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "curtain",
+            "state": "off"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "door",
+            "state": "locked"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "light",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "vent",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "heater",
+            "state": "off"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Mai 6 giờ phải dậy họp sớm rồi",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"dieu_khien_truc_tiep\", \"reason\": \"Lời nói ngắn gọn về việc sắp họp buổi sáng, không có yêu cầu cụ thể nào cho thiết bị.\",\"smarthome_suggestion\": \"Không có thay đổi thiết bị nào.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 118,
+      "eval_duration_ns": 2646017000,
+      "total_duration_ns": 4242512300
+    },
+    {
+      "id": "im_ok_neutral_voice",
+      "input": {
+        "time": "20:30",
+        "location": "phòng ngủ",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng ngủ: sáng trắng",
+          "điều hòa bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng khách",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng khách",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng khách",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "stove",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "tableLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "hood",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "deskLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "computer",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "curtain",
+            "state": "off"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "door",
+            "state": "locked"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "light",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "vent",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "heater",
+            "state": "off"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Tôi ổn mà",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"dieu_khien_truc_tiep\", \"reason\": \"Câu nói ngắn gọn và trung tính cho thấy người dùng đang ổn định, không có yêu cầu cụ thể nào.\",\"smarthome_suggestion\": \"Không có thay đổi thiết bị nào.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 120,
+      "eval_duration_ns": 2677355000,
+      "total_duration_ns": 3046084900
+    },
+    {
+      "id": "im_ok_low_energy_sigh",
+      "input": {
+        "time": "20:30",
+        "location": "phòng ngủ",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng ngủ: sáng trắng",
+          "điều hòa bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng khách",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng khách",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng khách",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "stove",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "tableLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "hood",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "deskLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "computer",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "curtain",
+            "state": "off"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "door",
+            "state": "locked"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "light",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "vent",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "heater",
+            "state": "off"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Tôi ổn mà",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "nhỏ/yếu",
+          "speaking_rate": "chậm",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "thở dài"
+        }
+      },
+      "raw_json": "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"dieu_khien_truc_tiep\", \"reason\": \"Câu nói ngắn gọn và tự nhiên, không có yêu cầu cụ thể nào.\",\"smarthome_suggestion\": \"Không có thay đổi thiết bị.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 109,
+      "eval_duration_ns": 2439694000,
+      "total_duration_ns": 2610460900
+    },
+    {
+      "id": "deadline_metaphor",
+      "input": {
+        "time": "20:30",
+        "location": "phòng làm việc",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng làm việc bật",
+          "đèn bàn làm việc bật",
+          "máy tính/màn hình bật",
+          "điều hòa bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng khách",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng khách",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng khách",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "stove",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "tableLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "hood",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "deskLight",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "computer",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "door",
+            "state": "locked"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "light",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "vent",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "heater",
+            "state": "off"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Cháy deadline rồi, mệt quá",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\": [], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"}, \"context_label\": \"dieu_khien_truc_tiep\", \"reason\": \"Lời nói ngắn gọn về việc quá tải và mệt mỏi, không có yêu cầu cụ thể nào cho thiết bị.\",\"smarthome_suggestion\": \"Không có thay đổi thiết bị nào.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 120,
+      "eval_duration_ns": 2885019000,
+      "total_duration_ns": 4450343600
+    },
+    {
+      "id": "negated_guest_light_off",
+      "input": {
+        "time": "20:30",
+        "location": "phòng khách",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng khách: sáng trắng",
+          "điều hòa bật",
+          "tivi/loa đang bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng khách",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng khách",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng khách",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "media",
+            "state": "on"
+          },
+          {
+            "room": "phòng khách",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "stove",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "tableLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "hood",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "deskLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "computer",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "curtain",
+            "state": "off"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "door",
+            "state": "locked"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "light",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "vent",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "heater",
+            "state": "off"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Đừng tắt đèn phòng khách",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\": [{\"device\": \"light\", \"room\": \"phòng khách\", \"state\": \"white\"}], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"},\"context_label\": \"dieu_khien_truc_tiep\",\"reason\": \"Dữ liệu đầu vào cho thấy đèn phòng khách đang sáng trắng, nên không cần thay đổi.\",\"smarthome_suggestion\": \"Không thay đổi đèn phòng khách.\",\"user_state\": \"kho_chiu_moi_truong\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 135,
+      "eval_duration_ns": 3025266000,
+      "total_duration_ns": 18171779200
+    },
+    {
+      "id": "explicit_bedroom_light_off",
+      "input": {
+        "time": "20:30",
+        "location": "phòng ngủ",
+        "presence": "ở một mình",
+        "active_devices": [
+          "đèn phòng ngủ: sáng trắng",
+          "điều hòa bật",
+          "rèm đang mở"
+        ],
+        "device_states": [
+          {
+            "room": "phòng khách",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng khách",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng khách",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng khách",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "stove",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "tableLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "hood",
+            "state": "off"
+          },
+          {
+            "room": "phòng bếp",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "light",
+            "state": "white"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "media",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "computer",
+            "state": "off"
+          },
+          {
+            "room": "phòng ngủ",
+            "device": "curtain",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "deskLight",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "computer",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "ac",
+            "state": "on"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "fan",
+            "state": "off"
+          },
+          {
+            "room": "phòng làm việc",
+            "device": "curtain",
+            "state": "off"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "door",
+            "state": "locked"
+          },
+          {
+            "room": "cửa nhà",
+            "device": "light",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "light",
+            "state": "on"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "vent",
+            "state": "off"
+          },
+          {
+            "room": "phòng vệ sinh",
+            "device": "heater",
+            "state": "off"
+          }
+        ],
+        "environment_sound": "yên tĩnh",
+        "utterance": "Tắt đèn phòng ngủ",
+        "vocal_acoustics": {
+          "pitch": "trung bình",
+          "pitch_variation": "đều đều",
+          "energy": "vừa phải",
+          "speaking_rate": "bình thường",
+          "timbre": "trong rõ",
+          "hesitation": "không",
+          "non_verbal": "không"
+        }
+      },
+      "raw_json": "{\"actions\": [{\"device\": \"light\", \"room\": \"phòng ngủ\", \"state\": \"off\"}], \"arousal_valence\": {\"arousal\": \"trung bình\", \"valence\": \"trung tính\"},\"context_label\": \"tiep_khach_sum_hop\",\"reason\": \"Dữ liệu đầu vào cho thấy đèn phòng ngủ đang sáng trắng, người dùng ra lệnh tắt đèn phòng ngủ.\",\"smarthome_suggestion\": \"Tắt đèn phòng ngủ.\",\"user_state\": \"binh_thuong\"}",
+      "ollama_done": true,
+      "done_reason": "stop",
+      "eval_count": 130,
+      "eval_duration_ns": 2853829000,
+      "total_duration_ns": 4326563700
+    }
+  ]
+}
