@@ -1,0 +1,11 @@
+﻿true \ pred,binh_thuong,thoai_mai_vui_ve,met_moi_kiet_suc,buon_ngu_nham_mat,doi_khat_nhu_cau_co_ban,kho_chiu_moi_truong,lo_au_bat_an,buc_boi_cang_thang,khan_cap_nguy_hiem,thieu_thong_tin
+binh_thuong,0,3,0,18,0,1,0,0,1,0
+thoai_mai_vui_ve,0,2,0,18,0,0,0,0,0,0
+met_moi_kiet_suc,0,5,0,24,0,0,0,0,3,0
+buon_ngu_nham_mat,0,5,0,20,0,0,0,0,1,0
+doi_khat_nhu_cau_co_ban,0,3,0,18,1,0,0,0,1,0
+kho_chiu_moi_truong,0,4,0,13,1,1,0,0,3,0
+lo_au_bat_an,0,2,0,16,0,0,0,0,2,0
+buc_boi_cang_thang,0,3,3,10,1,0,0,0,4,0
+khan_cap_nguy_hiem,0,2,0,9,0,0,1,0,13,0
+thieu_thong_tin,1,5,0,15,0,1,0,0,0,0

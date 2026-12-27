@@ -1,0 +1,44 @@
+﻿server:
+  address: 0.0.0.0
+  port: 8000
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+
+ollama:
+  base-url: http://localhost:11434
+  model: qwen3-smarthome
+  timeout-seconds: 60
+  keep-alive: 30m
+  warmup-enabled: true
+  temperature: 0.1
+  top-p: 0.8
+  top-k: 20
+  num-predict: 320
+  retry-temperature: 0.2
+  retry-num-predict: 420
+
+slm:
+  guardrails:
+    enabled: true
+
+whisper:
+  python-path: 'D:\smarthome-slm\.venv\Scripts\python.exe'
+  script-path: 'D:\smarthome-slm\server\transcribe.py'
+  timeout-seconds: 90
+
+mqtt:
+  enabled: true
+  broker-url: tcp://broker.emqx.io:1883 # Dùng tcp://localhost:1883 nếu chạy Mosquitto local
+  client-id: smarthome-slm-backend
+  topic-prefix: smarthome/gnaoh05
+  qos: 1
+  retained-state: true
+  username: ""
+  password: ""
+
+
+

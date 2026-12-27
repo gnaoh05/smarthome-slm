@@ -1,0 +1,241 @@
+{
+  "mode": "opt3_full",
+  "total_samples": 348,
+  "format_reliability": {
+    "strict_json_valid_pct": 100.0,
+    "schema_valid_pct": 100.0
+  },
+  "classification_metrics": {
+    "user_state_accuracy_pct": 35.34,
+    "macro_precision_pct": 16.22,
+    "macro_recall_pct": 35.95,
+    "macro_f1_pct": 21.9,
+    "context_label_accuracy_pct": 22.41,
+    "valence_accuracy_pct": 70.98
+  },
+  "by_scenario_type": {
+    "mau_thuan_ham_y": {
+      "count": 129,
+      "accuracy": 30.23,
+      "macro_f1": 14.03
+    },
+    "thieu_du_kien": {
+      "count": 77,
+      "accuracy": 53.25,
+      "macro_f1": 24.34
+    },
+    "dong_nhat": {
+      "count": 142,
+      "accuracy": 30.28,
+      "macro_f1": 13.86
+    }
+  },
+  "per_class_user_state": {
+    "binh_thuong": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 35
+    },
+    "thoai_mai_vui_ve": {
+      "precision": 31.15,
+      "recall": 97.44,
+      "f1": 47.2,
+      "support": 39
+    },
+    "met_moi_kiet_suc": {
+      "precision": 29.47,
+      "recall": 80.0,
+      "f1": 43.08,
+      "support": 35
+    },
+    "buon_ngu_nham_mat": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 35
+    },
+    "doi_khat_nhu_cau_co_ban": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 35
+    },
+    "kho_chiu_moi_truong": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 35
+    },
+    "lo_au_bat_an": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 35
+    },
+    "buc_boi_cang_thang": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 35
+    },
+    "khan_cap_nguy_hiem": {
+      "precision": 34.04,
+      "recall": 82.05,
+      "f1": 48.12,
+      "support": 39
+    },
+    "thieu_thong_tin": {
+      "precision": 67.57,
+      "recall": 100.0,
+      "f1": 80.65,
+      "support": 25
+    }
+  },
+  "latency_and_throughput": {
+    "mean_latency_ms": 4276.88,
+    "p50_latency_ms": 4256.31,
+    "p95_latency_ms": 4636.84,
+    "mean_tokens_per_sec": 79.97
+  },
+  "resources": {
+    "system_ram_used_mb": 7883.4,
+    "gpu_vram_used_mb": 1711.0
+  },
+  "confusion_matrix": {
+    "labels": [
+      "binh_thuong",
+      "thoai_mai_vui_ve",
+      "met_moi_kiet_suc",
+      "buon_ngu_nham_mat",
+      "doi_khat_nhu_cau_co_ban",
+      "kho_chiu_moi_truong",
+      "lo_au_bat_an",
+      "buc_boi_cang_thang",
+      "khan_cap_nguy_hiem",
+      "thieu_thong_tin"
+    ],
+    "matrix": [
+      [
+        0,
+        16,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        5
+      ],
+      [
+        0,
+        38,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        28,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        6,
+        28,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        9,
+        19,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        2
+      ],
+      [
+        0,
+        24,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        11,
+        0
+      ],
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20,
+        2
+      ],
+      [
+        0,
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        21,
+        0
+      ],
+      [
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        32,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25
+      ]
+    ]
+  }
+}
