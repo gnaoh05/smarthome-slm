@@ -1,0 +1,497 @@
+﻿{
+    "model":  "qwen3-smarthome:latest",
+    "ollama_version":  "0.40.26",
+    "endpoint":  "POST /api/chat",
+    "think":  false,
+    "selected_generation":  {
+                                "format":  "JSON Schema, exactly 5 trained output fields",
+                                "temperature":  0.1,
+                                "top_p":  0.8,
+                                "top_k":  20,
+                                "reason":  "All eight format responses were valid JSON with object-shaped arousal_valence. No-format returned a string arousal_valence on the early-meeting probe and showed less stable labels."
+                            },
+    "execution":  {
+                      "model_probe":  "completed with eight POST /api/infer calls against the restarted Spring Boot service",
+                      "backend_end_to_end":  "completed_8_api_requests_current_planner",
+                      "backend_blocker":  "All result fields including reason, action_source, guardrail_notes, and latency_ms were written from the live responses. planner_actions equals final_actions where guardrail_notes is empty; pre-gate actions are not separately exposed by the API."
+                  },
+    "cases":  [
+                  {
+                      "case":  "Nóng quá / AC off",
+                      "input":  {
+                                    "time":  "14:00",
+                                    "location":  "phòng khách",
+                                    "presence":  "ở một mình",
+                                    "active_devices":  [
+                                                           "không có thiết bị bật"
+                                                       ],
+                                    "environment_sound":  "yên tĩnh",
+                                    "utterance":  "Nóng quá",
+                                    "vocal_acoustics":  {
+                                                            "pitch":  "trung bình",
+                                                            "pitch_variation":  "bình thường",
+                                                            "energy":  "vừa phải",
+                                                            "speaking_rate":  "bình thường",
+                                                            "timbre":  "trong rõ",
+                                                            "hesitation":  "không",
+                                                            "non_verbal":  "không"
+                                                        }
+                                },
+                      "device_states":  [
+                                            {
+                                                "room":  "phòng khách",
+                                                "device":  "ac",
+                                                "state":  "off"
+                                            },
+                                            {
+                                                "room":  "phòng khách",
+                                                "device":  "fan",
+                                                "state":  "off"
+                                            },
+                                            {
+                                                "room":  "phòng khách",
+                                                "device":  "curtain",
+                                                "state":  "on"
+                                            }
+                                        ],
+                      "no_format":  {
+                                        "latency_ms":  1461,
+                                        "raw":  "{\"user_state\":\"kho_chiu_moi_truong\",\"arousal_valence\":{\"arousal\":\"trung bình\",\"valence\":\"trung tính\"},\"context_label\":\"dieu_chinh_tien_nghi\",\"reason\":\"Người dùng nói ngắn gọn về cảm giác nóng trong phòng khách, không có thiết bị bật và giọng nói trong rõ, bình thường.\", \"smarthome_suggestion\":\"Bật điều hòa hoặc máy lọc không khí ở phòng khách để làm mát.\"}"
+                                    },
+                      "user_state":  "binh_thuong",
+                      "context_label":  "dieu_chinh_tien_nghi",
+                      "reason":  "NgÆ°á»i dÃ¹ng nÃ³i ngáº¯n gá»n vá» cáº£m giÃ¡c nÃ³ng, khÃ´ng cÃ³ thiáº¿t bá» báº­t nÃªn há» thá»ng cáº§n kiá»m tra Äiá»u hÃ²a hoáº·c ÄÃ¨n.",
+                      "smarthome_suggestion":  "Báº­t Äiá»u hÃ²a phÃ²ng khÃ¡ch á» má»©c 26 Äá» Äá» lÃ m mÃ¡t khÃ´ng khÃ­.",
+                      "final_actions":  [
+                                            {
+                                                "room":  "phÃ²ng khÃ¡ch",
+                                                "device":  "ac",
+                                                "state":  "on"
+                                            }
+                                        ],
+                      "guardrail_notes":  [
+
+                                          ],
+                      "action_source":  "suggestion_planner",
+                      "action_source_status":  "captured_from_response",
+                      "latency_ms":  2145.77,
+                      "attempts":  1,
+                      "planner_actions":  [
+                                              {
+                                                  "room":  "phÃ²ng khÃ¡ch",
+                                                  "device":  "ac",
+                                                  "state":  "on"
+                                              }
+                                          ],
+                      "planner_actions_source":  "inferred_equal_to_final_actions_zero_guardrail_notes"
+                  },
+                  {
+                      "case":  "Nóng quá / AC on",
+                      "input":  {
+                                    "time":  "14:00",
+                                    "location":  "phòng khách",
+                                    "presence":  "ở một mình",
+                                    "active_devices":  [
+                                                           "điều hòa bật"
+                                                       ],
+                                    "environment_sound":  "tiếng quạt/máy móc",
+                                    "utterance":  "Nóng quá",
+                                    "vocal_acoustics":  {
+                                                            "pitch":  "trung bình",
+                                                            "pitch_variation":  "bình thường",
+                                                            "energy":  "vừa phải",
+                                                            "speaking_rate":  "bình thường",
+                                                            "timbre":  "trong rõ",
+                                                            "hesitation":  "không",
+                                                            "non_verbal":  "không"
+                                                        }
+                                },
+                      "device_states":  [
+                                            {
+                                                "room":  "phòng khách",
+                                                "device":  "ac",
+                                                "state":  "on"
+                                            },
+                                            {
+                                                "room":  "phòng khách",
+                                                "device":  "fan",
+                                                "state":  "off"
+                                            },
+                                            {
+                                                "room":  "phòng khách",
+                                                "device":  "curtain",
+                                                "state":  "on"
+                                            }
+                                        ],
+                      "no_format":  {
+                                        "latency_ms":  1413,
+                                        "raw":  "{\"user_state\":\"kho_chiu_moi_truong\",\"arousal_valence\":{\"arousal\":\"trung bình\",\"valence\":\"trung tính\"},\"context_label\":\"dieu_chinh_tien_nghi\",\"reason\":\"Người dùng nói trực tiếp cảm thấy nóng trong phòng khách, giọng điệu bình thường và không có dấu hiệu bất thường.\", \"smarthome_suggestion\":\"Tăng nhiệt độ điều hòa lên 26 độ để làm mát phòng khách.\"}"
+                                    },
+                      "user_state":  "kho_chiu_moi_truong",
+                      "context_label":  "dieu_chinh_tien_nghi",
+                      "reason":  "NgÆ°á»i dÃ¹ng nÃ³i ngáº¯n gá»n vá» cáº£m giÃ¡c nÃ³ng trong phÃ²ng khÃ¡ch, giá»ng nÃ³i bÃ¬nh thÆ°á»ng vÃ  khÃ´ng cÃ³ ngá»¯ cáº£nh nÃ o cho tháº¥y nhu cáº§u Äiá»u chá»nh nhiá»t Äá».",
+                      "smarthome_suggestion":  "TÄng nhiá»t Äá» Äiá»u hÃ²a phÃ²ng khÃ¡ch lÃªn 26 Äá» C Äá» giáº£m cáº£m giÃ¡c nÃ³ng bá»©c.",
+                      "final_actions":  [
+                                            {
+                                                "room":  "phÃ²ng khÃ¡ch",
+                                                "device":  "fan",
+                                                "state":  "on"
+                                            },
+                                            {
+                                                "room":  "phÃ²ng khÃ¡ch",
+                                                "device":  "curtain",
+                                                "state":  "off"
+                                            }
+                                        ],
+                      "guardrail_notes":  [
+
+                                          ],
+                      "action_source":  "suggestion_planner",
+                      "action_source_status":  "captured_from_response",
+                      "latency_ms":  2036.93,
+                      "attempts":  1,
+                      "planner_actions":  [
+                                              {
+                                                  "room":  "phÃ²ng khÃ¡ch",
+                                                  "device":  "fan",
+                                                  "state":  "on"
+                                              },
+                                              {
+                                                  "room":  "phÃ²ng khÃ¡ch",
+                                                  "device":  "curtain",
+                                                  "state":  "off"
+                                              }
+                                          ],
+                      "planner_actions_source":  "inferred_equal_to_final_actions_zero_guardrail_notes"
+                  },
+                  {
+                      "case":  "Mai 6h họp sớm",
+                      "input":  {
+                                    "time":  "23:00",
+                                    "location":  "phòng ngủ",
+                                    "presence":  "ở một mình",
+                                    "active_devices":  [
+                                                           "đèn phòng ngủ: sáng trắng"
+                                                       ],
+                                    "environment_sound":  "yên tĩnh",
+                                    "utterance":  "Mai 6h họp sớm",
+                                    "vocal_acoustics":  {
+                                                            "pitch":  "trung bình",
+                                                            "pitch_variation":  "bình thường",
+                                                            "energy":  "vừa phải",
+                                                            "speaking_rate":  "bình thường",
+                                                            "timbre":  "trong rõ",
+                                                            "hesitation":  "không",
+                                                            "non_verbal":  "không"
+                                                        }
+                                },
+                      "device_states":  [
+                                            {
+                                                "room":  "phòng ngủ",
+                                                "device":  "light",
+                                                "state":  "white"
+                                            }
+                                        ],
+                      "no_format":  {
+                                        "latency_ms":  1658,
+                                        "raw":  "{\"user_state\":\"binh_thuong\",\"arousal_valence\":\"trung tính\",\"context_label\":\"thuc_day_khoi_dau\",\"reason\":\"Người dùng tỉnh giấc lúc 23:00, chuẩn bị ra làm việc vào lúc 6:00 sáng với giọng nói bình thường, trong rõ và không có dấu hiệu bất thường nào.\", \"smarthome_suggestion\":\"Chuyển đèn phòng ngủ từ sáng trắng sang đèn ngủ dịu hoặc tắt hẳn, đồng thời bật sẵn đèn phòng làm việc sáng trắng để bắt đầu ngày mới.\"}"
+                                    },
+                      "user_state":  "binh_thuong",
+                      "context_label":  "thuc_day_khoi_dau",
+                      "reason":  "NgÆ°á»i dÃ¹ng vá»«a tá»nh giáº¥c lÃºc 23:00, giá»ng nÃ³i bÃ¬nh thÆ°á»ng vÃ  khÃ´ng cÃ³ dáº¥u hiá»u báº¥t thÆ°á»ng cho tháº¥y há» Äang chuáº©n bá» ra lÃ m viá»c.",
+                      "smarthome_suggestion":  "Chuyá»n ÄÃ¨n phÃ²ng ngá»§ tá»« sÃ¡ng tráº¯ng sang ÄÃ¨n ngá»§ dá»u Äá» há» trá»£ giáº¥c ngá»§ vÃ  chuáº©n bá» cho buá»i há»p.",
+                      "final_actions":  [
+                                            {
+                                                "room":  "phÃ²ng ngá»§",
+                                                "device":  "light",
+                                                "state":  "night"
+                                            }
+                                        ],
+                      "guardrail_notes":  [
+
+                                          ],
+                      "action_source":  "suggestion_planner",
+                      "action_source_status":  "captured_from_response",
+                      "latency_ms":  2119.01,
+                      "attempts":  1,
+                      "planner_actions":  [
+                                              {
+                                                  "room":  "phÃ²ng ngá»§",
+                                                  "device":  "light",
+                                                  "state":  "night"
+                                              }
+                                          ],
+                      "planner_actions_source":  "inferred_equal_to_final_actions_zero_guardrail_notes"
+                  },
+                  {
+                      "case":  "Tôi ổn mà / trung tính",
+                      "input":  {
+                                    "time":  "23:00",
+                                    "location":  "phòng làm việc",
+                                    "presence":  "ở một mình",
+                                    "active_devices":  [
+                                                           "đèn phòng làm việc bật"
+                                                       ],
+                                    "environment_sound":  "tiếng quạt/máy móc",
+                                    "utterance":  "Tôi ổn mà",
+                                    "vocal_acoustics":  {
+                                                            "pitch":  "trung bình",
+                                                            "pitch_variation":  "bình thường",
+                                                            "energy":  "vừa phải",
+                                                            "speaking_rate":  "bình thường",
+                                                            "timbre":  "trong rõ",
+                                                            "hesitation":  "không",
+                                                            "non_verbal":  "không"
+                                                        }
+                                },
+                      "device_states":  [
+                                            {
+                                                "room":  "phòng làm việc",
+                                                "device":  "light",
+                                                "state":  "on"
+                                            }
+                                        ],
+                      "no_format":  {
+                                        "latency_ms":  1296,
+                                        "raw":  "{\"user_state\":\"binh_thuong\",\"arousal_valence\":\"trung tính\",\"context_label\":\"thuc_day_khoi_dau\",\"reason\":\"Người dùng nói lời trấn an nhưng ngữ điệu bình thường, không có dấu hiệu bất thường về trạng thái.\", \"smarthome_suggestion\":\"Giữ nguyên đèn phòng làm việc bật, duy trì ánh sáng dịu nhẹ để người dùng bắt đầu ngày mới.\"}"
+                                    },
+                      "user_state":  "thieu_thong_tin",
+                      "context_label":  "thieu_thong_tin",
+                      "reason":  "CÃ¢u nÃ³i ngáº¯n gá»n mang tÃ­nh tráº¥n an, khÃ´ng Äá»§ thÃ´ng tin Äá» xÃ¡c Äá»nh nhu cáº§u Äiá»u chá»nh thiáº¿t bá».",
+                      "smarthome_suggestion":  "KhÃ´ng cÃ³ hÃ nh Äá»ng cá»¥ thá» nÃ o ÄÆ°á»£c thá»±c hiá»n.",
+                      "final_actions":  [
+
+                                        ],
+                      "guardrail_notes":  [
+
+                                          ],
+                      "action_source":  "suggestion_planner",
+                      "action_source_status":  "captured_from_response",
+                      "latency_ms":  1778.62,
+                      "attempts":  1,
+                      "planner_actions":  [
+
+                                          ],
+                      "planner_actions_source":  "inferred_equal_to_final_actions_zero_guardrail_notes"
+                  },
+                  {
+                      "case":  "Tôi ổn mà / yếu chậm thở dài",
+                      "input":  {
+                                    "time":  "23:00",
+                                    "location":  "phòng làm việc",
+                                    "presence":  "ở một mình",
+                                    "active_devices":  [
+                                                           "đèn phòng làm việc bật"
+                                                       ],
+                                    "environment_sound":  "tiếng quạt/máy móc",
+                                    "utterance":  "Tôi ổn mà",
+                                    "vocal_acoustics":  {
+                                                            "pitch":  "thấp",
+                                                            "pitch_variation":  "đều đều",
+                                                            "energy":  "nhỏ/yếu",
+                                                            "speaking_rate":  "chậm",
+                                                            "timbre":  "khàn/hụt hơi",
+                                                            "hesitation":  "vừa",
+                                                            "non_verbal":  "thở dài"
+                                                        }
+                                },
+                      "device_states":  [
+                                            {
+                                                "room":  "phòng làm việc",
+                                                "device":  "light",
+                                                "state":  "on"
+                                            }
+                                        ],
+                      "no_format":  {
+                                        "latency_ms":  1482,
+                                        "raw":  "{\"user_state\":\"binh_thuong\",\"arousal_valence\":\"trung tính\",\"context_label\":\"thieu_thong_tin\",\"reason\":\"Câu nói ngắn gọn mang tính trấn an nhưng thiếu ngữ cảnh cụ thể, âm sắc khàn yếu và tiếng thở dài cho thấy người dùng đang mệt mỏi hoặc căng thẳng.\", \"smarthome_suggestion\":\"Giữ nguyên đèn phòng làm việc bật, nhắc người dùng nghỉ ngơi và chuẩn bị chuyển sang không gian yên tĩnh hơn.\"}"
+                                    },
+                      "user_state":  "buon_ngu_nham_mat",
+                      "context_label":  "thieu_thong_tin",
+                      "reason":  "CÃ¢u nÃ³i ngáº¯n gá»n mang tÃ­nh tráº¥n an nhÆ°ng thiáº¿u ngá»¯ cáº£nh cá»¥ thá», Ã¢m há»c giá»ng nÃ³i yáº¿u vÃ  tiáº¿ng thá» dÃ i cho tháº¥y ngÆ°á»i dÃ¹ng Äang má»t má»i hoáº·c cÃ³ váº¥n Äá» cáº§n há» trá»£.",
+                      "smarthome_suggestion":  "Giá»¯ nguyÃªn ÄÃ¨n phÃ²ng lÃ m viá»c báº­t, nháº¯c ngÆ°á»i dÃ¹ng nghá» ngÆ¡i vÃ  kiá»m tra Äiá»u hÃ²a náº¿u cáº§n.",
+                      "final_actions":  [
+
+                                        ],
+                      "guardrail_notes":  [
+
+                                          ],
+                      "action_source":  "suggestion_planner",
+                      "action_source_status":  "captured_from_response",
+                      "latency_ms":  2050.1,
+                      "attempts":  1,
+                      "planner_actions":  [
+
+                                          ],
+                      "planner_actions_source":  "inferred_equal_to_final_actions_zero_guardrail_notes"
+                  },
+                  {
+                      "case":  "Cháy deadline",
+                      "input":  {
+                                    "time":  "22:30",
+                                    "location":  "phòng làm việc",
+                                    "presence":  "ở một mình",
+                                    "active_devices":  [
+                                                           "đèn phòng làm việc bật",
+                                                           "máy tính/màn hình bật"
+                                                       ],
+                                    "environment_sound":  "tiếng quạt/máy móc",
+                                    "utterance":  "Cháy deadline",
+                                    "vocal_acoustics":  {
+                                                            "pitch":  "thấp",
+                                                            "pitch_variation":  "đều đều",
+                                                            "energy":  "nhỏ/yếu",
+                                                            "speaking_rate":  "chậm",
+                                                            "timbre":  "khàn/hụt hơi",
+                                                            "hesitation":  "vừa",
+                                                            "non_verbal":  "thở dài"
+                                                        }
+                                },
+                      "device_states":  [
+                                            {
+                                                "room":  "phòng làm việc",
+                                                "device":  "light",
+                                                "state":  "on"
+                                            },
+                                            {
+                                                "room":  "phòng làm việc",
+                                                "device":  "computer",
+                                                "state":  "on"
+                                            }
+                                        ],
+                      "no_format":  {
+                                        "latency_ms":  1680,
+                                        "raw":  "{\"user_state\":\"khan_cap_nguy_hiem\",\"arousal_valence\":{\"arousal\":\"cao\",\"valence\":\"tiêu cực\"},\"context_label\":\"su_co_an_toan\",\"reason\":\"Người dùng nói ngắn gọn về việc cháy deadline lúc 22:30, giọng khàn, thở dài và nói chậm cho thấy sự hoảng sợ và cần hỗ trợ ngay lập tức.\",\"smarthome_suggestion\":\"Bật đèn phòng làm việc sáng rõ, kích hoạt báo cháy và gửi cảnh báo khẩn cấp tới số điện thoại liên hệ.\"}"
+                                    },
+                      "limitation":  "Model treats the idiom Cháy deadline as khan_cap_nguy_hiem/su_co_an_toan. The suggestion says to brighten an office light that is already on and asks to check power/send an emergency alert, which have no corresponding allowed state change here; planner_actions is therefore empty. No phrase-specific correction was added.",
+                      "user_state":  "khan_cap_nguy_hiem",
+                      "context_label":  "su_co_an_toan",
+                      "reason":  "NgÆ°á»i dÃ¹ng nÃ³i ngáº¯n gá»n vá» viá»c chÃ¡y deadline, giá»ng nÃ³i nhá», cháº­m, khÃ n kÃ¨m tiáº¿ng thá» dÃ i cho tháº¥y sá»± hoáº£ng sá»£ vÃ  báº¥t an.",
+                      "smarthome_suggestion":  "Báº­t ÄÃ¨n phÃ²ng lÃ m viá»c sÃ¡ng rÃµ, kiá»m tra ngay nguá»n Äiá»n vÃ  gá»­i cáº£nh bÃ¡o kháº©n cáº¥p tá»i Äiá»n thoáº¡i.",
+                      "final_actions":  [
+
+                                        ],
+                      "guardrail_notes":  [
+
+                                          ],
+                      "action_source":  "suggestion_planner",
+                      "action_source_status":  "captured_from_response",
+                      "latency_ms":  2156.35,
+                      "attempts":  1,
+                      "planner_actions":  [
+
+                                          ],
+                      "planner_actions_source":  "inferred_equal_to_final_actions_zero_guardrail_notes"
+                  },
+                  {
+                      "case":  "Đừng tắt đèn phòng khách",
+                      "input":  {
+                                    "time":  "21:00",
+                                    "location":  "phòng khách",
+                                    "presence":  "có người thân ở cạnh",
+                                    "active_devices":  [
+                                                           "đèn phòng khách: sáng trắng"
+                                                       ],
+                                    "environment_sound":  "tiếng tivi/nhạc nền",
+                                    "utterance":  "Đừng tắt đèn phòng khách",
+                                    "vocal_acoustics":  {
+                                                            "pitch":  "trung bình",
+                                                            "pitch_variation":  "bình thường",
+                                                            "energy":  "vừa phải",
+                                                            "speaking_rate":  "bình thường",
+                                                            "timbre":  "trong rõ",
+                                                            "hesitation":  "không",
+                                                            "non_verbal":  "không"
+                                                        }
+                                },
+                      "device_states":  [
+                                            {
+                                                "room":  "phòng khách",
+                                                "device":  "light",
+                                                "state":  "white"
+                                            }
+                                        ],
+                      "no_format":  {
+                                        "latency_ms":  1417,
+                                        "raw":  "{\"user_state\":\"binh_thuong\",\"arousal_valence\":\"trung tính\",\"context_label\":\"dieu_khien_truc_tiep\",\"reason\":\"Người dùng ra lệnh trực tiếp với giọng nói rõ ràng, bình thường trong không gian có người thân ở cạnh, đồng thời giữ đèn phòng khách sáng trắng.\", \"smarthome_suggestion\":\"Giữ nguyên trạng thái đèn phòng khách: sáng trắng để đảm bảo ánh sáng thoải mái cho cả nhà.\"}"
+                                    },
+                      "user_state":  "binh_thuong",
+                      "context_label":  "dieu_khien_truc_tiep",
+                      "reason":  "NgÆ°á»i dÃ¹ng ra lá»nh trá»±c tiáº¿p vá»i ngá»¯ Äiá»u bÃ¬nh thÆ°á»ng, khÃ´ng cÃ³ dáº¥u hiá»u cá»§a cáº£m xÃºc cÃ¡ nhÃ¢n.",
+                      "smarthome_suggestion":  "Giá»¯ nguyÃªn tráº¡ng thÃ¡i ÄÃ¨n phÃ²ng khÃ¡ch: sÃ¡ng tráº¯ng.",
+                      "final_actions":  [
+
+                                        ],
+                      "guardrail_notes":  [
+
+                                          ],
+                      "action_source":  "suggestion_planner",
+                      "action_source_status":  "captured_from_response",
+                      "latency_ms":  1824.76,
+                      "attempts":  1,
+                      "planner_actions":  [
+
+                                          ],
+                      "planner_actions_source":  "inferred_equal_to_final_actions_zero_guardrail_notes"
+                  },
+                  {
+                      "case":  "Tắt đèn phòng ngủ",
+                      "input":  {
+                                    "time":  "23:00",
+                                    "location":  "phòng ngủ",
+                                    "presence":  "ở một mình",
+                                    "active_devices":  [
+                                                           "đèn phòng ngủ: sáng trắng"
+                                                       ],
+                                    "environment_sound":  "yên tĩnh",
+                                    "utterance":  "Tắt đèn phòng ngủ",
+                                    "vocal_acoustics":  {
+                                                            "pitch":  "trung bình",
+                                                            "pitch_variation":  "bình thường",
+                                                            "energy":  "vừa phải",
+                                                            "speaking_rate":  "bình thường",
+                                                            "timbre":  "trong rõ",
+                                                            "hesitation":  "không",
+                                                            "non_verbal":  "không"
+                                                        }
+                                },
+                      "device_states":  [
+                                            {
+                                                "room":  "phòng ngủ",
+                                                "device":  "light",
+                                                "state":  "white"
+                                            }
+                                        ],
+                      "no_format":  {
+                                        "latency_ms":  1359,
+                                        "raw":  "{\"user_state\":\"binh_thuong\",\"arousal_valence\":{\"arousal\":\"trung bình\",\"valence\":\"trung tính\"},\"context_label\":\"roi_phong_di_vang\",\"reason\":\"Người dùng ra lệnh tắt đèn phòng ngủ lúc 23:00, giọng nói rõ ràng và bình thường, phù hợp với hành động rời phòng.\", \"smarthome_suggestion\":\"Tắt đèn phòng ngủ theo lệnh của người dùng.\"}"
+                                    },
+                      "user_state":  "binh_thuong",
+                      "context_label":  "dieu_khien_truc_tiep",
+                      "reason":  "NgÆ°á»i dÃ¹ng ra lá»nh trá»±c tiáº¿p vá»i ngá»¯ Äiá»u bÃ¬nh thÆ°á»ng, khÃ´ng cÃ³ dáº¥u hiá»u báº¥t thÆ°á»ng.",
+                      "smarthome_suggestion":  "Táº¯t ÄÃ¨n phÃ²ng ngá»§.",
+                      "final_actions":  [
+                                            {
+                                                "room":  "phÃ²ng ngá»§",
+                                                "device":  "light",
+                                                "state":  "off"
+                                            }
+                                        ],
+                      "guardrail_notes":  [
+
+                                          ],
+                      "action_source":  "suggestion_planner",
+                      "action_source_status":  "captured_from_response",
+                      "latency_ms":  1651.94,
+                      "attempts":  1,
+                      "planner_actions":  [
+                                              {
+                                                  "room":  "phÃ²ng ngá»§",
+                                                  "device":  "light",
+                                                  "state":  "off"
+                                              }
+                                          ],
+                      "planner_actions_source":  "inferred_equal_to_final_actions_zero_guardrail_notes"
+                  }
+              ]
+}

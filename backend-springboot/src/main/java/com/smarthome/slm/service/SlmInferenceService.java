@@ -38,15 +38,16 @@ public class SlmInferenceService {
     private static final Logger log = LoggerFactory.getLogger(SlmInferenceService.class);
 
     private static final String SYSTEM_PROMPT =
-            "Bạn là bộ máy Edge SLM suy luận ngữ cảnh và đề xuất điều khiển SmartHome. Đọc toàn bộ JSON đầu vào gồm time, location, presence, active_devices, device_states, environment_sound, utterance và vocal_acoustics. " +
-            "Kết hợp lời nói với tín hiệu âm học; vocal_acoustics là bằng chứng bổ trợ, không được tự nó phủ định nội dung rõ ràng. " +
-            "Dùng device_states làm trạng thái hiện tại có thẩm quyền và allowlist đính kèm làm ma trận duy nhất các room/device/state hợp lệ. " +
-            "Diễn giải lời nói tự nhiên về nhu cầu hoặc sự khó chịu trong môi trường gia đình như một mục tiêu điều khiển khi bằng chứng đủ rõ. Chọn thay đổi tối thiểu bằng thiết bị hợp lệ phù hợp nhất. " +
-            "Chỉ đưa vào actions các thay đổi cần thiết; không trả action nếu trạng thái hiện tại đã đạt mục tiêu. Nếu một thiết bị đang bật nhưng vẫn không đáp ứng mục tiêu, cân nhắc thiết bị hợp lệ khác trong toàn bộ device_states thay vì dừng ở no-op; không bật nhiều thiết bị không cần thiết. " +
-            "Không bịa thiết bị, trạng thái, sự hiện diện hoặc ý định không có trong đầu vào. Không tự sinh hành động chỉ từ ngữ cảnh mơ hồ. " +
-            "actions và smarthome_suggestion phải nhất quán: suggestion chỉ mô tả các thay đổi có trong actions; nếu actions rỗng thì không khẳng định thiết bị đã được thay đổi. " +
-            "Tuân thủ an toàn: không bật stove/heater khi trẻ nhỏ ở một mình; chỉ mở cửa khi câu có ý định mở cửa rõ; không tắt đèn phòng ngủ của người cao tuổi ở một mình mà hạ về night. " +
-            "Trả duy nhất một JSON object khớp hoàn toàn với JSON Schema được gửi trong format; không thêm markdown, giải thích hoặc nội dung ngoài JSON.";
+            "Bạn là hệ thống Edge SLM suy luận trạng thái và ngữ cảnh SmartHome. " +
+            "Dựa vào bối cảnh phòng, thiết bị, âm thanh môi trường, lời nói và đặc trưng âm học (nếu có), " +
+            "hãy trả về DUY NHẤT một JSON hợp lệ gồm: user_state, arousal_valence (arousal, valence), " +
+            "context_label, reason, smarthome_suggestion.\n" +
+            "user_state hợp lệ: binh_thuong | thoai_mai_vui_ve | met_moi_kiet_suc | buon_ngu_nham_mat | " +
+            "doi_khat_nhu_cau_co_ban | kho_chiu_moi_truong | lo_au_bat_an | buc_boi_cang_thang | " +
+            "khan_cap_nguy_hiem | thieu_thong_tin.\n" +
+            "context_label hợp lệ: dieu_khien_truc_tiep | nau_an_an_uong | nghi_ngoi_ngu | lam_viec_hoc_tap | " +
+            "giai_tri_thu_gian | tiep_khach_sum_hop | dieu_chinh_tien_nghi | roi_phong_di_vang | " +
+            "thuc_day_khoi_dau | canh_bao_an_ninh | su_co_an_toan | thieu_thong_tin.";
 
     private static final Set<String> ALLOWED_USER_STATES = Set.of(
             "binh_thuong", "thoai_mai_vui_ve", "met_moi_kiet_suc", "buon_ngu_nham_mat",
@@ -65,12 +66,42 @@ public class SlmInferenceService {
     private static final Set<String> ALLOWED_PRESENCE = Set.of(
             "ở một mình", "có người thân ở cạnh", "có khách/bạn bè", "trẻ nhỏ ở một mình", "người cao tuổi ở một mình"
     );
+    private static final Map<String, Set<String>> ACTIVE_DEVICE_ROOMS = Map.ofEntries(
+            Map.entry("đèn phòng khách: sáng trắng", Set.of("phòng khách")),
+            Map.entry("đèn phòng khách: vàng ấm", Set.of("phòng khách")),
+            Map.entry("đèn phòng khách: xem phim", Set.of("phòng khách")),
+            Map.entry("đèn phòng khách: tắt", Set.of("phòng khách")),
+            Map.entry("đèn phòng ngủ: sáng trắng", Set.of("phòng ngủ")),
+            Map.entry("đèn phòng ngủ: thư giãn", Set.of("phòng ngủ")),
+            Map.entry("đèn phòng ngủ: đèn ngủ dịu", Set.of("phòng ngủ")),
+            Map.entry("đèn phòng ngủ: tắt", Set.of("phòng ngủ")),
+            Map.entry("đèn bếp sáng", Set.of("phòng bếp")),
+            Map.entry("đèn bàn ăn ấm", Set.of("phòng bếp")),
+            Map.entry("đèn phòng làm việc bật", Set.of("phòng làm việc")),
+            Map.entry("đèn bàn làm việc bật", Set.of("phòng làm việc")),
+            Map.entry("đèn sảnh bật", Set.of("cửa nhà")),
+            Map.entry("đèn phòng vệ sinh bật", Set.of("phòng vệ sinh")),
+            Map.entry("điều hòa bật", Set.of("phòng khách", "phòng ngủ", "phòng làm việc")),
+            Map.entry("quạt bật", Set.of("phòng khách", "phòng bếp", "phòng ngủ", "phòng làm việc")),
+            Map.entry("quạt hút mùi bật", Set.of("phòng bếp")),
+            Map.entry("quạt thông gió bật", Set.of("phòng vệ sinh")),
+            Map.entry("tivi/loa đang bật", Set.of("phòng khách", "phòng ngủ")),
+            Map.entry("máy tính/màn hình bật", Set.of("phòng ngủ", "phòng làm việc")),
+            Map.entry("bếp/ấm đun đang bật", Set.of("phòng bếp")),
+            Map.entry("bình nóng lạnh bật", Set.of("phòng vệ sinh")),
+            Map.entry("rèm đang mở", Set.of("phòng khách", "phòng ngủ", "phòng làm việc")),
+            Map.entry("cửa chính đang mở", Set.of("cửa nhà")),
+            Map.entry("cửa chính chưa khóa", Set.of("cửa nhà")),
+            Map.entry("cửa chính đã khóa", Set.of("cửa nhà")),
+            Map.entry("không có thiết bị bật", Set.of("phòng khách", "phòng bếp", "phòng ngủ", "phòng làm việc", "cửa nhà", "phòng vệ sinh"))
+    );
 
     private final ObjectMapper objectMapper;
     private final HttpClient httpClient;
     private final Map<String, Object> outputSchema;
     private final MqttService mqttService;
     private final SafetyGate safetyGate;
+    private final SuggestionActionPlanner suggestionActionPlanner;
     private final AtomicBoolean jsonFormatFallbackLogged = new AtomicBoolean(false);
 
     @Value("${ollama.base-url}")
@@ -105,10 +136,12 @@ public class SlmInferenceService {
     private int whisperTimeoutSeconds;
 
     @Autowired
-    public SlmInferenceService(ObjectMapper objectMapper, MqttService mqttService, SafetyGate safetyGate) throws Exception {
+    public SlmInferenceService(ObjectMapper objectMapper, MqttService mqttService, SafetyGate safetyGate,
+                               SuggestionActionPlanner suggestionActionPlanner) throws Exception {
         this.objectMapper = objectMapper;
         this.mqttService = mqttService;
         this.safetyGate = safetyGate;
+        this.suggestionActionPlanner = suggestionActionPlanner;
         this.httpClient = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(10))
                 .build();
@@ -116,11 +149,13 @@ public class SlmInferenceService {
         String schemaJson = """
             {
               "type": "object",
-              "required": ["reason", "arousal_valence", "user_state", "context_label", "smarthome_suggestion", "actions"],
+              "additionalProperties": false,
+              "required": ["user_state", "arousal_valence", "context_label", "reason", "smarthome_suggestion"],
               "properties": {
                 "reason": {"type": "string"},
                 "arousal_valence": {
                   "type": "object",
+                  "additionalProperties": false,
                   "required": ["arousal", "valence"],
                   "properties": {
                     "arousal": {"type": "string", "enum": ["thấp", "trung bình", "cao"]},
@@ -135,24 +170,15 @@ public class SlmInferenceService {
                   "type": "string",
                   "enum": ["dieu_khien_truc_tiep", "nau_an_an_uong", "nghi_ngoi_ngu_nghi", "lam_viec_hoc_tap", "giai_tri_thu_gian", "tiep_khach_sum_hop", "dieu_chinh_tien_nghi", "roi_phong_di_vang", "thuc_day_khoi_dau", "canh_bao_an_ninh", "su_co_an_toan", "thieu_thong_tin"]
                 },
-                "smarthome_suggestion": {"type": "string"},
-                "actions": {"type": "array", "maxItems": 16, "items": {
-                  "type": "object", "required": ["room", "device", "state"], "additionalProperties": false,
-                  "properties": {
-                    "room": {"type": "string", "enum": %s},
-                    "device": {"type": "string", "enum": %s},
-                    "state": {"type": "string", "enum": %s}
-                  }
-                }},
-                "guardrail_notes": {"type": "array", "items": {"type": "string"}, "maxItems": 12}
+                "smarthome_suggestion": {"type": "string"}
               }
             }
-            """.formatted(
-                objectMapper.writeValueAsString(MqttService.ROOM_DEVICE_STATES.keySet()),
-                objectMapper.writeValueAsString(MqttService.allDevices()),
-                objectMapper.writeValueAsString(MqttService.allStates())
-        );
+            """;
         this.outputSchema = objectMapper.readValue(schemaJson, new TypeReference<>() {});
+    }
+
+    public SlmInferenceService(ObjectMapper objectMapper, MqttService mqttService, SafetyGate safetyGate) throws Exception {
+        this(objectMapper, mqttService, safetyGate, new SuggestionActionPlanner());
     }
 
     public SlmInferenceService(ObjectMapper objectMapper, MqttService mqttService) throws Exception {
@@ -302,11 +328,7 @@ public class SlmInferenceService {
             double temperature = (attempt == 1) ? configuredTemperature : retryTemperature;
             int numPredict = (attempt == 1) ? configuredNumPredict : retryNumPredict;
             try {
-                String compactUserJson = objectMapper.writeValueAsString(input);
-                String prompt = SYSTEM_PROMPT + "\nALLOWLIST CHÍNH XÁC (room -> device[state]): " + mqttService.describeAllowlist()
-                        + "\nPresence hợp lệ được giới hạn bởi schema; coi presence và device_states là dữ liệu đầu vào có thẩm quyền. "
-                        + "Không suy diễn thêm sự hiện diện hoặc trạng thái thiết bị.";
-                if (attempt == 2) prompt += "\nPhản hồi trước không thỏa schema hoặc allowlist. Hãy sửa đầu ra để tuân thủ JSON Schema và chỉ dùng tổ hợp room/device/state hợp lệ.";
+                String compactUserJson = objectMapper.writeValueAsString(modelInput(input));
                 Map<String, Object> payload = new LinkedHashMap<>();
                 payload.put("model", modelName);
                 payload.put("stream", false);
@@ -314,7 +336,7 @@ public class SlmInferenceService {
                 payload.put("keep_alive", keepAlive);
                 payload.put("format", outputSchema);
                 payload.put("messages", List.of(
-                        Map.of("role", "system", "content", prompt),
+                        Map.of("role", "system", "content", SYSTEM_PROMPT),
                         Map.of("role", "user", "content", compactUserJson)
                 ));
                 payload.put("options", Map.of("temperature", temperature, "top_p", configuredTopP, "top_k", configuredTopK, "num_predict", numPredict));
@@ -335,17 +357,14 @@ public class SlmInferenceService {
 
                 JsonNode root = objectMapper.readTree(response.body());
                 String rawContent = root.path("message").path("content").asText("");
-                SafetyGate.Result gateResult = parseValidateAndGuard(rawContent, input);
+                SafetyGate.Result gateResult = parsePlanAndGuard(rawContent, input);
                 SmartHomeOutput parsed = gateResult.output();
 
                 double evalSec = root.path("eval_duration").asDouble(0) / 1_000_000_000.0;
                 int evalCount = root.path("eval_count").asInt(0);
                 double tps = evalSec > 0 ? Math.round((evalCount / evalSec) * 100.0) / 100.0 : 0.0;
 
-                String loggedUtterance = input.utterance().replaceAll("\\s+", " ").trim();
-                if (loggedUtterance.length() > 180) loggedUtterance = loggedUtterance.substring(0, 180) + "…";
-                log.info("[INFER] utterance=\"{}\" user_state={} context_label={} raw_actions={} final_actions={} guardrail_notes={} latency_ms={}",
-                        loggedUtterance,
+                log.info("[INFER] user_state={} context_label={} planner_actions={} final_actions={} guardrail_notes={} latency_ms={}",
                         parsed.userState(),
                         parsed.contextLabel(),
                         objectMapper.writeValueAsString(gateResult.rawActions()),
@@ -353,7 +372,7 @@ public class SlmInferenceService {
                         objectMapper.writeValueAsString(parsed.guardrailNotes()),
                         latencyMs);
 
-                return new InferResponse(true, modelName, input, parsed, latencyMs, tps, attempt);
+                return new InferResponse(true, modelName, input, parsed, latencyMs, tps, attempt, "suggestion_planner");
             } catch (Exception e) {
                 lastError = e;
                 log.warn("SLM attempt {} thất bại ({}): {}", attempt, modelName, e.getMessage());
@@ -386,11 +405,19 @@ public class SlmInferenceService {
 
     private void validateInput(SmartHomeInput input) {
         if (!ALLOWED_PRESENCE.contains(input.presence())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "presence ngoài allowlist schema v3");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "presence ngoài allowlist");
         }
         if (input.activeDevices() == null || input.activeDevices().isEmpty() || input.activeDevices().size() > 12
                 || new HashSet<>(input.activeDevices()).size() != input.activeDevices().size()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "active_devices rỗng, quá dài hoặc trùng lặp");
+        }
+        if (input.activeDevices().size() > 1 && input.activeDevices().contains("không có thiết bị bật")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "active_devices không thể trộn trạng thái rỗng với thiết bị khác");
+        }
+        if (input.activeDevices().stream().anyMatch(device ->
+                !ACTIVE_DEVICE_ROOMS.getOrDefault(device, Set.of()).contains(input.location()))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "active_devices chỉ được chứa trạng thái thiết bị của location hiện tại");
         }
         if (input.deviceStates() != null) {
             Set<String> seen = new HashSet<>();
@@ -406,7 +433,7 @@ public class SlmInferenceService {
         }
     }
 
-    private SafetyGate.Result parseValidateAndGuard(String rawText, SmartHomeInput input) throws Exception {
+    private SafetyGate.Result parsePlanAndGuard(String rawText, SmartHomeInput input) throws Exception {
         String cleaned = rawText.replaceAll("(?s)<think>.*?</think>", "").trim();
         String fence = String.valueOf((char) 96).repeat(3);
         if (cleaned.startsWith(fence)) {
@@ -447,8 +474,38 @@ public class SlmInferenceService {
         outNode.put("reason", reason);
         outNode.put("smarthome_suggestion", suggestion);
 
-        SmartHomeOutput rawOutput = objectMapper.treeToValue(outNode, SmartHomeOutput.class);
-        return safetyGate.apply(input, rawOutput);
+        SmartHomeOutput modelOutput = new SmartHomeOutput(
+                userState,
+                contextLabel,
+                new ArousalValence(arousal, valence),
+                reason,
+                suggestion,
+                List.of(),
+                List.of()
+        );
+        List<SmartHomeAction> plannerActions = suggestionActionPlanner.plan(input, modelOutput);
+        SmartHomeOutput plannedOutput = new SmartHomeOutput(
+                userState,
+                contextLabel,
+                modelOutput.arousalValence(),
+                reason,
+                suggestion,
+                plannerActions,
+                List.of()
+        );
+        return safetyGate.apply(input, plannedOutput);
+    }
+
+    private Map<String, Object> modelInput(SmartHomeInput input) {
+        Map<String, Object> modelInput = new LinkedHashMap<>();
+        modelInput.put("time", input.time());
+        modelInput.put("location", input.location());
+        modelInput.put("presence", input.presence());
+        modelInput.put("active_devices", input.activeDevices());
+        modelInput.put("environment_sound", input.environmentSound());
+        modelInput.put("utterance", input.utterance());
+        modelInput.put("vocal_acoustics", input.vocalAcoustics());
+        return modelInput;
     }
 
     private String normalizeModelName(String name) {

@@ -81,7 +81,8 @@ public class SmartHomeDtos {
             SmartHomeOutput result,
             @JsonProperty("latency_ms") double latencyMs,
             @JsonProperty("tokens_per_sec") double tokensPerSec,
-            int attempts
+        int attempts,
+        @JsonProperty("action_source") String actionSource
     ) {}
 
     public record PresetScenario(
