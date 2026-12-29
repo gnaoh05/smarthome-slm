@@ -1,0 +1,273 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== GOI THU VIEN ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[
+    left=2.5cm,
+    right=2cm,
+    top=2cm,
+    bottom=2cm
+]{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{hyperref}
+
+% ==================== DINH DANG ====================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.25}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\begin{document}
+
+% ==============================================================================
+%                                   TUAN 6
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 6}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 30/11/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Huấn luyện QLoRA cho \texttt{Qwen3-1.7B} trên Google Colab T4 (\texttt{training/train\_qlora\_colab.py}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Nạp mô hình nền 4-bit \texttt{unsloth/Qwen3-1.7B-unsloth-bnb-4bit}
+        bằng thư viện Unsloth; gắn LoRA \texttt{r = 16}, \texttt{lora\_alpha = 32},
+        \texttt{lora\_dropout = 0.05} vào 7 lớp chiếu
+        (\texttt{q/k/v/o/gate/up/down\_proj}).
+
+        \item Tiền xử lý 1.942 mẫu \texttt{train} và 341 mẫu \texttt{val}
+        theo đúng mẫu chat Qwen3 có thẻ \texttt{<think></think>} rỗng;
+        chỉ tính loss trên phần JSON trả lời (gán nhãn \texttt{-100} cho prompt).
+
+        \item Cấu hình huấn luyện: \texttt{EPOCHS = 3}, \texttt{BATCH\_SIZE = 4},
+        \texttt{GRAD\_ACCUM = 4}, \texttt{lr = 2e-4}, \texttt{cosine},
+        \texttt{optim = adamw\_8bit}, \texttt{MAX\_SEQ\_LENGTH = 1024},
+        tự chọn checkpoint tốt nhất theo \texttt{eval\_loss}.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Xuất mô hình GGUF và đóng gói Ollama cục bộ:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Lưu adapter LoRA lên Google Drive và xuất định dạng GGUF
+        lượng tử hóa \texttt{Q8\_0} (\texttt{Qwen3-1.7B.Q8\_0.gguf}).
+
+        \item Tạo \texttt{training/Modelfile} để đóng gói thành mô hình cục bộ
+        \texttt{qwen3-smarthome} chạy trực tiếp trên Ollama.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Đánh giá mô hình QLoRA và thí nghiệm Ablation trên 348 mẫu \texttt{test}:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Chạy chế độ \texttt{qlora} (đủ đầu vào đa phương thức)
+        và chế độ \texttt{ablation\_no\_audio} (gán \texttt{vocal\_acoustics = null})
+        để định lượng đóng góp của đặc trưng âm học giọng nói.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. So sánh QLoRA đầy đủ và Ablation bỏ đặc trưng âm học (348 mẫu)}
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.1cm}
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.3cm}
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.4cm}
+    |>{\centering\arraybackslash}p{1.2cm}|}
+\hline
+\textbf{Cấu hình} &
+\textbf{Schema (\%)} &
+\textbf{Acc (\%)} &
+\textbf{Macro F1 (\%)} &
+\textbf{F1 Mâu thuẫn} &
+\textbf{Ctx Acc (\%)} &
+\textbf{Mean (ms)} &
+\textbf{VRAM (MB)}\\
+\hline
+3. Few-shot (mốc Tuần 5) & 100,00 & 35,34 & 21,90 & 14,03 & 22,41 & 4.276,88 & 1.711\\
+\hline
+4. Ablation (bỏ âm học) & 100,00 & 64,66 & 66,21 & 42,85 & 66,67 & 4.540,14 & 2.315\\
+\hline
+5. Fine-tune QLoRA & 100,00 & \textbf{78,16} & \textbf{78,85} & \textbf{63,32} & \textbf{70,69} & 4.927,61 & 2.315\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item Script huấn luyện \texttt{training/train\_qlora\_colab.py} (292 dòng)
+    và tệp đóng gói \texttt{training/Modelfile}.
+    \item Mô hình Ollama cục bộ \texttt{qwen3-smarthome} (GGUF \texttt{Q8\_0}).
+    \item Báo cáo kết quả \texttt{results/qlora\_*}, \texttt{results/ablation\_no\_audio\_*}
+    và bảng tổng hợp \texttt{results/comparison\_table.csv}.
+\end{itemize}
+
+\textbf{2.3. Phân tích đóng góp âm học và theo từng lớp}
+
+So với cấu hình Few-shot tốt nhất chưa huấn luyện, QLoRA nâng Accuracy từ
+35,34\% lên \textbf{78,16\%} (+42,82 điểm \%), Macro-F1 từ 21,90\% lên
+\textbf{78,85\%} (+56,95 điểm \%) và Valence Accuracy đạt \textbf{85,06\%}
+(tốc độ 65,61 tok/s, P50 4,90s, P95 5,46s).
+Khi bỏ \texttt{vocal\_acoustics} (Ablation), F1 kịch bản \texttt{mau\_thuan\_ham\_y}
+giảm mạnh 20,47 điểm \% (63,32\% $\rightarrow$ 42,85\%) và Accuracy kịch bản này giảm từ
+70,54\% xuống 44,96\%, chứng minh vai trò then chốt của tín hiệu âm học trong phát hiện
+trạng thái ẩn sau lời nói. Hai lớp đạt F1 cao nhất là \texttt{thieu\_thong\_tin}
+(96,15\%) và \texttt{buc\_boi\_cang\_thang} (92,75\%); lớp thấp nhất là
+\texttt{binh\_thuong} (56,00\%, dễ bị nhầm với \texttt{met\_moi\_kiet\_suc}).
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{GGUF \texttt{Q8\_0} tăng VRAM từ 1.711 MB lên 2.315 MB:}
+    Dung lượng bộ nhớ tăng nhẹ so với bản nền Q4 nhưng vẫn nằm trong ngưỡng
+    chạy mượt cùng backend trên laptop cá nhân.
+
+    \textit{Hướng xử lý:}
+    Giữ \texttt{Q8\_0} để bảo toàn chất lượng suy luận tiếng Việt; dự phòng tùy chọn
+    \texttt{q4\_k\_m} trong script huấn luyện nếu cần triển khai lên thiết bị biên nhỏ hơn.
+
+    \item \textit{Nguy cơ mất checkpoint khi Colab ngắt phiên:}
+    Phiên GPU miễn phí có thể bị thu hồi bất ngờ.
+
+    \textit{Hướng xử lý:}
+    Tự động sao lưu adapter LoRA và tệp \texttt{.gguf} lên Google Drive ngay sau khi
+    kết thúc từng giai đoạn.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 7)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Xây dựng module nhận dạng giọng nói và trích xuất âm học.}
+    Viết \texttt{server/transcribe.py} kết hợp \texttt{faster-whisper} (\texttt{small}, INT8 CPU)
+    và thuật toán ước lượng \texttt{F0}, năng lượng, tốc độ nói, ngắt nghỉ.
+
+    \item \textbf{Nhiệm vụ 2: Phát triển backend Spring Boot và lớp MQTT.}
+    Tích hợp REST API, gọi Ollama, điều phối thiết bị qua MQTT (\texttt{docs/MQTT\_TOPICS.md}).
+
+    \item \textbf{Nhiệm vụ 3: Xây dựng app di động Expo và firmware ESP32-S3.}
+    Hoàn thiện bản demo end-to-end với simulator MQTT và mạch ESP32-S3 DevKitC-1.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Huấn luyện QLoRA trên Colab T4 &
+Đã hoàn thành &
+\texttt{train\_qlora\_colab.py} (r=16, 3 epoch).\\
+\hline
+
+02 &
+Xuất GGUF Q8\_0 \& tạo Ollama model &
+Đã hoàn thành &
+\texttt{training/Modelfile}, \texttt{qwen3-smarthome}.\\
+\hline
+
+03 &
+Chạy đánh giá \texttt{qlora} \& \texttt{ablation} &
+Đã hoàn thành &
+Acc 78,16\%, Macro-F1 78,85\%, F1 mâu thuẫn 63,32\%.\\
+\hline
+
+04 &
+Xây dựng ASR + backend + MQTT &
+Chưa thực hiện &
+Triển khai trong tuần 7.\\
+\hline
+
+05 &
+App Expo \& firmware ESP32-S3 &
+Chưa thực hiện &
+Triển khai trong tuần 7.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 6 đạt cột mốc cốt lõi của đề tài: fine-tune thành công \texttt{Qwen3-1.7B}
+bằng QLoRA, đóng gói chạy offline qua Ollama và chứng minh bằng thực nghiệm Ablation
+vai trò quyết định của đặc trưng âm học trong bài toán suy luận hàm ý SmartHome.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 30 tháng 11 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\end{document}

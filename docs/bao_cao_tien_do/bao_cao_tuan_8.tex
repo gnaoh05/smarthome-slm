@@ -1,0 +1,276 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== GOI THU VIEN ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[
+    left=2.5cm,
+    right=2cm,
+    top=2cm,
+    bottom=2cm
+]{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{hyperref}
+
+% ==================== DINH DANG ====================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.25}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\begin{document}
+
+% ==============================================================================
+%                                   TUAN 8
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 8}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 14/12/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Tái cấu trúc sang kiến trúc SLM-first và mỏng hóa client:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Loại bỏ logic rule-based suy luận nặng trong \texttt{SlmInferenceService.java}
+        và thu gọn mạnh \texttt{mobile-expo/App.js} thành giao diện mỏng (thin client),
+        để toàn bộ quyết định ngữ nghĩa xuất phát từ SLM.
+
+        \item Tách lớp \texttt{SafetyGate.java} (131 dòng) đóng vai trò chốt chặn tất định
+        sau suy luận: không tự tạo hành động mới, chỉ lọc sai ma trận thiết bị, khử trùng,
+        loại bỏ lệnh no-op so với \texttt{device\_states}, hạ đèn phòng ngủ từ \texttt{off}
+        xuống \texttt{night} khi người cao tuổi ở một mình, chặn mở khóa cửa khi trẻ nhỏ ở một mình
+        hoặc thiếu ý định mở cửa rõ ràng, và chặn bật bếp/bình nóng lạnh khi trẻ nhỏ ở một mình.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Xây dựng cầu nối \texttt{SuggestionActionPlanner.java} (280 dòng):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Chuyển trường \texttt{smarthome\_suggestion} từ mô hình đã fine-tune 5 trường
+        thành danh sách hành động delta hợp lệ theo allowlist và trạng thái hiện tại.
+
+        \item Hỗ trợ kế hoạch làm mát phụ thuộc trạng thái (chọn phương án phù hợp giữa
+        điều hòa/quạt/rèm) và ưu tiên phương án khả thi đầu tiên khi gợi ý chứa từ ``hoặc''.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Kiểm thử tự động, live probe và hoàn thiện script vận hành:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Cập nhật và bổ sung unit test: \texttt{SlmInferenceServiceGuardrailTest.java}
+        và \texttt{SuggestionActionPlannerTest.java}.
+
+        \item Ghi nhận log thực tế trên \texttt{qwen3-smarthome:latest} với 8 tình huống probe
+        (nóng tắt/bật điều hòa, họp sớm, câu ``ổn'' giọng trung tính vs thở dài yếu,
+        ẩn dụ deadline, phủ định tắt đèn khách, tắt đèn phòng ngủ trực tiếp) trong các tệp
+        \texttt{docs/slm-first-qwen3-probes-*.json} và \texttt{docs/slm-bridge-probes.json}.
+
+        \item Hoàn thiện script tự động dựng và kiểm tra toàn bộ stack
+        (\texttt{setup\_stack.py}) và tổng hợp bảng đối sánh 6 cấu hình cho khóa luận.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Bảng tổng hợp thực nghiệm toàn đồ án (tập \texttt{test}, 348 mẫu)}
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.05cm}
+    |>{\centering\arraybackslash}p{1.15cm}
+    |>{\centering\arraybackslash}p{1.25cm}
+    |>{\centering\arraybackslash}p{1.1cm}
+    |>{\centering\arraybackslash}p{1.35cm}
+    |>{\centering\arraybackslash}p{1.1cm}|}
+\hline
+\textbf{Cấu hình} &
+\textbf{Schema (\%)} &
+\textbf{Acc (\%)} &
+\textbf{Macro F1 (\%)} &
+\textbf{F1 Mâu thuẫn} &
+\textbf{Ctx Acc (\%)} &
+\textbf{Mean (ms)} &
+\textbf{VRAM (MB)}\\
+\hline
+0. Baseline (Thinking ON) & 67,24 & 10,63 & 7,52 & 9,14 & 12,64 & 15.541,27 & 1.711\\
+\hline
+1. Tắt Thinking + Schema & 100,00 & 11,78 & 6,35 & 5,71 & 13,79 & 7.010,44 & 1.711\\
+\hline
+2. Nén Input JSON & 100,00 & 16,67 & 8,53 & 6,98 & 15,52 & 7.322,67 & 1.711\\
+\hline
+3. Few-shot + Schema & 100,00 & 35,34 & 21,90 & 14,03 & 22,41 & 4.276,88 & 1.711\\
+\hline
+4. Ablation (bỏ âm học) & 100,00 & 64,66 & 66,21 & 42,85 & 66,67 & 4.540,14 & 2.315\\
+\hline
+5. Fine-tune QLoRA & \textbf{100,00} & \textbf{78,16} & \textbf{78,85} & \textbf{63,32} & \textbf{70,69} & 4.927,61 & 2.315\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \texttt{SafetyGate.java}, \texttt{SuggestionActionPlanner.java}
+    cùng bộ test \texttt{SlmInferenceServiceGuardrailTest.java},
+    \texttt{SuggestionActionPlannerTest.java}.
+    \item Bộ nhật ký kiểm chứng \texttt{docs/slm-first-qwen3-probes-*.json}
+    và \texttt{docs/slm-bridge-probes.json}.
+    \item Script tự động hóa \texttt{setup\_stack.py} tích hợp chạy trọn hệ thống demo.
+\end{itemize}
+
+\textbf{2.3. Kết quả kiểm chứng live probe và an toàn}
+
+Ở tình huống phủ định tắt đèn phòng khách (\texttt{negated\_guest\_light\_off}),
+\texttt{SafetyGate} đã chặn đúng hành động sai khi đề xuất không hợp lệ;
+ở tình huống ra lệnh rõ ràng tắt đèn phòng ngủ (\texttt{explicit\_bedroom\_light\_off}),
+lệnh hợp lệ được chấp nhận chuyển xuống MQTT.
+\texttt{SuggestionActionPlanner} ánh xạ chính xác các gợi ý làm mát/chiếu sáng
+sang đúng thiết bị đang khả dụng theo \texttt{device\_states}.
+
+\textbf{3. Khó khăn, vướng mắc và hướng phát triển}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Lệch nhẹ giữa nhãn prompt và schema sau nhiều lần chỉnh sửa:}
+    Cần tiếp tục rà soát đồng bộ tuyệt đối danh sách \texttt{context\_label} giữa
+    \texttt{SYSTEM\_PROMPT} trong backend Java và tệp huấn luyện Python để tránh sai khác nhỏ.
+
+    \item \textit{Đánh giá từ mô hình 5 trường sang hành động thiết bị trực tiếp:}
+    Cầu nối \texttt{SuggestionActionPlanner} vẫn là giải pháp trung gian tất định;
+    hướng phát triển tiếp theo là bổ sung trực tiếp trường \texttt{actions} chuẩn hóa vào
+    bộ dữ liệu huấn luyện QLoRA thế hệ kế tiếp, đồng thời thử nghiệm lượng tử hóa \texttt{q4\_k\_m}
+    và bổ sung nhận dạng âm thanh môi trường tự động thay vì nhập tay.
+\end{itemize}
+
+\textbf{4. Kế hoạch hoàn thiện sau Tuần 8}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1:} Đồng bộ lại chuỗi \texttt{SYSTEM\_PROMPT} trong backend Java
+    và kiểm tra lại toàn bộ kịch bản demo trực tiếp trên phần cứng ESP32-S3.
+
+    \item \textbf{Nhiệm vụ 2:} Hoàn chỉnh quyển báo cáo đồ án tốt nghiệp, biểu đồ
+    ma trận nhầm lẫn và slide bảo vệ.
+
+    \item \textbf{Nhiệm vụ 3:} Quay video demo end-to-end đầy đủ các kịch bản
+    đồng nhất, mâu thuẫn hàm ý, thiếu dữ kiện và chặn an toàn \texttt{SafetyGate}.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Tái cấu trúc SLM-first \& \texttt{SafetyGate} &
+Đã hoàn thành &
+Tách chốt chặn an toàn mỏng, tinh gọn \texttt{App.js}.\\
+\hline
+
+02 &
+Hoàn thiện \texttt{SuggestionActionPlanner} &
+Đã hoàn thành &
+Ánh xạ gợi ý 5 trường sang delta thiết bị.\\
+\hline
+
+03 &
+Unit test \& live probe 8 kịch bản &
+Đã hoàn thành &
+Log \texttt{slm-first-*} và \texttt{slm-bridge-probes.json}.\\
+\hline
+
+04 &
+Tổng hợp bảng thực nghiệm \& \texttt{setup\_stack.py} &
+Đã hoàn thành &
+Đủ 6 cấu hình, sẵn sàng đưa vào báo cáo.\\
+\hline
+
+05 &
+Hoàn chỉnh quyển báo cáo \& slide bảo vệ &
+Chưa thực hiện &
+Thực hiện ở giai đoạn viết khóa luận.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Sau 8 tuần triển khai, đồ án đã hoàn thành trọn vẹn từ khâu nghiên cứu,
+xây dựng bộ dữ liệu tổng hợp tiếng Việt 2.631 mẫu sạch, tối ưu suy luận
+(\textbf{Schema OK 100\%}), huấn luyện QLoRA (\textbf{Accuracy 78,16\%, Macro-F1 78,85\%,
+F1 mâu thuẫn 63,32\%}), kiểm chứng Ablation âm học, cho đến tích hợp hoàn chỉnh
+hệ thống Edge AIoT (Whisper + Spring Boot + Ollama + MQTT + Expo + ESP32-S3)
+kèm lớp bảo vệ \texttt{SafetyGate} và cầu nối \texttt{SuggestionActionPlanner}.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 14 tháng 12 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\end{document}

@@ -1,0 +1,1157 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== GOI THU VIEN ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[
+    left=2.5cm,
+    right=2.0cm,
+    top=2.2cm,
+    bottom=2.2cm,
+    headheight=15pt,
+    footskip=28pt
+]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\usepackage{hyperref}
+
+% ==================== MAU SAC & DINH DANG ====================
+\definecolor{headingblue}{RGB}{23,54,93}
+\definecolor{subblue}{RGB}{47,85,151}
+\definecolor{accentorange}{RGB}{217,119,6}
+\definecolor{accentteal}{RGB}{13,148,136}
+\definecolor{accentgray}{RGB}{100,116,139}
+\definecolor{codebg}{RGB}{246,248,250}
+\definecolor{codeframe}{RGB}{208,215,222}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3.5em}
+\tolerance=1600
+\hbadness=1600
+\renewcommand{\arraystretch}{1.28}
+
+% Dinh dang dinh danh/duong dan tu dong xuong dong (tranh tran le phai)
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+% Dinh dang tieu de
+\titleformat{\section}
+    {\Large\bfseries\color{headingblue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}
+    {\large\bfseries\color{subblue}}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\color{headingblue}}{\thesubsubsection.}{0.4em}{}
+
+% Header / Footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[R]{\thepage}
+
+% Cau hinh listings (thuan ASCII, co gian vua kho trang A4)
+\lstset{
+    basicstyle=\ttfamily\scriptsize,
+    columns=fullflexible,
+    keepspaces=true,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    breaklines=true,
+    breakatwhitespace=false,
+    showstringspaces=false,
+    tabsize=2,
+    keywordstyle=\bfseries\color{subblue},
+    commentstyle=\itshape\color{accentgray},
+    stringstyle=\color{accentteal},
+    xleftmargin=4pt,
+    xrightmargin=4pt,
+    aboveskip=6pt,
+    belowskip=6pt
+}
+
+% Nhan tieng Viet
+\addto\captionsvietnamese{
+    \renewcommand{\contentsname}{MỤC LỤC}
+    \renewcommand{\listfigurename}{Danh mục hình vẽ}
+    \renewcommand{\listtablename}{Danh mục bảng biểu}
+    \renewcommand{\figurename}{Hình}
+    \renewcommand{\tablename}{Bảng}
+    \renewcommand{\refname}{Tài liệu tham khảo (References)}
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=headingblue,
+    urlcolor=blue,
+    citecolor=headingblue,
+    pdftitle={Báo cáo tổng kết đồ án SmartHome SLM},
+    pdfauthor={Võ Viết Hoàng}
+}
+
+% Kieu nut TikZ co do rong du de khong tran/de chu
+\tikzset{
+    block/.style={
+        rectangle, rounded corners=3pt, draw=headingblue, thick,
+        fill=blue!4, text width=3.3cm, align=center,
+        minimum height=1.15cm, inner sep=4pt, font=\scriptsize
+    },
+    wideblock/.style={
+        rectangle, rounded corners=3pt, draw=subblue, thick,
+        fill=teal!6, text width=4.0cm, align=center,
+        minimum height=1.15cm, inner sep=4pt, font=\scriptsize
+    },
+    gate/.style={
+        rectangle, rounded corners=3pt, draw=accentorange, thick,
+        fill=orange!8, text width=4.1cm, align=center,
+        minimum height=1.15cm, inner sep=4pt, font=\scriptsize
+    },
+    hwblock/.style={
+        rectangle, rounded corners=2pt, draw=accentteal, thick,
+        fill=green!5, text width=3.2cm, align=center,
+        minimum height=1.1cm, inner sep=4pt, font=\scriptsize
+    },
+    line/.style={-{Stealth[length=2.2mm]}, thick, color=headingblue}
+}
+
+\begin{document}
+
+% ==============================================================================
+%                               TRANG 1: BIA
+% ==============================================================================
+\thispagestyle{empty}
+\vspace*{1.6cm}
+\begin{center}
+    {\LARGE\bfseries BÁO CÁO (REPORT)}\\[1.8cm]
+    {\Large\bfseries\color{headingblue}
+        NGHIÊN CỨU VÀ TỐI ƯU HÓA MÔ HÌNH NGÔN NGỮ NHỎ (SLM)\\[4pt]
+        CHO HỆ THỐNG EDGE AIoT SUY LUẬN NGỮ CẢNH ĐA PHƯƠNG THỨC\\[4pt]
+        DỰA TRÊN TÍN HIỆU ÂM HỌC TRONG SMARTHOME
+    }\\[1.4cm]
+\end{center}
+
+\begin{flushright}
+    \large Ver 1.0\\[4pt]
+    30/12/2026
+\end{flushright}
+
+\vspace{1.2cm}
+
+\noindent
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}p{3.0cm}
+    |>{\raggedright\arraybackslash}p{3.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}X|}
+\hline
+ & \textbf{Họ và tên (Full name)} & \textbf{Mã SV (ID)} & \textbf{Đóng góp (Contribution)}\\
+\hline
+Thành viên 1 (Member 1) &
+Võ Viết Hoàng \newline (Lớp K68E-CE1) &
+23020817 &
+100\% -- Thiết kế kiến trúc, xây dựng lược đồ và dữ liệu tổng hợp tiếng Việt,
+tối ưu suy luận và tinh chỉnh QLoRA, tích hợp Whisper, Spring Boot, MQTT,
+Expo, ESP32-S3, tái cấu trúc SLM-first, kiểm thử và hoàn thiện báo cáo.\\
+\hline
+Thành viên 2 (Member 2) &
+Không có &
+-- &
+Đồ án thực hiện cá nhân.\\
+\hline
+Tên/Địa chỉ Repo trên GitHub hoặc Google Drive &
+\multicolumn{3}{>{\raggedright\arraybackslash}X|}{
+    Kho mã nguồn cục bộ: \code{smarthome-slm}\newline
+    GitHub / Google Drive: \textit{[Cập nhật đường dẫn kho lưu trữ trước khi nộp]}
+}\\
+\hline
+\end{tabularx}
+
+\vfill
+\begin{center}
+    \textbf{Ngành học:} Kỹ thuật máy tính \hspace{1.4cm}
+    \textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng
+\end{center}
+\vspace{0.5cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\newpage
+
+% ==============================================================================
+%                       TRANG 2: TOM TAT & TU KHOA
+% ==============================================================================
+\vspace*{0.8cm}
+
+\noindent
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\centering\arraybackslash\textbf{Tóm tắt (Abstract -- from 5 to 10 lines)}\\
+\hline
+\vspace{2pt}
+Các hệ thống nhà thông minh (SmartHome) hiện nay phần lớn dựa trên tập luật
+từ khóa cố định hoặc dịch vụ xử lý đám mây, làm phát sinh quan ngại về quyền
+riêng tư, độ trễ truyền thông và khả năng nhận diện cảm xúc hàm ý ẩn sau
+ngữ điệu giọng nói. Báo cáo này trình bày việc nghiên cứu, tối ưu hóa và
+triển khai mô hình ngôn ngữ nhỏ (SLM) \code{Qwen3-1.7B} thực thi hoàn toàn
+ngoại tuyến trên thiết bị biên cho bài toán suy luận ngữ cảnh đa phương thức
+tiếng Việt trong SmartHome. Đề tài đề xuất lược đồ dữ liệu chuẩn hóa v3
+(6 không gian phòng, 5 nhóm hiện diện, 10 trạng thái người dùng, 12 nhãn ngữ
+cảnh và 7 đặc trưng âm học), xây dựng bộ dữ liệu tổng hợp đã kiểm định gồm
+2.631 mẫu (\code{train}: 1.942, \code{val}: 341, \code{test}: 348), đồng thời
+đánh giá định lượng 6 cấu hình từ zero-shot đến tinh chỉnh QLoRA và thực nghiệm
+cắt bỏ đặc trưng âm học (ablation study). Trên 348 mẫu kiểm thử, mô hình QLoRA
+đạt tỷ lệ hợp lệ lược đồ JSON \textbf{100\%}, độ chính xác phân loại trạng thái
+\textbf{78,16\%}, Macro-F1 \textbf{78,85\%} và F1 kịch bản mâu thuẫn hàm ý
+\textbf{63,32\%} (cao hơn 20,47 điểm \% so với cấu hình loại bỏ âm học), với
+mức tiêu thụ VRAM 2.315 MB. Giải pháp hoàn chỉnh tích hợp \code{faster-whisper},
+Spring Boot, Ollama, MQTT, ứng dụng Expo và phần cứng ESP32-S3 theo kiến trúc
+SLM-first kèm cổng kiểm soát an toàn tất định \code{SafetyGate}.
+\vspace{4pt}\\
+\hline
+\end{tabularx}
+
+\vspace{1.2cm}
+
+\noindent
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\centering\arraybackslash\textbf{Từ khóa (Keywords)}\\
+\hline
+\vspace{2pt}
+Mô hình ngôn ngữ nhỏ (SLM); Edge AIoT; Nhà thông minh tiếng Việt;
+Suy luận ngữ cảnh đa phương thức; Tinh chỉnh QLoRA.
+\vspace{3pt}\\
+\hline
+\end{tabularx}
+
+\newpage
+
+% ==============================================================================
+%                       TRANG 3: DOCUMENT HISTORY
+% ==============================================================================
+\begin{center}
+    {\Large\bfseries\color{headingblue} Document History}
+\end{center}
+\vspace{0.4cm}
+
+\noindent
+\begin{tabularx}{\textwidth}{
+    |>{\centering\arraybackslash}p{1.6cm}
+    |>{\centering\arraybackslash}p{2.4cm}
+    |>{\raggedright\arraybackslash}p{3.6cm}
+    |>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Version} & \textbf{Time} & \textbf{Revised by} & \textbf{Description}\\
+\hline
+V0.1 & 27/04/2021 & Nguyễn Kiêm Hùng & Biểu mẫu báo cáo gốc (Original Template)\\
+\hline
+V0.2 & 14/12/2026 & Võ Viết Hoàng & Bản thảo tổng hợp kết quả sau 8 tuần thực hiện đồ án\\
+\hline
+V1.0 & 30/12/2026 & Võ Viết Hoàng & Bản báo cáo tổng kết hoàn chỉnh (kiến trúc, thực nghiệm, biểu đồ và kiểm chứng SLM-first)\\
+\hline
+\end{tabularx}
+
+\newpage
+
+% ==============================================================================
+%                           MUC LUC & DANH MUC
+% ==============================================================================
+\tableofcontents
+\newpage
+\listoffigures
+\vspace{1cm}
+\listoftables
+\newpage
+
+% ==============================================================================
+%                             1. GIOI THIEU
+% ==============================================================================
+\section{Giới thiệu}
+
+Sự phát triển của mô hình tính toán biên kết hợp trí tuệ nhân tạo và Internet
+vạn vật (Edge AIoT) tạo điều kiện triển khai các mô hình suy luận ngôn ngữ trực
+tiếp trong môi trường sinh hoạt gia đình. Tuy nhiên, phần lớn hệ thống nhà thông
+minh (SmartHome) thương mại vẫn tồn tại hai hạn chế cơ bản: thứ nhất, sự phụ
+thuộc vào dịch vụ đám mây làm gia tăng rủi ro về quyền riêng tư dữ liệu âm thanh
+và độ trễ truyền thông; thứ hai, cơ chế hiểu lệnh dựa trên từ khóa cố định chỉ
+khai thác nghĩa đen của phát ngôn mà bỏ qua các tín hiệu cận ngôn ngữ như cao độ,
+năng lượng, âm sắc hay tiếng thở dài.
+
+Trong giao tiếp sinh hoạt thực tế, ý định và trạng thái cảm xúc của người dùng
+thường không hoàn toàn trùng khớp với nội dung lời nói (chẳng hạn, phát ngôn
+trấn an \textit{``Ừ anh ổn mà, em ngủ trước đi''} nhưng đi kèm giọng khàn, yếu,
+tốc độ nói chậm và tiếng thở dài vào đêm khuya), hoặc xuất hiện các phát ngôn
+ngắn, thiếu ngữ cảnh. Việc kết hợp một mô hình ngôn ngữ nhỏ (Small Language Model
+-- SLM) thực thi cục bộ với đặc trưng âm học cho phép suy luận ngữ cảnh tinh hơn,
+đồng thời bảo toàn dữ liệu sinh hoạt trong mạng nội bộ.
+
+\textbf{Mục tiêu của đồ án:}
+\begin{itemize}[leftmargin=*,label=--]
+    \item Thiết kế lược đồ (schema) đa phương thức tiếng Việt thống nhất cho
+    bài toán suy luận ngữ cảnh SmartHome gồm bối cảnh phòng, thiết bị, âm thanh
+    môi trường, lời nói và đặc trưng âm học giọng nói.
+    \item Xây dựng bộ dữ liệu tổng hợp đã kiểm định bằng quy trình đa luồng,
+    đảm bảo cân bằng lớp và ngăn ngừa rò rỉ dữ liệu giữa các tập
+    \code{train}/\code{val}/\code{test}.
+    \item Tối ưu hóa suy luận cục bộ và tinh chỉnh có giám sát bằng QLoRA đối
+    với mô hình \code{Qwen3-1.7B} trong giới hạn bộ nhớ máy tính cá nhân (8 GB RAM).
+    \item Tích hợp hệ thống Edge AIoT hoàn chỉnh gồm ứng dụng di động Expo, bộ
+    nhận dạng giọng nói \code{faster-whisper}, máy chủ Spring Boot, giao thức MQTT
+    và vi điều khiển ESP32-S3 theo kiến trúc \textbf{SLM-first} có cổng kiểm soát
+    an toàn tất định.
+\end{itemize}
+
+\textbf{Cấu trúc báo cáo:} Phần 2 xác lập yêu cầu thiết kế và đặc tả giao diện
+vào/ra. Phần 3 trình bày các thuật toán trích xuất âm học, xây dựng dữ liệu,
+tối ưu QLoRA và kiểm soát an toàn. Phần 4 mô tả kiến trúc tổng thể hệ thống.
+Phần 5 trình bày cấu trúc cài đặt phần mềm. Phần 6 mô tả môi trường thực nghiệm
+và kiểm chứng. Phần 7 trình bày triển khai phần cứng ESP32-S3. Phần 8 phân tích
+kết quả định lượng, ưu điểm và hạn chế. Phần 9 kết luận và nêu hướng phát triển.
+
+% ==============================================================================
+%                              2. YEU CAU
+% ==============================================================================
+\section{Yêu cầu}
+
+\subsection{Yêu cầu đối với thiết kế}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Yêu cầu chức năng:} Hệ thống tiếp nhận tín hiệu giọng nói tiếng
+    Việt (hoặc kịch bản văn bản kèm ngữ cảnh phòng), thực hiện nhận dạng lời nói,
+    trích xuất đặc trưng âm học, suy luận đối tượng JSON có cấu trúc gồm trạng thái
+    người dùng (\code{user_state}), cặp kích thích/cảm xúc (\code{arousal_valence}),
+    nhãn ngữ cảnh (\code{context_label}), lý do và gợi ý điều khiển; sau đó chuyển
+    hóa thành tập lệnh hợp lệ gửi qua MQTT tới thiết bị thực hoặc trình giả lập.
+    \item \textbf{Yêu cầu độ tin cậy định dạng:} Tỷ lệ đầu ra đúng cú pháp JSON và
+    hợp lệ theo lược đồ Pydantic phải tiệm cận 100\% nhằm đảm bảo tầng dịch vụ backend
+    vận hành ổn định, hạn chế tối đa việc phải gửi lại yêu cầu do lỗi phân tích cú pháp.
+    \item \textbf{Yêu cầu tài nguyên và hiệu năng:} Mô hình SLM phải thực thi ngoại
+    tuyến qua Ollama trên máy tính cá nhân cấu hình phổ thông (Acer Nitro 5, 8 GB RAM)
+    đồng thời với dịch vụ Spring Boot; dung lượng VRAM tiêu thụ dưới 3 GB; độ trễ
+    suy luận trung bình hướng tới khoảng 4--6 giây cho mỗi yêu cầu.
+    \item \textbf{Yêu cầu an toàn:} Không thực thi lệnh mở khóa cửa khi phát ngôn
+    không thể hiện ý định mở cửa rõ ràng hoặc khi trẻ nhỏ ở một mình; không bật
+    thiết bị sinh nhiệt (\code{stove}, \code{heater}) khi trẻ nhỏ ở một mình;
+    hạ mức chiếu sáng phòng ngủ từ \code{off} xuống \code{night} khi người cao
+    tuổi ở một mình; loại bỏ mọi lệnh nằm ngoài ma trận thiết bị hợp lệ.
+    \item \textbf{Yêu cầu chống suy diễn quá mức:} Đối với phát ngôn ngắn, mơ hồ
+    và thiếu dữ kiện âm học, mô hình phải gán nhãn \code{thieu_thong_tin} thay vì
+    tự suy đoán trạng thái và tác động tùy tiện lên thiết bị gia đình.
+\end{itemize}
+
+\subsection{Định nghĩa giao diện vào/ra}
+
+Toàn bộ các phân hệ sinh dữ liệu, huấn luyện, đánh giá và suy luận dùng chung
+hợp đồng dữ liệu \code{server/schemas.py}. Bảng~\ref{tab:io-spec} đặc tả chi tiết
+các trường dữ liệu đầu vào và đầu ra cốt lõi của mô-đun SLM.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Đặc tả giao diện dữ liệu đầu vào và đầu ra của mô-đun suy luận SLM.}
+\label{tab:io-spec}
+\begin{tabularx}{\textwidth}{
+    |>{\centering\arraybackslash}p{0.65cm}
+    |>{\raggedright\arraybackslash}p{3.95cm}
+    |>{\centering\arraybackslash}p{1.25cm}
+    |>{\raggedright\arraybackslash}p{2.05cm}
+    |>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{TT} & \textbf{Trường dữ liệu} & \textbf{Chiều} & \textbf{Kiểu} & \textbf{Ý nghĩa / Miền giá trị}\\
+\hline
+1 & \code{time} & Input & \code{string} & Thời điểm trong ngày (định dạng \code{HH:MM}).\\
+\hline
+2 & \code{location} & Input & \code{enum (6)} & Phòng khách, bếp, ngủ, làm việc, cửa nhà, vệ sinh.\\
+\hline
+3 & \code{presence} & Input & \code{enum (5)} & Một mình, người thân, khách, trẻ nhỏ, người cao tuổi ở một mình.\\
+\hline
+4 & \code{active_devices} & Input & \code{list[str]} & Các thiết bị đang hoạt động, tuân thủ nhóm loại trừ.\\
+\hline
+5 & \code{environment_sound} & Input & \code{enum (10)} & Âm thanh nền (yên tĩnh, quạt, tivi, bếp, mưa gió, cạy cửa, va chạm...).\\
+\hline
+6 & \code{utterance} & Input & \code{string} & Phát ngôn tiếng Việt thu từ ASR hoặc nhập thủ công.\\
+\hline
+7 & \code{vocal_acoustics} & Input & \code{object/null} & 7 đặc trưng: \code{pitch}, \code{pitch_variation}, \code{energy}, \code{speaking_rate}, \code{timbre}, \code{hesitation}, \code{non_verbal}.\\
+\hline
+8 & \code{user_state} & Output & \code{enum (10)} & Nhãn trạng thái người dùng được suy luận.\\
+\hline
+9 & \code{arousal_valence} & Output & \code{object} & Gồm \code{arousal} (thấp/TB/cao) và \code{valence} (tiêu cực/trung tính/tích cực).\\
+\hline
+10 & \code{context_label} & Output & \code{enum (12)} & Nhãn ngữ cảnh sinh hoạt hoặc an toàn trong nhà.\\
+\hline
+11 & \code{reason} & Output & \code{string} & Lý giải ngắn gọn cơ sở suy luận đa phương thức.\\
+\hline
+12 & \code{smarthome_suggestion} & Output & \code{string} & Khuyến nghị điều chỉnh thiết bị bằng tiếng Việt tự nhiên.\\
+\hline
+13 & \code{actions} & Output & \code{list[dict]} & Tập lệnh delta \texttt{\{room, device, state\}} sau \code{SafetyGate}.\\
+\hline
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+%                              3. THUAT TOAN
+% ==============================================================================
+\section{Thuật toán}
+
+\subsection{Thuật toán trích xuất đặc trưng âm học giọng nói}
+
+Tín hiệu âm thanh từ ứng dụng di động được giải mã bằng thư viện PyAV sang dạng
+đơn kênh (mono) ở tần số lấy mẫu $f_s = 16\,\text{kHz}$, phân khung độ dài
+$N = 1024$ mẫu (64~ms) với bước nhảy $H = 320$ mẫu (20~ms). Năng lượng mỗi khung
+theo thang decibel được xác định bởi:
+\[
+    E_{\text{dB}}(m) = 20 \log_{10}\!\left(\max\!\left(\sqrt{\frac{1}{N}\sum_{n=0}^{N-1} x_m[n]^2},\, 10^{-6}\right)\right).
+\]
+Nếu phân vị thứ 95 của $E_{\text{dB}}$ thấp hơn ngưỡng $-42\,\text{dB}$, đoạn thu
+được phân loại là im lặng nhằm bỏ qua bước nạp mô hình Whisper, giảm tải CPU.
+Với các khung có tiếng nói, tần số cơ bản $F_0$ được ước lượng trong dải
+$[75\,\text{Hz},\, 320\,\text{Hz}]$ thông qua hàm tự tương quan có bù suy giảm
+biên của cửa sổ Hanning $w[n]$:
+\[
+    \tilde{R}_{xx}(k) = \frac{R_{xx}(k)}{R_{ww}(k) / R_{ww}(0)}.
+\]
+Kết hợp đầu ra văn bản từ \code{faster-whisper} (\code{small}, INT8 CPU), hệ thống
+tính tốc độ nói $\text{sps} = N_{\text{từ}} / T_{\text{voiced}}$ (phân ngưỡng:
+chậm $< 2{,}8$, nhanh $> 5{,}6$ âm tiết/giây) và tỷ lệ ngắt nghỉ
+\code{pause_ratio} (phân ngưỡng: vừa $> 0{,}20$, nhiều $> 0{,}38$).
+
+\subsection{Thuật toán sinh và làm sạch dữ liệu tổng hợp}
+
+Do hạn chế về bộ dữ liệu tiếng Việt chuẩn có đồng bộ lời nói, âm học và trạng
+thái thiết bị, quy trình sinh dữ liệu có kiểm soát được xây dựng từ ma trận ngữ
+cảnh \code{data/scripts/matrix.py} qua ba bước: (i) lấy mẫu phòng, khung giờ,
+nhóm hiện diện, nhân vật người nói (persona) và thiết bị hợp lệ tuân thủ
+\code{EXCLUSIVE_GROUPS}; (ii) truy vấn Vilao API đa luồng (\code{MAX_WORKERS = 4},
+cỡ lô 5 mẫu, \code{temperature = 0.95}); (iii) kiểm định tức thời bằng lược đồ
+Pydantic và ràng buộc khóa âm học \code{ACOUSTIC_LOCKS} đối với ba lớp dễ chồng
+lấn (\code{met_moi_kiet_suc}, \code{kho_chiu_moi_truong}, \code{buc_boi_cang_thang}).
+Ở khâu tiền xử lý (\code{clean_and_split.py}), toàn bộ phát ngôn được chuẩn hóa
+Unicode NFC và khử trùng lặp theo thứ tự ưu tiên
+$\text{test} \rightarrow \text{val} \rightarrow \text{train}$ nhằm loại trừ
+hoàn toàn hiện tượng rò rỉ dữ liệu đánh giá.
+
+\subsection{Chiến lược tối ưu suy luận và tinh chỉnh QLoRA}
+
+Quá trình tối ưu hóa mô hình \code{Qwen3-1.7B} được thực hiện tăng tiến theo 4
+bậc: (1) vô hiệu hóa chế độ suy luận nội bộ mặc định (\code{thinking}) kết hợp
+ràng buộc JSON Schema; (2) đánh giá kỹ thuật nén JSON đầu vào; (3) bổ sung kỹ thuật
+Few-shot gồm 3 ví dụ chuẩn v3; (4) tinh chỉnh có giám sát bằng \textbf{QLoRA}
+4-bit trên Google Colab (GPU T4) thông qua thư viện Unsloth với cấu hình
+\code{r = 16}, \code{lora_alpha = 32}, \code{lora_dropout = 0.05}, tác động lên
+7 lớp chiếu (\code{q_proj}, \code{k_proj}, \code{v_proj}, \code{o_proj},
+\code{gate_proj}, \code{up_proj}, \code{down_proj}). Hàm mất mát cross-entropy
+chỉ tính trên phần phản hồi JSON (các token prompt được gán nhãn $-100$):
+\[
+    \mathcal{L}(\theta) = -\sum_{t \in \mathcal{T}_{\text{answer}}}
+    \log P_{\theta}(y_t \mid x,\, y_{<t}).
+\]
+Sau khi hoàn tất huấn luyện, adapter LoRA được hợp nhất và lượng tử hóa về định
+dạng GGUF \code{Q8_0} để triển khai trên Ollama cục bộ dưới tên
+\code{qwen3-smarthome}.
+
+\subsection{Cầu nối hành động và cổng kiểm soát an toàn \texttt{SafetyGate}}
+
+Theo kiến trúc \textbf{SLM-first}, toàn bộ suy luận ngữ nghĩa do mô hình đảm
+nhiệm, trong khi hai lớp tất định hậu xử lý đảm bảo tính hợp lệ và an toàn vận hành:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{\code{SuggestionActionPlanner}:} chuẩn hóa chuỗi gợi ý
+    \code{smarthome_suggestion} (loại bỏ dấu, chuyển chữ thường), nhận diện phòng
+    và thiết bị đích; với mục tiêu làm mát, thuật toán lựa chọn phương án khả thi
+    dựa trên \code{device_states}; nếu gợi ý chứa từ ``hoặc'', phương án khả thi
+    đầu tiên sẽ được ưu tiên.
+    \item \textbf{\code{SafetyGate}:} hoạt động theo nguyên tắc \emph{không tự
+    sinh hành động mới} từ lời nói; chỉ loại bỏ lệnh ngoài ma trận cho phép
+    (allowlist), khử trùng thiết bị, loại bỏ lệnh dư thừa (no-op), hạ đèn phòng
+    ngủ từ \code{off} xuống \code{night} khi người cao tuổi ở một mình, chặn mở
+    khóa cửa khi thiếu ý định rõ ràng hoặc có trẻ nhỏ ở một mình, đồng thời chặn
+    bật thiết bị sinh nhiệt (\code{stove}, \code{heater}) khi trẻ nhỏ ở một mình.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[node distance=0.85cm and 0.8cm]
+    \node[block] (audio) {Âm thanh / Văn bản\\+ Ngữ cảnh phòng};
+    \node[block, right=of audio] (asr) {\texttt{transcribe.py}\\Whisper INT8 + F0};
+    \node[wideblock, right=of asr] (slm) {Ollama \texttt{qwen3-smarthome}\\(QLoRA GGUF Q8\_0)};
+    \node[gate, below=0.9cm of slm] (plan) {\texttt{SuggestionActionPlanner}\\Ánh xạ delta hợp lệ};
+    \node[gate, left=of plan] (safe) {\texttt{SafetyGate}\\Chốt chặn an toàn tất định};
+    \node[hwblock, left=of safe] (mqtt) {MQTT Broker\\ESP32-S3 / Simulator};
+
+    \draw[line] (audio) -- (asr);
+    \draw[line] (asr) -- (slm);
+    \draw[line] (slm) -- (plan);
+    \draw[line] (plan) -- (safe);
+    \draw[line] (safe) -- (mqtt);
+\end{tikzpicture}%
+}
+\caption{Lưu đồ xử lý tổng quát từ tín hiệu âm thanh đến điều khiển thiết bị IoT.}
+\label{fig:pipeline}
+\end{figure}
+
+% ==============================================================================
+%                       4. THIET KE KIEN TRUC HE THONG
+% ==============================================================================
+\section{Thiết kế kiến trúc hệ thống}
+
+\subsection{Mô hình trạng thái luồng xử lý}
+
+Chu trình phục vụ mỗi yêu cầu trên hệ thống trải qua 6 trạng thái tuần tự:
+\code{IDLE} $\rightarrow$ \code{CAPTURING} (thu âm tại ứng dụng di động)
+$\rightarrow$ \code{TRANSCRIBING} (nhận dạng giọng nói và trích xuất $F_0$)
+$\rightarrow$ \code{INFERRING} (suy luận SLM qua Ollama)
+$\rightarrow$ \code{GATING} (kiểm soát qua \code{SuggestionActionPlanner} và
+\code{SafetyGate}) $\rightarrow$ \code{DISPATCHING} (xuất bản bản tin MQTT QoS~1
+và cập nhật trạng thái xác nhận \code{/state} dạng retained).
+
+\subsection{Phân hệ dữ liệu và trích xuất âm học}
+
+Phân hệ dữ liệu gồm hai luồng hoạt động tách biệt:
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Luồng ngoại tuyến (Offline Dataset Pipeline):} Tổ hợp
+    \code{matrix.py}, \code{generate_all.py} và \code{clean_and_split.py} chịu
+    trách nhiệm sinh, kiểm định và tạo 3 tập \code{train.jsonl} (1.942 mẫu),
+    \code{val.jsonl} (341 mẫu) và \code{test.jsonl} (348 mẫu).
+    \item \textbf{Luồng trực tuyến (Runtime Audio Pipeline):}
+    \code{TranscribeController} tiếp nhận tệp âm thanh hoặc chuỗi Base64, kích
+    hoạt tiến trình Python \code{server/transcribe.py} (giới hạn chờ 90~giây)
+    để xuất văn bản, đối tượng \code{vocal_acoustics} và các chỉ số định lượng
+    gồm \code{f0_hz}, \code{rms_db}, \code{syllables_per_sec} và \code{pause_ratio}.
+\end{itemize}
+
+\subsection{Phân hệ suy luận SLM và đơn vị điều phối}
+
+Phân hệ trung tâm được xây dựng trên nền tảng Spring Boot 3.4.13 (cổng 8000).
+Lớp \code{SlmInferenceService} thực hiện làm nóng mô hình (warm-up) khi khởi
+động ứng dụng với cấu hình \code{keep-alive: 30m} nhằm giảm độ trễ ở yêu cầu
+đầu tiên, kiểm tra tính hợp lệ của tập nhãn và chuyển kết quả qua
+\code{SafetyGate}. Song song đó, \code{MqttService} duy trì kết nối Eclipse
+Paho tới broker EMQX hoặc Mosquitto, bảo toàn trạng thái thiết bị retained và
+từ chối mọi lệnh sai ma trận 6 phòng.
+
+\subsection{Sơ đồ khối tổng thể}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=0.6cm and 0.75cm]
+    % Mobile
+    \node[block, fill=blue!7, text width=3.1cm] (expo)
+        {\textbf{Expo Mobile App}\\(Thin Client)\\Ghi âm / Preset / UI};
+
+    % Backend group
+    \node[wideblock, right=1.35cm of expo, yshift=1.1cm, text width=4.3cm] (rest)
+        {\textbf{REST Controllers}\\\texttt{/infer}, \texttt{/transcribe}, \texttt{/mqtt}};
+    \node[block, below=0.85cm of rest, xshift=-2.15cm, text width=3.3cm] (whisper)
+        {\texttt{transcribe.py}\\Whisper small INT8};
+    \node[block, below=0.85cm of rest, xshift=2.15cm, text width=3.3cm] (ollama)
+        {Ollama cục bộ\\\texttt{qwen3-smarthome}};
+    \node[gate, below=0.85cm of whisper, xshift=2.15cm, text width=7.2cm] (ctrl)
+        {\texttt{SuggestionActionPlanner} + \texttt{SafetyGate} + \texttt{MqttService}};
+
+    % IoT group
+    \node[hwblock, right=1.45cm of ctrl, yshift=0.95cm, text width=3.1cm] (broker)
+        {\textbf{MQTT Broker}\\\texttt{emqx:1883}};
+    \node[hwblock, right=0.85cm of broker, yshift=0.85cm, text width=3.2cm] (esp)
+        {\textbf{ESP32-S3}\\GPIO 4--14 (11 TB)};
+    \node[hwblock, right=0.85cm of broker, yshift=-0.85cm, text width=3.2cm] (sim)
+        {\textbf{MQTT Simulator}\\\texttt{mqtt\_sim\_device.py}};
+
+    % Khung Edge Host
+    \begin{scope}[on background layer]
+        \node[draw=subblue, dashed, rounded corners=5pt, fill=blue!2, inner sep=10pt,
+              fit=(rest) (whisper) (ollama) (ctrl),
+              label={[font=\scriptsize\bfseries, color=subblue, yshift=3pt]above:Edge Host (Laptop Acer Nitro 5, 8 GB RAM)}] {};
+    \end{scope}
+
+    \draw[line] (expo.east) -- ++(0.45,0) |- (rest.west);
+    \draw[line] (rest.south) -- ++(0,-0.36) -| (whisper.north);
+    \draw[line] (rest.south) -- ++(0,-0.36) -| (ollama.north);
+    \draw[line] (whisper.south) -- (ctrl.north -| whisper.south);
+    \draw[line] (ollama.south) -- (ctrl.north -| ollama.south);
+    \draw[line] (ctrl.east) -- ++(0.6,0) |- (broker.west);
+    \draw[line] (broker.east) -- ++(0.35,0) |- (esp.west);
+    \draw[line] (broker.east) -- ++(0.35,0) |- (sim.west);
+\end{tikzpicture}%
+}
+\caption{Sơ đồ khối tổng thể hệ thống Edge AIoT SmartHome SLM.}
+\label{fig:architecture}
+\end{figure}
+
+% ==============================================================================
+%                   5. MO HINH HOA & CAI DAT PHAN MEM
+% ==============================================================================
+\section{Mô hình hóa và cài đặt phần mềm}
+
+Hệ thống được hiện thực trên kiến trúc đa tầng sử dụng Python, Java (Spring Boot),
+JavaScript (React Native/Expo) và C++/Arduino (PlatformIO cho ESP32-S3).
+Bảng~\ref{tab:stack} tổng hợp các phân hệ mã nguồn và công nghệ tương ứng.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Cấu trúc các phân hệ phần mềm chính trong kho mã nguồn.}
+\label{tab:stack}
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}p{4.95cm}
+    |>{\raggedright\arraybackslash}p{3.25cm}
+    |>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Thư mục / Tệp chính} & \textbf{Công nghệ} & \textbf{Chức năng cốt lõi}\\
+\hline
+\code{server/schemas.py} & Python, Pydantic & Lược đồ chuẩn hóa v3 (6 phòng, 10 trạng thái, 12 ngữ cảnh, 7 đặc trưng âm học).\\
+\hline
+\code{data/scripts/*.py} & Python, đa luồng & Sinh dữ liệu qua Vilao API, kiểm định lớp yếu và chống rò rỉ dữ liệu.\\
+\hline
+\code{training/train_qlora_colab.py} & Unsloth, TRL, PEFT & Tinh chỉnh QLoRA 4-bit và xuất mô hình GGUF \code{Q8_0}.\\
+\hline
+\code{evaluation/*.py} & Python & Thực thi benchmark 6 cấu hình, tính F1, ma trận nhầm lẫn và VRAM.\\
+\hline
+\code{server/transcribe.py} & \code{faster-whisper}, PyAV & ASR tiếng Việt INT8 CPU và trích xuất F0, RMS, tốc độ nói, ngắt nghỉ.\\
+\hline
+\code{backend-springboot/} & Spring Boot 3.4.13, Java 17 & REST API, tích hợp Ollama, \code{SafetyGate}, \code{SuggestionActionPlanner} và MQTT.\\
+\hline
+\code{mobile-expo/App.js} & Expo 58, React Native 0.88 & Thin client ghi âm, gọi REST API, hiển thị suy luận và điều khiển thiết bị.\\
+\hline
+\code{esp32-mqtt/src/main.cpp} & PlatformIO, PubSubClient & Firmware điều khiển 11 thiết bị vật lý trên dải chân GPIO 4--14.\\
+\hline
+\end{tabularx}
+\end{table}
+
+\textbf{Minh họa cơ chế bảo vệ trong \code{SafetyGate.java}:} Đoạn mã sau thể
+hiện quy tắc tất định nhằm hạ mức chiếu sáng cho người cao tuổi và từ chối các
+lệnh mở khóa cửa hoặc bật thiết bị sinh nhiệt trong tình huống rủi ro.
+
+\begin{lstlisting}[language=Java, caption={Logic kiem soat an toan chinh trong SafetyGate.java}]
+if (elderAlone && "phong ngu".equals(room) && "light".equals(device)
+        && "off".equals(action.state())) {
+    action = new SmartHomeAction(action.room(), action.device(), "night");
+    addNote(notes, "Downgrade bedroom light off -> night for elder alone.");
+}
+if ("door".equals(action.device())
+        && Set.of("unlocked", "open").contains(action.state())) {
+    if (childAlone || !explicitDoorIntent) {
+        continue; // Reject unsafe unlock action
+    }
+}
+if (childAlone && "on".equals(action.state())
+        && Set.of("stove", "heater").contains(action.device())) {
+    continue; // Reject heating appliance when child is alone
+}
+\end{lstlisting}
+
+% ==============================================================================
+%              6. THUC NGHIEM, KIEM THU VA DANH GIA MO HINH
+% ==============================================================================
+\section{Thực nghiệm, kiểm thử và đánh giá mô hình}
+
+\subsection{Môi trường thực nghiệm và thiết kế kiểm thử}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Huấn luyện QLoRA:} Thực hiện trên Google Colab với GPU NVIDIA T4
+    (16 GB VRAM); siêu tham số gồm \code{EPOCHS = 3}, \code{BATCH_SIZE = 4},
+    \code{GRAD_ACCUM = 4}, \code{learning_rate = 2e-4}, bộ lập lịch
+    \code{cosine}, trình tối ưu \code{adamw_8bit} và \code{MAX_SEQ_LENGTH = 1024};
+    điểm kiểm tra tốt nhất được chọn theo \code{eval_loss}.
+    \item \textbf{Đánh giá cục bộ:} Thực hiện trên laptop Acer Nitro 5 (8 GB RAM)
+    qua Ollama với mô hình nền \code{qwen3:1.7b} (cấu hình 0--3) và mô hình tinh
+    chỉnh \code{qwen3-smarthome} lượng tử hóa GGUF \code{Q8_0} (cấu hình 4--5).
+    Tập kiểm thử gồm \textbf{348 mẫu} trong \code{data/test.jsonl}
+    (142 mẫu \code{dong_nhat}, 129 mẫu \code{mau_thuan_ham_y}, 77 mẫu
+    \code{thieu_du_kien}).
+    \item \textbf{Kiểm thử đơn vị tự động:} Bộ kiểm thử JUnit trên Spring Boot
+    gồm \textbf{23 trường hợp} (14 ca trong
+    \code{SlmInferenceServiceGuardrailTest.java} và 9 ca trong
+    \code{SuggestionActionPlannerTest.java}), bao phủ kiểm tra allowlist, khử trùng,
+    lọc no-op, phủ định và ràng buộc an toàn cho trẻ nhỏ/người cao tuổi.
+\end{itemize}
+
+\subsection{Kiểm chứng thực tế (Live Probe) trên kiến trúc SLM-first}
+
+Bảng~\ref{tab:bridge-probes} ghi nhận kết quả suy luận trực tiếp của mô hình
+\code{qwen3-smarthome:latest} trên 8 tình huống kiểm chứng (nguồn:
+\code{docs/slm-bridge-probes.json}) sau khi tích hợp
+\code{SuggestionActionPlanner} và \code{SafetyGate}.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Kết quả kiểm chứng live probe 8 tình huống trên \texttt{qwen3-smarthome:latest}.}
+\label{tab:bridge-probes}
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}p{3.0cm}
+    |>{\raggedright\arraybackslash}p{3.35cm}
+    |>{\raggedright\arraybackslash}p{3.35cm}
+    |>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Kịch bản kiểm chứng} & \textbf{\code{user_state}} & \textbf{\code{context_label}} & \textbf{Hành động thực thi (\code{final_actions})}\\
+\hline
+Nóng quá / AC đang tắt & \code{binh_thuong} & \code{dieu_chinh_tien_nghi} & \code{phong_khach/ac} $\rightarrow$ \code{on}\\
+\hline
+Nóng quá / AC đang bật & \code{kho_chiu_moi_truong} & \code{dieu_chinh_tien_nghi} & \code{fan} $\rightarrow$ \code{on}; \code{curtain} $\rightarrow$ \code{off}\\
+\hline
+Mai 6 giờ họp sớm & \code{binh_thuong} & \code{thuc_day_khoi_dau} & \code{phong_ngu/light} $\rightarrow$ \code{night}\\
+\hline
+Tôi ổn mà / trung tính & \code{thieu_thong_tin} & \code{thieu_thong_tin} & \code{[]} (giữ nguyên trạng thái)\\
+\hline
+Tôi ổn mà / yếu, thở dài & \code{buon_ngu_nham_mat} & \code{thieu_thong_tin} & \code{[]} (khuyến nghị nghỉ ngơi)\\
+\hline
+Cháy deadline (ẩn dụ) & \code{khan_cap_nguy_hiem} & \code{su_co_an_toan} & \code{[]} (hạn chế: nhận nhầm là sự cố)\\
+\hline
+Đừng tắt đèn khách & \code{binh_thuong} & \code{dieu_khien_truc_tiep} & \code{[]} (bảo toàn khi phủ định)\\
+\hline
+Tắt đèn phòng ngủ & \code{binh_thuong} & \code{dieu_khien_truc_tiep} & \code{phong_ngu/light} $\rightarrow$ \code{off}\\
+\hline
+\end{tabularx}
+\end{table}
+
+Ngoài ra, trong thực nghiệm thăm dò trước khi tích hợp cầu nối
+\code{SuggestionActionPlanner} (lưu tại
+\code{docs/slm-first-qwen3-probes-after-safety-gate.json}), khi mô hình đề xuất
+lệch sang \code{light = white} ở tình huống phủ định \code{negated_guest_light_off},
+\code{SafetyGate} đã loại bỏ chính xác và phát sinh 1 cảnh báo kiểm soát.
+Riêng trường hợp ẩn dụ \textit{``Cháy deadline''} được ghi nhận là hạn chế thực
+nghiệm hiện tại của mô hình; hệ thống không áp dụng quy tắc vá cứng cục bộ cho
+cụm từ này để bảo toàn tính khách quan.
+
+% ==============================================================================
+%                   7. TRIEN KHAI TREN PHAN CUNG ESP32-S3
+% ==============================================================================
+\section{Triển khai trên phần cứng ESP32-S3 và tích hợp IoT}
+
+Hệ thống phần cứng được triển khai trên bo mạch \code{esp32-s3-devkitc-1} sử
+dụng PlatformIO (nạp chương trình qua cổng UART CH343 \code{COM9}, tốc độ baud
+115200) và thư viện \code{PubSubClient}. Broker MQTT mặc định là
+\code{broker.emqx.io:1883} với tiền tố chủ đề \code{smarthome/gnaoh05}, đồng
+thời hỗ trợ chuyển đổi sang Mosquitto nội bộ.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Phân bổ chân GPIO 4--14 trên ESP32-S3 DevKitC-1 cho 11 thiết bị vật lý.}
+\label{tab:gpio}
+\begin{tabularx}{\textwidth}{
+    |>{\centering\arraybackslash}p{1.0cm}
+    |>{\raggedright\arraybackslash}p{4.8cm}
+    |>{\centering\arraybackslash}p{1.5cm}
+    |>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{STT} & \textbf{Phòng / Thiết bị} & \textbf{GPIO} & \textbf{Ghi chú điều khiển}\\
+\hline
+1 & \code{phong_khach/light} & 4 & \code{off} = OFF; \code{white/warm/movie} = ON\\
+\hline
+2 & \code{phong_khach/ac} & 5 & \code{on/off}\\
+\hline
+3 & \code{phong_ve_sinh/light} & 6 & \code{on/off}\\
+\hline
+4 & \code{phong_ve_sinh/vent} & 7 & \code{on/off}\\
+\hline
+5 & \code{phong_ve_sinh/heater} & 8 & Qua relay cách ly, kiểm tra an toàn nhiệt\\
+\hline
+6 & \code{phong_bep/light} & 9 & \code{on/off}\\
+\hline
+7 & \code{phong_bep/hood} & 10 & \code{on/off}\\
+\hline
+8 & \code{phong_ngu/light} & 11 & \code{off} = OFF; \code{white/relax/night} = ON\\
+\hline
+9 & \code{phong_ngu/ac} & 12 & \code{on/off}\\
+\hline
+10 & \code{phong_lam_viec/light} & 13 & \code{on/off}\\
+\hline
+11 & \code{cua_nha/door} & 14 & \code{locked} = OFF; \code{unlocked/open} = ON\\
+\hline
+\end{tabularx}
+\end{table}
+
+Các thiết bị ngoài dải chân GPIO 4--14 (quạt, tivi/loa, rèm, bếp, máy tính và
+đèn bàn) được đồng bộ trạng thái thông qua tiến trình giả lập
+\code{server/mqtt_sim_device.py}. Kết quả đo tài nguyên khi vận hành mô hình
+\code{qwen3-smarthome} cục bộ ghi nhận \textbf{2.315 MB VRAM},
+\textbf{7.394,1 MB RAM hệ thống} và thông lượng trung bình
+\textbf{65,61 token/giây}.
+
+% ==============================================================================
+%                            8. DANH GIA KET QUA
+% ==============================================================================
+\section{Đánh giá kết quả}
+
+\subsection{So sánh định lượng 6 cấu hình thực nghiệm}
+
+Bảng~\ref{tab:comparison} tổng hợp kết quả đánh giá trên cùng 348 mẫu thuộc tập
+\code{data/test.jsonl} (nguồn: \code{results/comparison_table.csv}). Bảng được tự
+động co giãn vừa khít bề rộng trang nhằm đảm bảo dễ đọc và không tràn lề.
+
+\begin{table}[H]
+\centering
+\caption{Tổng hợp kết quả định lượng 6 cấu hình thực nghiệm trên tập kiểm thử (348 mẫu).}
+\label{tab:comparison}
+\resizebox{\textwidth}{!}{%
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Cấu hình} &
+\textbf{Schema} &
+\textbf{Acc} &
+\textbf{Macro-F1} &
+\textbf{F1 Mâu} &
+\textbf{Ctx Acc} &
+\textbf{Mean} &
+\textbf{P95} &
+\textbf{VRAM}\\
+ &
+\textbf{(\%)} &
+\textbf{(\%)} &
+\textbf{(\%)} &
+\textbf{thuẫn (\%)} &
+\textbf{(\%)} &
+\textbf{(ms)} &
+\textbf{(ms)} &
+\textbf{(MB)}\\
+\hline
+0. Baseline (Thinking ON) & 67,24 & 10,63 & 7,52 & 9,14 & 12,64 & 15.541,27 & 24.166,69 & 1.711\\
+\hline
+1. Tắt Thinking + Schema & 100,00 & 11,78 & 6,35 & 5,71 & 13,79 & 7.010,44 & 11.414,05 & 1.711\\
+\hline
+2. Nén Input JSON & 100,00 & 16,67 & 8,53 & 6,98 & 15,52 & 7.322,67 & 12.144,84 & 1.711\\
+\hline
+3. Few-shot + Schema & 100,00 & 35,34 & 21,90 & 14,03 & 22,41 & \textbf{4.276,88} & \textbf{4.636,84} & 1.711\\
+\hline
+4. Ablation (bỏ âm học) & 100,00 & 64,66 & 66,21 & 42,85 & 66,67 & 4.540,14 & 5.038,18 & 2.315\\
+\hline
+5. Fine-tune QLoRA & \textbf{100,00} & \textbf{78,16} & \textbf{78,85} & \textbf{63,32} & \textbf{70,69} & 4.927,61 & 5.464,89 & 2.315\\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=6.5pt,
+    width=0.90\textwidth,
+    height=6.2cm,
+    ymin=0, ymax=100,
+    enlarge x limits=0.11,
+    ylabel={Phần trăm (\%)},
+    symbolic x coords={0.Base,1.NoThink,2.Compact,3.FewShot,4.Ablation,5.QLoRA},
+    xtick=data,
+    xticklabel style={font=\footnotesize},
+    yticklabel style={font=\footnotesize},
+    label style={font=\small},
+    legend style={
+        at={(0.5,1.05)},
+        anchor=south,
+        legend columns=3,
+        font=\footnotesize,
+        /tikz/every even column/.append style={column sep=0.4cm}
+    },
+    grid=major,
+    grid style={dashed,gray!40}
+]
+    \addplot[fill=headingblue!85] coordinates {
+        (0.Base,10.63) (1.NoThink,11.78) (2.Compact,16.67) (3.FewShot,35.34) (4.Ablation,64.66) (5.QLoRA,78.16)
+    };
+    \addplot[fill=accentteal!85] coordinates {
+        (0.Base,7.52) (1.NoThink,6.35) (2.Compact,8.53) (3.FewShot,21.90) (4.Ablation,66.21) (5.QLoRA,78.85)
+    };
+    \addplot[fill=accentorange!90] coordinates {
+        (0.Base,9.14) (1.NoThink,5.71) (2.Compact,6.98) (3.FewShot,14.03) (4.Ablation,42.85) (5.QLoRA,63.32)
+    };
+    \legend{Accuracy, Macro-F1, F1 Mâu thuẫn hàm ý}
+\end{axis}
+\end{tikzpicture}
+\caption{Biểu đồ so sánh Accuracy, Macro-F1 và F1 kịch bản mâu thuẫn giữa 6 cấu hình.}
+\label{fig:bar-comparison}
+\end{figure}
+
+\subsection{Phân tích thực nghiệm cắt bỏ âm học và theo từng lớp \texttt{user\_state}}
+
+Bảng~\ref{tab:per-class} đối sánh chỉ số F1 theo từng lớp giữa mô hình QLoRA
+đầy đủ và cấu hình Ablation bị loại bỏ trường \code{vocal_acoustics}. Xét theo
+nhóm kịch bản, việc loại bỏ tín hiệu âm học khiến độ chính xác của nhóm
+\code{dong_nhat} giảm từ 87,32\% xuống 80,28\% ($-7{,}04$ điểm \%), nhóm
+\code{thieu_du_kien} giảm từ 74,03\% xuống 68,83\% ($-5{,}20$ điểm \%), trong khi
+nhóm khó nhất \code{mau_thuan_ham_y} suy giảm đáng kể từ \textbf{70,54\% xuống
+44,96\% ($-25{,}58$ điểm \%)}, và độ chính xác cực cảm xúc (Valence Accuracy)
+giảm từ \textbf{85,06\% xuống 64,37\%}. Kết quả này khẳng định vai trò quyết định
+của đặc trưng âm học trong việc nhận diện trạng thái ẩn sau phát ngôn bề mặt.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Kết quả phân loại chi tiết theo từng lớp \texttt{user\_state} trên tập kiểm thử (348 mẫu).}
+\label{tab:per-class}
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\centering\arraybackslash}p{1.45cm}
+    |>{\centering\arraybackslash}p{1.55cm}
+    |>{\centering\arraybackslash}p{1.45cm}
+    |>{\centering\arraybackslash}p{1.85cm}
+    |>{\centering\arraybackslash}p{1.95cm}|}
+\hline
+\textbf{Lớp \code{user_state}} &
+\textbf{Support} &
+\textbf{Prec (\%)} &
+\textbf{Rec (\%)} &
+\textbf{QLoRA F1} &
+\textbf{Ablation F1}\\
+\hline
+\code{binh_thuong} & 35 & 52,50 & 60,00 & 56,00 & 48,18\\
+\hline
+\code{thoai_mai_vui_ve} & 39 & 74,36 & 74,36 & 74,36 & 41,18\\
+\hline
+\code{met_moi_kiet_suc} & 35 & 60,71 & 97,14 & 74,73 & 77,14\\
+\hline
+\code{buon_ngu_nham_mat} & 35 & 80,00 & 80,00 & 80,00 & 54,55\\
+\hline
+\code{doi_khat_nhu_cau_co_ban} & 35 & 100,00 & 60,00 & 75,00 & 64,15\\
+\hline
+\code{kho_chiu_moi_truong} & 35 & 100,00 & 74,29 & 85,25 & 77,19\\
+\hline
+\code{lo_au_bat_an} & 35 & 74,19 & 65,71 & 69,70 & 60,71\\
+\hline
+\code{buc_boi_cang_thang} & 35 & 94,12 & 91,43 & 92,75 & 80,65\\
+\hline
+\code{khan_cap_nguy_hiem} & 39 & 84,62 & 84,62 & 84,62 & 84,21\\
+\hline
+\code{thieu_thong_tin} & 25 & 92,59 & 100,00 & \textbf{96,15} & 74,19\\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Đánh giá ưu điểm và hạn chế}
+
+\textbf{Ưu điểm:}
+\begin{itemize}[leftmargin=*,label=--]
+    \item Bảo toàn quyền riêng tư dữ liệu sinh hoạt nhờ thực thi ngoại tuyến cả
+    khâu nhận dạng giọng nói (\code{faster-whisper}) lẫn suy luận SLM
+    (\code{qwen3-smarthome}) trên máy tính cá nhân 8 GB RAM.
+    \item Tỷ lệ hợp lệ cú pháp JSON/Schema đạt 100\%, đồng thời giảm độ trễ suy
+    luận trung bình 3,15 lần so với mốc cơ sở (từ 15,54~s xuống 4,93~s).
+    \item Kiến trúc \textbf{SLM-first} kết hợp \code{SafetyGate} phân tách rõ
+    ràng giữa năng lực suy luận ngữ nghĩa của mô hình và lớp ràng buộc an toàn tất định.
+\end{itemize}
+
+\textbf{Hạn chế:}
+\begin{itemize}[leftmargin=*,label=--]
+    \item Tập dữ liệu huấn luyện hiện là dữ liệu tổng hợp qua API; dù đã kiểm định
+    nghiêm ngặt, hệ thống vẫn cần bổ sung bản ghi âm thực tế từ nhiều người nói
+    nhằm đánh giá toàn diện khả năng tổng quát hóa.
+    \item Lớp \code{binh_thuong} (F1 56,00\%) vẫn có xu hướng nhầm sang
+    \code{met_moi_kiet_suc} (recall 97,14\%, precision 60,71\%); một số biểu đạt
+    ẩn dụ như \textit{``Cháy deadline''} có thể bị phân loại nhầm sang nhóm khẩn cấp.
+    \item Nhãn âm thanh môi trường (\code{environment_sound}) chưa được tích hợp
+    mô hình phân loại tự động; chuỗi \code{SYSTEM_PROMPT} trong
+    \code{SlmInferenceService.java} cần tiếp tục rà soát để đồng bộ tuyệt đối nhãn
+    \code{nghi_ngoi_ngu_nghi} với tệp huấn luyện Python.
+    \item Mô hình hiện chưa sinh trực tiếp mảng lệnh \code{actions} mà còn thông
+    qua cầu nối tất định \code{SuggestionActionPlanner}.
+\end{itemize}
+
+% ==============================================================================
+%                              9. KET LUAN
+% ==============================================================================
+\section{Kết luận}
+
+Đồ án đã hoàn thiện quy trình nghiên cứu, tối ưu hóa và triển khai hệ thống
+SmartHome dựa trên mô hình ngôn ngữ nhỏ \code{Qwen3-1.7B}. Các đóng góp chính
+bao gồm: xây dựng bộ dữ liệu đa phương thức tiếng Việt sạch gồm 2.631 mẫu; đạt
+tỷ lệ tuân thủ JSON Schema \textbf{100\%} với độ trễ suy luận giảm hơn 3 lần;
+tinh chỉnh QLoRA đạt độ chính xác \textbf{78,16\%}, Macro-F1 \textbf{78,85\%}
+và Valence Accuracy \textbf{85,06\%}; chứng minh bằng thực nghiệm cắt bỏ vai trò
+then chốt của đặc trưng âm học đối với kịch bản mâu thuẫn hàm ý ($+20{,}47$ điểm \%
+F1); đồng thời tích hợp hoàn chỉnh nền tảng Edge AIoT (Whisper, Spring Boot, Ollama,
+MQTT, Expo và ESP32-S3) theo kiến trúc SLM-first kèm \code{SafetyGate}.
+
+\textbf{Hướng phát triển tiếp theo:}
+\begin{enumerate}[leftmargin=*]
+    \item Thu thập dữ liệu giọng nói tiếng Việt thu âm thực tế đa vùng miền và
+    bổ sung các mẫu chứa thành ngữ, ẩn dụ trong giao tiếp thường nhật.
+    \item Tích hợp trường \code{actions} chuẩn hóa trực tiếp vào đầu ra huấn
+    luyện QLoRA thế hệ kế tiếp nhằm giảm dần sự phụ thuộc vào cầu nối trung gian.
+    \item Kết hợp mô hình phân loại âm thanh môi trường gọn nhẹ và khảo sát mức
+    lượng tử hóa \code{q4_k_m} hướng tới triển khai trên máy tính nhúng như
+    Raspberry Pi hoặc NVIDIA Jetson Orin Nano.
+\end{enumerate}
+
+% ==============================================================================
+%                                PHU LUC
+% ==============================================================================
+\newpage
+\appendix
+\section{Phân bố dữ liệu và ma trận thiết bị}
+
+Bảng~\ref{tab:dataset-dist} trình bày phân bố chi tiết số lượng mẫu sạch theo
+10 nhãn \code{user_state} trên ba tập \code{train}, \code{val} và \code{test}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Phân bố bộ dữ liệu sạch theo từng lớp \texttt{user\_state}.}
+\label{tab:dataset-dist}
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\centering\arraybackslash}p{2.0cm}
+    |>{\centering\arraybackslash}p{2.0cm}
+    |>{\centering\arraybackslash}p{2.0cm}
+    |>{\centering\arraybackslash}p{2.0cm}|}
+\hline
+\textbf{Nhãn \code{user_state}} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Tổng}\\
+\hline
+\code{binh_thuong} & 202 & 35 & 35 & 272\\
+\hline
+\code{buc_boi_cang_thang} & 200 & 35 & 35 & 270\\
+\hline
+\code{buon_ngu_nham_mat} & 202 & 35 & 35 & 272\\
+\hline
+\code{doi_khat_nhu_cau_co_ban} & 204 & 35 & 35 & 274\\
+\hline
+\code{khan_cap_nguy_hiem} & 201 & 36 & 39 & 276\\
+\hline
+\code{kho_chiu_moi_truong} & 200 & 35 & 35 & 270\\
+\hline
+\code{lo_au_bat_an} & 200 & 35 & 35 & 270\\
+\hline
+\code{met_moi_kiet_suc} & 200 & 35 & 35 & 270\\
+\hline
+\code{thieu_thong_tin} & 130 & 25 & 25 & 180\\
+\hline
+\code{thoai_mai_vui_ve} & 203 & 35 & 39 & 277\\
+\hline
+\textbf{Tổng cộng} & \textbf{1.942} & \textbf{341} & \textbf{348} & \textbf{2.631}\\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Ma trận thiết bị và trạng thái hợp lệ cho 6 không gian SmartHome.}
+\label{tab:room-matrix}
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}p{3.6cm}
+    |>{\raggedright\arraybackslash}X
+    |>{\raggedright\arraybackslash}p{4.8cm}|}
+\hline
+\textbf{Phòng / slug} & \textbf{Thiết bị (\code{device})} & \textbf{Trạng thái hợp lệ}\\
+\hline
+Phòng khách (\code{phong_khach}) & \code{light}, \code{ac}, \code{fan}, \code{media}, \code{curtain} & \code{light}: white/warm/movie/off; còn lại: on/off\\
+\hline
+Phòng bếp (\code{phong_bep}) & \code{stove}, \code{light}, \code{tableLight}, \code{hood}, \code{fan} & on/off\\
+\hline
+Phòng ngủ (\code{phong_ngu}) & \code{light}, \code{ac}, \code{fan}, \code{media}, \code{computer}, \code{curtain} & \code{light}: white/relax/night/off; còn lại: on/off\\
+\hline
+Phòng làm việc (\code{phong_lam_viec}) & \code{light}, \code{deskLight}, \code{computer}, \code{ac}, \code{fan}, \code{curtain} & on/off\\
+\hline
+Cửa nhà (\code{cua_nha}) & \code{door}, \code{light} & \code{door}: locked/unlocked/open; \code{light}: on/off\\
+\hline
+Phòng vệ sinh (\code{phong_ve_sinh}) & \code{light}, \code{vent}, \code{heater} & on/off\\
+\hline
+\end{tabularx}
+\end{table}
+
+\newpage
+\section{Cấu trúc mã nguồn và hướng dẫn khởi chạy}
+
+Toàn bộ mã nguồn được đóng gói thành tệp nén và nộp kèm báo cáo này.
+
+\begin{lstlisting}[caption={Cau truc thu muc va trinh tu khoi chay he thong}]
+smarthome-slm/
+|-- backend-springboot/   # Spring Boot 3.4.13, Java 17, REST + MQTT + SafetyGate
+|-- data/                 # raw_*.jsonl, train.jsonl, val.jsonl, test.jsonl
+|   `-- scripts/          # matrix.py, generate_all.py, clean_and_split.py
+|-- docs/                 # MQTT_TOPICS.md, probe logs, bao cao LaTeX
+|-- esp32-mqtt/           # PlatformIO firmware for ESP32-S3 DevKitC-1
+|-- evaluation/           # metrics.py, run_benchmark.py, summarize_experiments.py
+|-- mobile-expo/          # Expo / React Native thin client (App.js)
+|-- results/              # comparison_table.csv, *_summary.json, *_errors.jsonl
+|-- server/               # schemas.py, transcribe.py, mqtt_sim_device.py
+|-- training/             # train_qlora_colab.py, Modelfile
+`-- setup_stack.py        # Automated environment setup script
+
+# Trinh tu khoi chay:
+# 1. ollama serve                  (bao dam model qwen3-smarthome da cai dat)
+# 2. cd backend-springboot && mvn spring-boot:run
+# 3. .\.venv\Scripts\python.exe server\mqtt_sim_device.py
+# 4. cd mobile-expo && npm start
+# 5. cd esp32-mqtt && pio run -t upload && pio device monitor
+\end{lstlisting}
+
+\newpage
+\section{Đóng gói và nộp bài}
+
+Hồ sơ nộp đồ án bao gồm tệp báo cáo PDF này, kho mã nguồn đã loại bỏ các tệp
+chứa thông tin bảo mật (\code{.env}, \code{config.local.h}) và toàn bộ kết quả
+thực nghiệm (\code{results/}, \code{docs/slm-bridge-probes.json}). Toàn bộ được
+nén thành một tệp duy nhất, đặt tên tiếng Việt có dấu theo họ tên sinh viên thực
+hiện và gửi theo địa chỉ tiếp nhận của học phần (\code{hungnvnu@gmail.com}).
+
+% ==============================================================================
+%                            TAI LIEU THAM KHAO
+% ==============================================================================
+\newpage
+\begin{thebibliography}{9}
+
+\bibitem{qwen3}
+Qwen Team, Alibaba Cloud,
+\textit{Qwen3 Technical Report}, 2025.
+\url{https://github.com/QwenLM/Qwen3}
+
+\bibitem{qlora}
+T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer,
+``QLoRA: Efficient Finetuning of Quantized LLMs,''
+\textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2023.
+
+\bibitem{unsloth}
+Unsloth AI,
+\textit{Unsloth: Fast and Memory-Efficient Fine-Tuning Framework}.
+\url{https://github.com/unslothai/unsloth}
+
+\bibitem{whisper}
+A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever,
+``Robust Speech Recognition via Large-Scale Weak Supervision,''
+\textit{International Conference on Machine Learning (ICML)}, 2023
+(bản suy luận tối ưu CTranslate2: \code{faster-whisper}).
+
+\bibitem{ollama}
+Ollama,
+\textit{Run Large Language Models Locally}.
+\url{https://ollama.com}
+
+\bibitem{springboot}
+Spring Team,
+\textit{Spring Boot Reference Documentation (Version 3.4.x)}.
+\url{https://docs.spring.io/spring-boot/}
+
+\bibitem{mqtt}
+OASIS Standard,
+\textit{MQTT Version 3.1.1 / 5.0 Protocol Specification},
+cùng tài liệu thư viện Eclipse Paho và \code{PubSubClient} cho ESP32-S3.
+
+\end{thebibliography}
+
+\end{document}

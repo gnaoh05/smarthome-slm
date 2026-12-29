@@ -1,0 +1,267 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== GOI THU VIEN ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[
+    left=2.5cm,
+    right=2cm,
+    top=2cm,
+    bottom=2cm
+]{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{hyperref}
+
+% ==================== DINH DANG ====================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.25}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\begin{document}
+
+% ==============================================================================
+%                                   TUAN 4
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 4}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 16/11/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Xây dựng pipeline sinh dữ liệu tự động (\texttt{data/scripts/generate\_all.py}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Triển khai đa luồng (\texttt{ThreadPoolExecutor}, 4 worker,
+        mỗi batch 5 mẫu, timeout 45s, tối đa 3 lần thử lại) gọi API tương thích OpenAI
+        với \texttt{temperature = 0.95} để tăng đa dạng câu nói tiếng Việt.
+
+        \item Đặt mục tiêu cân bằng theo lớp: \texttt{train} (200 mẫu/lớp, 130 mẫu thiếu thông tin),
+        \texttt{val} và \texttt{test} (35 mẫu/lớp, 25 mẫu thiếu thông tin);
+        tự động đếm thiếu hụt và sinh bù theo vòng.
+
+        \item Kiểm tra tức thời từng mẫu bằng \texttt{DatasetSample} (Pydantic),
+        \texttt{weak\_class\_violation} và bộ lọc từ cấm (\texttt{find\_banned\_word}).
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Xây dựng script làm sạch và khử trùng (\texttt{data/scripts/clean\_and\_split.py}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Chuẩn hóa Unicode NFC, hạ chữ thường và gộp khoảng trắng
+        để phát hiện các câu \texttt{utterance} trùng lặp giữa các tập.
+
+        \item Ưu tiên giữ mẫu theo thứ tự \texttt{test $\rightarrow$ val $\rightarrow$ train}
+        nhằm tránh rò rỉ dữ liệu đánh giá (data leakage).
+
+        \item Ghi nguyên tử bằng tệp tạm rồi thay thế (\texttt{os.replace})
+        để tránh mất dữ liệu khi dừng đột ngột; in bảng phân bố theo
+        \texttt{user\_state} và \texttt{context\_label}.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Thực thi sinh và lọc sạch toàn bộ bộ dữ liệu JSONL:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Sinh được tổng cộng 2.659 mẫu thô (\texttt{raw\_train}: 1.970,
+        \texttt{raw\_val}: 341, \texttt{raw\_test}: 348).
+
+        \item Sau bước lọc sạch và khử trùng còn 2.631 mẫu hợp lệ
+        (loại bỏ 28 mẫu ở tập \texttt{train}); không có rò rỉ câu nói sang \texttt{val}/\texttt{test}.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Thống kê bộ dữ liệu sau làm sạch}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\centering\arraybackslash}p{1.6cm}
+    |>{\centering\arraybackslash}p{1.6cm}
+    |>{\centering\arraybackslash}p{1.8cm}
+    |>{\centering\arraybackslash}p{2.2cm}
+    |>{\centering\arraybackslash}p{2.2cm}|}
+\hline
+\textbf{Tập dữ liệu} &
+\textbf{Thô} &
+\textbf{Sạch} &
+\textbf{Đồng nhất} &
+\textbf{Mâu thuẫn} &
+\textbf{Thiếu DK}\\
+\hline
+\texttt{train.jsonl} & 1.970 & 1.942 & 892 & 649 & 401\\
+\hline
+\texttt{val.jsonl} & 341 & 341 & 157 & 115 & 69\\
+\hline
+\texttt{test.jsonl} & 348 & 348 & 142 & 129 & 77\\
+\hline
+\textbf{Tổng cộng} & \textbf{2.659} & \textbf{2.631} & \textbf{1.191} & \textbf{893} & \textbf{547}\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item Tệp \texttt{data/scripts/generate\_all.py} (489 dòng) và
+    \texttt{data/scripts/clean\_and\_split.py} (123 dòng).
+    \item Bộ dữ liệu thô: \texttt{data/raw\_train.jsonl},
+    \texttt{data/raw\_val.jsonl}, \texttt{data/raw\_test.jsonl}.
+    \item Bộ dữ liệu sạch: \texttt{data/train.jsonl},
+    \texttt{data/val.jsonl}, \texttt{data/test.jsonl}.
+\end{itemize}
+
+\textbf{2.3. Trạng thái thực nghiệm mô hình}
+
+Dữ liệu đã đạt chuẩn Pydantic 100\% và sẵn sàng cho đánh giá baseline/tối ưu hóa
+suy luận ở Tuần 5 cũng như huấn luyện QLoRA ở Tuần 6.
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Tỉ lệ mẫu lỗi JSON hoặc trùng câu khi gọi API song song:}
+    Một số batch từ API chứa câu nói lặp lại hoặc vi phạm ràng buộc lớp yếu.
+
+    \textit{Hướng xử lý:}
+    Áp dụng cơ chế ghi có khóa luồng (\texttt{WRITE\_LOCK}), kiểm định tức thì
+    và chạy \texttt{clean\_and\_split.py} sau mỗi đợt sinh để lọc sạch 28 mẫu lỗi/trùng.
+
+    \item \textit{Giới hạn tốc độ và ngắt kết nối tạm thời từ API:}
+    Khi gọi đồng thời nhiều luồng đôi lúc gặp timeout.
+
+    \textit{Hướng xử lý:}
+    Giới hạn \texttt{MAX\_WORKERS = 4}, đặt \texttt{HTTP\_RETRIES = 3}
+    và lưu lũy tiến từng dòng vào JSONL để không mất tiến độ đã sinh.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 5)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Xây dựng bộ công cụ đánh giá định lượng.}
+    Viết \texttt{evaluation/metrics.py}, \texttt{evaluation/run\_benchmark.py}
+    và \texttt{evaluation/summarize\_experiments.py}.
+
+    \item \textbf{Nhiệm vụ 2: Chạy benchmark 4 cấu hình không huấn luyện (0--3).}
+    Đo trên toàn bộ 348 mẫu tập \texttt{test}: Baseline (Zero-shot, Thinking ON),
+    Tắt Thinking + Schema, Nén Input JSON, và Few-shot + JSON Schema.
+
+    \item \textbf{Nhiệm vụ 3: Phân tích độ trễ, VRAM và lỗi phân loại.}
+    Xác lập mốc đối chứng định lượng trước khi fine-tune QLoRA.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Xây dựng \texttt{generate\_all.py} đa luồng &
+Đã hoàn thành &
+4 worker, batch 5, retry 3, kiểm định Pydantic.\\
+\hline
+
+02 &
+Xây dựng \texttt{clean\_and\_split.py} &
+Đã hoàn thành &
+Chống rò rỉ dữ liệu \texttt{test $\rightarrow$ val $\rightarrow$ train}.\\
+\hline
+
+03 &
+Sinh và làm sạch bộ dữ liệu JSONL &
+Đã hoàn thành &
+2.631 mẫu sạch (1.942 / 341 / 348).\\
+\hline
+
+04 &
+Xây dựng framework benchmark &
+Chưa thực hiện &
+Triển khai trong tuần 5.\\
+\hline
+
+05 &
+Đánh giá tối ưu hóa suy luận (cấu hình 0--3) &
+Chưa thực hiện &
+Triển khai trong tuần 5.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 4 đã hoàn tất toàn bộ pipeline sinh và làm sạch dữ liệu tổng hợp tiếng Việt,
+thu được 2.631 mẫu hợp lệ phân chia rành mạch 3 tập \texttt{train/val/test}
+không trùng lặp câu nói, đảm bảo phủ tốt cả kịch bản đồng nhất (1.191),
+mâu thuẫn hàm ý (893) và thiếu dữ kiện (547).
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 16 tháng 11 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\end{document}

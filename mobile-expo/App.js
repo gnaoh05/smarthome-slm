@@ -262,21 +262,16 @@ const ROOM_DEVICES = {
   ],
 };
 
-const INITIAL_DEVICES = {
-  "phòng khách": { light: "white", ac: "on", curtain: "on" },
-  "phòng bếp": { light: "on" },
-  "phòng ngủ": { light: "white", ac: "on", curtain: "on" },
-  "phòng làm việc": { light: "on", computer: "on", ac: "on" },
-  "cửa nhà": { door: "locked" },
-  "phòng vệ sinh": { light: "on" },
-};
+const INITIAL_DEVICES = Object.fromEntries(
+  Object.entries(ROOM_DEVICES).map(([room, devices]) => [
+    room,
+    Object.fromEntries(devices.map((device) => [device.key, device.key === "door" ? "locked" : "off"])),
+  ])
+);
 
 function createHome() {
   return Object.fromEntries(
-    Object.entries(ROOM_DEVICES).map(([room, devices]) => [
-      room,
-      Object.fromEntries(devices.map((d) => [d.key, INITIAL_DEVICES[room][d.key] || "off"])),
-    ])
+    Object.entries(INITIAL_DEVICES).map(([room, devices]) => [room, { ...devices }])
   );
 }
 
@@ -286,7 +281,11 @@ function getOption(device, id) {
 
 function getActiveDevices(home, room) {
   const entries = ROOM_DEVICES[room]
-    .map((device) => getOption(device, home[room][device.key])?.value)
+    .map((device) => {
+      const state = home[room][device.key];
+      if (state === "off" || state === "locked") return null;
+      return getOption(device, state)?.value;
+    })
     .filter(Boolean);
   return entries.length > 0 ? entries : ["không có thiết bị bật"];
 }
@@ -579,8 +578,10 @@ export default function App() {
     const logs = [];
     const affectedRooms = new Set();
     const seen = new Set();
+    const actionList = Array.isArray(actions) ? actions : [];
+    const guardrailNotes = Array.isArray(metadata.guardrailNotes) ? metadata.guardrailNotes : [];
 
-    for (const action of Array.isArray(actions) ? actions : []) {
+    for (const action of actionList) {
       const device = ROOM_DEVICES[action?.room]?.find((item) => item.key === action?.device);
       const option = device?.options.find((item) => item.id === action?.state);
       if (!device || !option) {
@@ -603,8 +604,11 @@ export default function App() {
       if (action.room !== location) affectedRooms.add(action.room);
     }
 
-    for (const note of Array.isArray(metadata.guardrailNotes) ? metadata.guardrailNotes : []) {
+    for (const note of guardrailNotes) {
       logs.unshift(`[Guardrail] ${note}`);
+    }
+    if (actionList.length === 0 && guardrailNotes.length === 0) {
+      logs.push("[SLM] Giữ nguyên trạng thái thiết bị.");
     }
     const current = smartHomeRef.current;
     const next = {
@@ -739,6 +743,15 @@ export default function App() {
       });
       if (cancelStaleRequest(requestId, requestKind)) return;
       setResultData({ ...inferData, _source: sourceLabel });
+      if (inferData.result?.user_state === "khan_cap_nguy_hiem") {
+        const current = smartHomeRef.current;
+        const next = {
+          ...current,
+          alert: "[Khẩn cấp] Phát hiện tình huống nguy hiểm. Hãy kiểm tra trực tiếp và gọi trợ giúp nếu cần.",
+        };
+        smartHomeRef.current = next;
+        setSmartHome(next);
+      }
       applySlmActions(inferenceHome, inferData.result?.actions, {
         requestId,
         source: sourceLabel,

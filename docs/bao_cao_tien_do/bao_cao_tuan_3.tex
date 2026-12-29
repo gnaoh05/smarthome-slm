@@ -1,0 +1,273 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== GOI THU VIEN ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[
+    left=2.5cm,
+    right=2cm,
+    top=2cm,
+    bottom=2cm
+]{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{hyperref}
+
+% ==================== DINH DANG ====================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.25}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\begin{document}
+
+% ==============================================================================
+%                                   TUAN 3
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 3}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 09/11/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Thiết kế schema chuẩn hóa v3 bằng Pydantic (\texttt{server/schemas.py}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Định nghĩa 6 không gian (\texttt{LocationType}),
+        5 nhóm người hiện diện (\texttt{PresenceType}: ở một mình, có người thân ở cạnh,
+        có khách/bạn bè, trẻ nhỏ ở một mình, người cao tuổi ở một mình),
+        10 loại âm thanh môi trường (\texttt{EnvSoundType}) và bản đồ thiết bị
+        \texttt{ROOM\_DEVICE\_STATES}.
+
+        \item Bổ sung nhóm loại trừ nhau (\texttt{EXCLUSIVE\_GROUPS}) cho
+        đèn phòng khách (\texttt{white/warm/movie/off}),
+        đèn phòng ngủ (\texttt{white/relax/night/off})
+        và cửa chính (\texttt{locked/unlocked/open}).
+
+        \item Chuẩn hóa 7 đặc trưng âm học trong \texttt{VocalAcoustics}:
+        \texttt{pitch}, \texttt{pitch\_variation}, \texttt{energy},
+        \texttt{speaking\_rate}, \texttt{timbre}, \texttt{hesitation} và \texttt{non\_verbal}.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Mở rộng hệ nhãn đầu ra cho suy luận ngữ cảnh tinh hơn:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Chốt 10 nhãn \texttt{user\_state}: \texttt{binh\_thuong},
+        \texttt{thoai\_mai\_vui\_ve}, \texttt{met\_moi\_kiet\_suc},
+        \texttt{buon\_ngu\_nham\_mat}, \texttt{doi\_khat\_nhu\_cau\_co\_ban},
+        \texttt{kho\_chiu\_moi\_truong}, \texttt{lo\_au\_bat\_an},
+        \texttt{buc\_boi\_cang\_thang}, \texttt{khan\_cap\_nguy\_hiem},
+        \texttt{thieu\_thong\_tin}.
+
+        \item Chốt 12 nhãn \texttt{context\_label}: \texttt{dieu\_khien\_truc\_tiep},
+        \texttt{nau\_an\_an\_uong}, \texttt{nghi\_ngoi\_ngu\_nghi},
+        \texttt{lam\_viec\_hoc\_tap}, \texttt{giai\_tri\_thu\_gian},
+        \texttt{tiep\_khach\_sum\_hop}, \texttt{dieu\_chinh\_tien\_nghi},
+        \texttt{roi\_phong\_di\_vang}, \texttt{thuc\_day\_khoi\_dau},
+        \texttt{canh\_bao\_an\_ninh}, \texttt{su\_co\_an\_toan},
+        \texttt{thieu\_thong\_tin}.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Xây dựng ma trận sinh ngữ cảnh (\texttt{data/scripts/matrix.py}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Định nghĩa \texttt{ROOM\_DEVICE\_CONFIG} (exclusive/optional),
+        khung giờ sinh hoạt (\texttt{MORNING}, \texttt{DAY}, \texttt{MEAL},
+        \texttt{EVENING}, \texttt{NIGHT}, \texttt{LATE}) và 11 nhóm persona người nói
+        (người lớn đa vùng miền, trẻ nhỏ, người cao tuổi).
+
+        \item Lập bảng \texttt{STATE\_SITUATIONS} phủ đều 3 loại kịch bản:
+        \texttt{dong\_nhat}, \texttt{mau\_thuan\_ham\_y} và \texttt{thieu\_du\_kien}.
+
+        \item Thêm ràng buộc âm học (\texttt{ACOUSTIC\_LOCKS}) để tránh nhầm lẫn
+        giữa 3 lớp khó: \texttt{met\_moi\_kiet\_suc} (energy nhỏ/yếu, thở dài),
+        \texttt{kho\_chiu\_moi\_truong} và \texttt{buc\_boi\_cang\_thang} (timbre gắt/căng).
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Tổng hợp thông số Schema v3}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+\hline
+\textbf{Thành phần schema} & \textbf{Quy mô / Ràng buộc}\\
+\hline
+Không gian phòng (\texttt{LocationType}) & 6 phòng chuẩn hóa\\
+\hline
+Nhóm hiện diện (\texttt{PresenceType}) & 5 nhóm (gồm trẻ nhỏ, người cao tuổi)\\
+\hline
+Âm thanh môi trường (\texttt{EnvSoundType}) & 10 nhãn âm thanh nền\\
+\hline
+Đặc trưng âm học (\texttt{VocalAcoustics}) & 7 trường định tính (có thể \texttt{null})\\
+\hline
+Nhãn đầu ra & 10 \texttt{user\_state} $\times$ 12 \texttt{context\_label}\\
+\hline
+Loại kịch bản (\texttt{scenario\_type}) & 3 nhóm (đồng nhất, mâu thuẫn, thiếu dữ kiện)\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item Tệp \texttt{server/schemas.py} (276 dòng) làm hợp đồng dữ liệu dùng chung
+    cho sinh dữ liệu, huấn luyện, đánh giá và backend.
+    \item Tệp \texttt{data/scripts/matrix.py} (355 dòng) chứa ma trận thiết bị,
+    persona và khóa đặc trưng âm học.
+\end{itemize}
+
+\textbf{2.3. Trạng thái thực nghiệm mô hình}
+
+Tuần 3 tập trung hoàn thiện nền tảng dữ liệu và ràng buộc ngữ nghĩa;
+chưa tiến hành sinh dữ liệu hàng loạt hoặc huấn luyện mô hình.
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Mâu thuẫn trạng thái thiết bị trong cùng một phòng:}
+    Khi sinh ngẫu nhiên có thể xuất hiện đồng thời đèn trắng và đèn tắt,
+    hoặc cửa vừa khóa vừa mở.
+
+    \textit{Hướng xử lý:}
+    Định nghĩa \texttt{EXCLUSIVE\_GROUPS} và kiểm tra trực tiếp bằng validator
+    của Pydantic để tự động loại mẫu sai logic.
+
+    \item \textit{Ranh giới mờ giữa mệt mỏi, khó chịu môi trường và bực bội:}
+    Lời nói bề mặt giữa các lớp này dễ giống nhau nếu thiếu ràng buộc âm học rõ ràng.
+
+    \textit{Hướng xử lý:}
+    Thiết lập \texttt{ACOUSTIC\_LOCKS} và hàm kiểm tra \texttt{weak\_class\_violation}
+    để ép tính nhất quán giữa nhãn trạng thái và đặc trưng giọng nói.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 4)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Viết pipeline sinh dữ liệu đa luồng (\texttt{generate\_all.py}).}
+    Gọi Vilao API song song, tự đếm thiếu hụt theo từng lớp và sinh bù theo vòng.
+
+    \item \textbf{Nhiệm vụ 2: Viết script làm sạch và tách tập (\texttt{clean\_and\_split.py}).}
+    Loại mẫu lỗi schema, vi phạm lớp yếu và khử trùng lặp câu nói chéo giữa train/val/test.
+
+    \item \textbf{Nhiệm vụ 3: Hoàn tất bộ dữ liệu tiếng Việt sạch.}
+    Đạt mục tiêu xấp xỉ 2.600 mẫu phân bố cân bằng giữa 10 lớp trạng thái.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Thiết kế \texttt{server/schemas.py} v3 &
+Đã hoàn thành &
+10 state, 12 context, 6 phòng, 7 trường âm học.\\
+\hline
+
+02 &
+Định nghĩa ràng buộc thiết bị loại trừ &
+Đã hoàn thành &
+\texttt{EXCLUSIVE\_GROUPS} chống sai logic phòng.\\
+\hline
+
+03 &
+Xây dựng \texttt{data/scripts/matrix.py} &
+Đã hoàn thành &
+11 persona, 3 nhóm kịch bản, \texttt{ACOUSTIC\_LOCKS}.\\
+\hline
+
+04 &
+Sinh dữ liệu hàng loạt qua Vilao API &
+Chưa thực hiện &
+Triển khai trong tuần 4.\\
+\hline
+
+05 &
+Lọc sạch và khử trùng train/val/test &
+Chưa thực hiện &
+Triển khai trong tuần 4.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 3 đã hoàn thành đúng tiến độ việc thiết kế bộ schema v3 và ma trận sinh
+ngữ cảnh đầy đủ, tạo tiền đề kỹ thuật nhất quán cho pipeline sinh dữ liệu tự động
+và các bước đánh giá/huấn luyện tiếp theo.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 09 tháng 11 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\end{document}

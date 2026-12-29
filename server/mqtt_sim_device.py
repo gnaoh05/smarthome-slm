@@ -6,6 +6,7 @@ import json
 import os
 import socket
 import time
+import argparse
 
 import paho.mqtt.client as mqtt
 
@@ -23,6 +24,13 @@ ROOM_DEVICE_STATES = {
     "phong_lam_viec": {"light": {"on", "off"}, "deskLight": {"on", "off"}, "computer": {"on", "off"}, "ac": {"on", "off"}, "fan": {"on", "off"}, "curtain": {"on", "off"}},
     "cua_nha": {"door": {"locked", "unlocked", "open"}, "light": {"on", "off"}},
     "phong_ve_sinh": {"light": {"on", "off"}, "vent": {"on", "off"}, "heater": {"on", "off"}},
+}
+DEFAULT_DEVICE_STATES = {
+    room_slug: {
+        device: "locked" if device == "door" else "off"
+        for device in devices
+    }
+    for room_slug, devices in ROOM_DEVICE_STATES.items()
 }
 
 
@@ -72,7 +80,34 @@ def on_message(client, _userdata, message):
     print(f"[ACK] {state_topic} <= {payload} (retained)", flush=True)
 
 
+def reset_all_retained_states(client, timeout_seconds: float = 10.0) -> int:
+    """Overwrite every device's retained /state value with its safe default."""
+    published = 0
+    for room_slug, devices in DEFAULT_DEVICE_STATES.items():
+        for device, state in devices.items():
+            if state not in ROOM_DEVICE_STATES[room_slug][device]:
+                raise ValueError(f"Default state ngoài ma trận: {room_slug}/{device} <= {state}")
+            topic = f"{TOPIC_PREFIX}/{room_slug}/{device}/state"
+            info = client.publish(topic, state.encode("utf-8"), qos=1, retain=True)
+            if info.rc != mqtt.MQTT_ERR_SUCCESS:
+                raise mqtt.MQTTException(f"Không publish được retained state {topic}: rc={info.rc}")
+            info.wait_for_publish(timeout=timeout_seconds)
+            if not info.is_published():
+                raise TimeoutError(f"Hết thời gian chờ PUBACK cho {topic}")
+            print(f"[RESET] {topic} <= {state} (retained)", flush=True)
+            published += 1
+    return published
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Simulator MQTT thiết bị SmartHome")
+    parser.add_argument(
+        "--reset-all",
+        action="store_true",
+        help="Publish off/locked retain=True lên topic state của toàn bộ thiết bị rồi thoát",
+    )
+    args = parser.parse_args()
+
     try:
         client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=CLIENT_ID)
     except (AttributeError, TypeError):
@@ -82,6 +117,22 @@ def main():
     client.on_connect = on_connect
     client.on_message = on_message
     client.reconnect_delay_set(min_delay=1, max_delay=30)
+
+    if args.reset_all:
+        client.connect(BROKER_HOST, BROKER_PORT, keepalive=30)
+        client.loop_start()
+        try:
+            deadline = time.monotonic() + 10.0
+            while not client.is_connected() and time.monotonic() < deadline:
+                time.sleep(0.05)
+            if not client.is_connected():
+                raise TimeoutError(f"Không kết nối được MQTT broker {BROKER_HOST}:{BROKER_PORT}")
+            count = reset_all_retained_states(client)
+            print(f"[RESET] Hoàn tất: {count} retained device states đã về off/locked.", flush=True)
+        finally:
+            client.disconnect()
+            client.loop_stop()
+        return
 
     while True:
         try:

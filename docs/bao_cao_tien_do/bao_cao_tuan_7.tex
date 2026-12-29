@@ -1,0 +1,262 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== GOI THU VIEN ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[
+    left=2.5cm,
+    right=2cm,
+    top=2cm,
+    bottom=2cm
+]{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{hyperref}
+
+% ==================== DINH DANG ====================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.25}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\begin{document}
+
+% ==============================================================================
+%                                   TUAN 7
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 7}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 07/12/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Xây dựng pipeline ASR và trích xuất âm học (\texttt{server/transcribe.py}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Giải mã âm thanh bằng PyAV về mono 16 kHz,
+        chạy \texttt{faster-whisper} (\texttt{small}, \texttt{device="cpu"},
+        \texttt{compute\_type="int8"}) kèm \texttt{vad\_filter=True}
+        và \texttt{SMARTHOME\_PROMPT} tối ưu nhận dạng từ vựng tiếng Việt SmartHome.
+
+        \item Trích xuất đặc trưng âm học trực tiếp từ tín hiệu sóng:
+        ước lượng tần số cơ bản \texttt{F0} bằng tự tương quan cửa sổ Hanning (75--320 Hz),
+        biên độ \texttt{rms\_db}, độ biến thiên cao độ, âm sắc (\texttt{timbre}),
+        tốc độ nói (\texttt{syllables\_per\_sec}) và tỷ lệ ngắt nghỉ (\texttt{pause\_ratio}).
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Xây dựng backend Spring Boot 3.4.13 / Java 17 (\texttt{backend-springboot/}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Cung cấp các REST API: \texttt{GET /api/health}, \texttt{GET /api/presets},
+        \texttt{POST /api/infer}, \texttt{POST /api/transcribe},
+        \texttt{POST /api/transcribe-base64}, \texttt{GET /api/mqtt/status},
+        \texttt{POST /api/mqtt/publish} và \texttt{POST /api/mqtt/commands}.
+
+        \item Tích hợp Eclipse Paho MQTT (\texttt{broker.emqx.io:1883},
+        hỗ trợ chuyển sang Mosquitto cục bộ) với prefix \texttt{smarthome/gnaoh05}
+        và allowlist ma trận thiết bị 6 phòng (\texttt{docs/MQTT\_TOPICS.md}).
+
+        \item Cấu hình warm-up Ollama khi khởi động ứng dụng,
+        \texttt{keep-alive: 30m} để giảm độ trễ lần gọi đầu.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Phát triển ứng dụng di động Expo, simulator và firmware ESP32-S3:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Xây dựng app React Native / Expo (\texttt{mobile-expo/App.js},
+        Expo 58, \texttt{expo-audio}/\texttt{expo-av}) cho phép ghi âm giọng nói,
+        chọn kịch bản mẫu và điều khiển/giám sát 6 phòng.
+
+        \item Viết \texttt{server/mqtt\_sim\_device.py} mô phỏng các thiết bị ảo
+        chưa gắn chân phần cứng và phản hồi topic \texttt{/state} (retained).
+
+        \item Phát triển firmware PlatformIO cho \texttt{esp32-s3-devkitc-1}
+        (\texttt{esp32-mqtt/src/main.cpp}, \texttt{PubSubClient}) ánh xạ 11 thiết bị vật lý
+        vào dải GPIO 4--14 và tự động báo trạng thái \texttt{online/offline}.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Tổng hợp kiến trúc tích hợp End-to-End}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\raggedright\arraybackslash}p{7.2cm}|}
+\hline
+\textbf{Thành phần} & \textbf{Công nghệ \& Cấu hình chính}\\
+\hline
+Nhận dạng giọng nói + Âm học & \texttt{faster-whisper small} (INT8 CPU) + tự tương quan F0\\
+\hline
+Backend trung tâm & Spring Boot 3.4.13 (Java 17), cổng 8000, MQTT QoS 1\\
+\hline
+Mô hình suy luận & Ollama \texttt{qwen3-smarthome} (GGUF \texttt{Q8\_0})\\
+\hline
+Ứng dụng người dùng & Expo 58 / React Native 0.88.2 (chỉ gọi REST)\\
+\hline
+Điều khiển IoT & ESP32-S3 DevKitC-1 (GPIO 4--14, 11 thiết bị) + Simulator\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \texttt{server/transcribe.py} (263 dòng) và \texttt{server/mqtt\_sim\_device.py} (100 dòng).
+    \item Toàn bộ project \texttt{backend-springboot/} và tài liệu \texttt{docs/MQTT\_TOPICS.md}.
+    \item Ứng dụng \texttt{mobile-expo/} và firmware \texttt{esp32-mqtt/} hoàn chỉnh.
+\end{itemize}
+
+\textbf{2.3. Trạng thái tích hợp hệ thống}
+
+Luồng ghi âm từ điện thoại $\rightarrow$ Whisper + trích xuất âm học $\rightarrow$
+Ollama \texttt{qwen3-smarthome} $\rightarrow$ MQTT $\rightarrow$ ESP32-S3/Simulator
+đã hoạt động thông suốt. Tuy nhiên, phiên bản ban đầu còn chứa logic rule-based dày
+trong backend và app, cần tái cấu trúc để ưu tiên suy luận từ SLM.
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Giới hạn số chân GPIO trên ESP32-S3 (dải GPIO 4--14):}
+    Chỉ đủ nối trực tiếp 11 thiết bị vật lý, trong khi ma trận app có 24+ mục thiết bị.
+
+    \textit{Hướng xử lý:}
+    Ánh xạ 11 thiết bị ưu tiên (đèn, điều hòa, quạt hút mùi, thông gió, bình nóng lạnh, cửa)
+    ra GPIO 4--14; các thiết bị còn lại đồng bộ qua \texttt{mqtt\_sim\_device.py}.
+
+    \item \textit{Logic rule-based phình to trong \texttt{SlmInferenceService} và \texttt{App.js}:}
+    Khó kiểm chứng đâu là quyết định thực sự của SLM và đâu là luật cứng đè lên.
+
+    \textit{Hướng xử lý:}
+    Tái cấu trúc sang kiến trúc \textbf{SLM-first} ở Tuần 8 với thin client và cổng an toàn mỏng.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 8)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Tái cấu trúc kiến trúc SLM-first.}
+    Thu gọn \texttt{mobile-expo/App.js} và tách cổng an toàn tất định \texttt{SafetyGate.java}.
+
+    \item \textbf{Nhiệm vụ 2: Hoàn thiện cầu nối hành động \texttt{SuggestionActionPlanner.java}.}
+    Chuyển gợi ý ngôn ngữ tự nhiên từ mô hình đã train thành danh sách delta thiết bị hợp lệ.
+
+    \item \textbf{Nhiệm vụ 3: Kiểm thử unit test, live probe và hoàn thiện báo cáo đồ án.}
+    Chạy bộ test guardrail, probe 8 tình huống thực tế trên \texttt{qwen3-smarthome:latest}
+    và đóng gói script khởi chạy tự động \texttt{setup\_stack.py}.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Module ASR + trích xuất âm học &
+Đã hoàn thành &
+\texttt{server/transcribe.py} (Whisper small INT8).\\
+\hline
+
+02 &
+Backend Spring Boot + REST + MQTT &
+Đã hoàn thành &
+\texttt{backend-springboot/}, \texttt{docs/MQTT\_TOPICS.md}.\\
+\hline
+
+03 &
+App di động Expo \& simulator MQTT &
+Đã hoàn thành &
+\texttt{mobile-expo/App.js}, \texttt{mqtt\_sim\_device.py}.\\
+\hline
+
+04 &
+Firmware ESP32-S3 DevKitC-1 &
+Đã hoàn thành &
+\texttt{esp32-mqtt/src/main.cpp} (GPIO 4--14).\\
+\hline
+
+05 &
+Tái cấu trúc SLM-first \& live probe &
+Chưa thực hiện &
+Triển khai trong tuần 8.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 7 đã kết nối thành công toàn bộ chuỗi Edge AIoT từ thu âm giọng nói trên di động,
+phân tích âm học cục bộ, suy luận SLM qua Spring Boot cho tới điều khiển thiết bị thực
+qua MQTT và ESP32-S3.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 07 tháng 12 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\end{document}

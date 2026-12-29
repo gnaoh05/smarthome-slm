@@ -1,0 +1,264 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== GOI THU VIEN ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[
+    left=2.5cm,
+    right=2cm,
+    top=2cm,
+    bottom=2cm
+]{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{hyperref}
+
+% ==================== DINH DANG ====================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.25}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\begin{document}
+
+% ==============================================================================
+%                                   TUAN 2
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 2}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 02/11/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Khởi tạo cấu trúc kho mã nguồn và quản lý phụ thuộc:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Tổ chức các thư mục dự án gồm \texttt{data/scripts},
+        \texttt{server}, \texttt{training}, \texttt{evaluation},
+        và tệp cấu hình \texttt{.env.example}, \texttt{requirements.txt}.
+
+        \item Quản lý mã nguồn bằng Git và tách riêng khóa API
+        trong tệp môi trường \texttt{.env} để bảo mật.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Thiết kế system prompt baseline và gọi Ollama API:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Xây dựng prompt hướng dẫn \texttt{qwen3:1.7b} suy luận
+        trạng thái người dùng, cặp \texttt{arousal\_valence},
+        nhãn ngữ cảnh, lý do và gợi ý SmartHome dạng JSON thuần.
+
+        \item Kiểm thử nhanh trên 6 kịch bản mẫu tiếng Việt
+        bao gồm tình huống đồng nhất, mâu thuẫn hàm ý và thiếu dữ kiện;
+        ghi nhận hiện tượng \texttt{Qwen3} sinh khối \texttt{<think>...</think>}
+        làm tăng độ trễ và có lúc hỏng cú pháp JSON.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Xác minh kết nối Vilao API để chuẩn bị sinh dữ liệu:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Viết script \texttt{data/scripts/test\_vilao.py}
+        tương thích chuẩn OpenAI (\texttt{/models}, \texttt{/chat/completions}).
+
+        \item Kiểm thử sinh thử 5 mẫu JSON gồm 2 mẫu \texttt{dong\_nhat},
+        2 mẫu \texttt{mau\_thuan\_ham\_y} và 1 mẫu \texttt{thieu\_du\_kien};
+        xây dựng hàm tách khối JSON khỏi markdown fence.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Khảo sát khung phân loại và không gian thiết bị SmartHome:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Phác thảo danh mục 6 không gian sinh hoạt gồm:
+        phòng khách, phòng bếp, phòng ngủ, phòng làm việc, cửa nhà và phòng vệ sinh.
+
+        \item Nhận thấy bản nhãn ban đầu (7 \texttt{user\_state} $\times$ 7 \texttt{context\_label})
+        còn thô, chưa phủ hết các nhu cầu sinh hoạt thực tế như buồn ngủ,
+        đói/khát hay khó chịu môi trường.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Tổng hợp kết quả thiết lập và thử nghiệm tuần 2}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+\hline
+\textbf{Hạng mục} & \textbf{Kết quả tuần 2}\\
+\hline
+Cấu trúc kho mã nguồn & Khởi tạo đầy đủ phân hệ Python \& Git\\
+\hline
+Kết nối LLM sinh dữ liệu & Script \texttt{test\_vilao.py} gọi thành công Vilao API\\
+\hline
+Thử nghiệm Ollama cục bộ & Gọi được \texttt{qwen3:1.7b} trên 6 kịch bản mẫu\\
+\hline
+Khảo sát định dạng đầu ra & Xác định rõ lỗi khối \texttt{<think>} và bọc markdown\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item Kho mã nguồn \texttt{smarthome-slm} kèm tệp cấu hình
+    \texttt{requirements.txt}, \texttt{.gitignore}, \texttt{.env.example}.
+    \item Script \texttt{data/scripts/test\_vilao.py} kiểm tra API và trích xuất JSON.
+    \item Bản đặc tả sơ bộ hệ nhãn đầu vào/đầu ra và 6 kịch bản kiểm thử baseline.
+\end{itemize}
+
+\textbf{2.3. Trạng thái thực nghiệm mô hình}
+
+Chưa chạy benchmark quy mô lớn; các thử nghiệm trên 6 kịch bản mẫu chỉ mang tính
+định tính nhằm phát hiện sớm lỗi định dạng và lên kế hoạch mở rộng schema.
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Chế độ suy luận mặc định (\texttt{thinking}) của \texttt{Qwen3}:}
+    Mô hình thường sinh chuỗi suy nghĩ dài trước JSON, dẫn đến độ trễ cao
+    và đôi khi bị cắt cụt phản hồi nếu giới hạn token thấp.
+
+    \textit{Hướng xử lý:}
+    Đưa chế độ tắt thinking (\texttt{think: false}) kết hợp ràng buộc
+    JSON Schema vào quy trình đánh giá ở các tuần sau.
+
+    \item \textit{Hệ nhãn sơ bộ chưa đủ phân biệt ngữ cảnh:}
+    Nhãn cũ gom chung mệt mỏi và căng thẳng, đồng thời thiếu nhóm thiết bị chi tiết
+    theo từng phòng.
+
+    \textit{Hướng xử lý:}
+    Nâng cấp lên schema v3 chặt chẽ bằng Pydantic ở Tuần 3 trước khi sinh dữ liệu hàng loạt.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 3)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Thiết kế Pydantic schema v3 (\texttt{server/schemas.py}).}
+    Chuẩn hóa 10 \texttt{user\_state}, 12 \texttt{context\_label}, 6 phòng,
+    nhóm hiện diện, âm thanh môi trường và 7 đặc trưng âm học \texttt{vocal\_acoustics}.
+
+    \item \textbf{Nhiệm vụ 2: Xây dựng ma trận ngữ cảnh (\texttt{data/scripts/matrix.py}).}
+    Định nghĩa cấu hình thiết bị loại trừ nhau, persona người nói
+    và ràng buộc khóa đặc trưng âm học theo lớp yếu.
+
+    \item \textbf{Nhiệm vụ 3: Chuẩn bị kiểm định tự động.}
+    Viết quy tắc validation đảm bảo dữ liệu sinh ra khớp cấu trúc và không mâu thuẫn logic.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Khởi tạo repo và môi trường \texttt{.env} &
+Đã hoàn thành &
+Cấu trúc thư mục và \texttt{requirements.txt}.\\
+\hline
+
+02 &
+Viết system prompt baseline \& gọi Ollama &
+Đã hoàn thành &
+Chạy thử trên 6 kịch bản mẫu tiếng Việt.\\
+\hline
+
+03 &
+Kiểm thử Vilao API sinh mẫu JSON &
+Đã hoàn thành &
+\texttt{data/scripts/test\_vilao.py}.\\
+\hline
+
+04 &
+Xác định hạn chế hệ nhãn ban đầu &
+Đã hoàn thành &
+Chốt nâng cấp lên 10 state $\times$ 12 context.\\
+\hline
+
+05 &
+Xây dựng Pydantic schema v3 \& ma trận &
+Chưa thực hiện &
+Triển khai trong tuần 3.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 2 hoàn thành đầy đủ 3 nhiệm vụ đặt ra: xây dựng prompt baseline,
+script gọi Ollama API và kiểm thử trên 6 kịch bản mẫu; đồng thời xác minh thành công
+Vilao API để sẵn sàng bước vào giai đoạn thiết kế schema v3 và sinh dữ liệu quy mô lớn.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 02 tháng 11 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\end{document}

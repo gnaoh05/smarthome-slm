@@ -1,0 +1,1924 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== GOI THU VIEN ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[
+    left=2.5cm,
+    right=2cm,
+    top=2cm,
+    bottom=2cm
+]{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{hyperref}
+
+% ==================== DINH DANG ====================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.25}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\begin{document}
+
+% ==============================================================================
+%                                   TUAN 1
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 1}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 26/10/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Nghiên cứu tổng quan đề tài
+    và xác lập phạm vi bài toán SmartHome:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Tìm hiểu kiến trúc Edge AIoT và vai trò của mô hình
+        ngôn ngữ nhỏ (SLM) trong suy luận ngữ cảnh cục bộ,
+        giảm phụ thuộc đám mây và bảo vệ quyền riêng tư trong nhà.
+
+        \item Xác định đầu vào đa phương thức tiếng Việt gồm:
+        thời gian, vị trí phòng, hiện diện, trạng thái thiết bị,
+        âm thanh môi trường, lời nói và đặc trưng âm học giọng nói.
+
+        \item Tham khảo cách phân loại hoạt động sinh hoạt
+        từ các nghiên cứu nhà thông minh công khai
+        chỉ để định hình khung kịch bản,
+        không dùng trực tiếp dữ liệu cảm biến thô để huấn luyện mô hình.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Khảo sát và lựa chọn SLM
+    phù hợp cấu hình máy tính cá nhân:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Đánh giá các mô hình SLM mã nguồn mở gọn nhẹ
+        có khả năng chạy cục bộ trên laptop Acer Nitro 5 (8 GB RAM)
+        và hỗ trợ tiếng Việt tốt.
+
+        \item Chọn \texttt{Qwen3-1.7B} làm mô hình lõi
+        do kích thước phù hợp giới hạn bộ nhớ cục bộ
+        và hỗ trợ đầu ra có cấu trúc JSON.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Thiết lập môi trường phát triển cục bộ:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Cài đặt Ollama cục bộ và tải mô hình \texttt{qwen3:1.7b}
+        phục vụ thử nghiệm suy luận offline.
+
+        \item Chuẩn bị môi trường Python để xây dựng script
+        gọi API cục bộ và quản lý quy trình sinh dữ liệu.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Định hướng phương pháp xây dựng dữ liệu
+    bằng API mô hình lớn:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Ghi nhận hạn chế thiếu bộ dữ liệu tiếng Việt chuẩn
+        có đủ lời nói tự nhiên, âm học và trạng thái thiết bị đồng bộ.
+
+        \item Đề xuất hướng tự xây dựng bộ dữ liệu tổng hợp
+        (synthetic dataset) tiếng Việt dựa trên khung kịch bản chuẩn
+        kết hợp gọi LLM API để sinh đa dạng câu nói và lý luận.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Tổng hợp lựa chọn kỹ thuật ban đầu}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+\hline
+\textbf{Hạng mục} & \textbf{Kết quả tuần 1}\\
+\hline
+Mô hình nền lựa chọn & \texttt{Qwen3-1.7B} (Ollama \texttt{qwen3:1.7b})\\
+\hline
+Phần cứng phát triển cục bộ & Laptop Acer Nitro 5, 8 GB RAM\\
+\hline
+Môi trường thực thi SLM & Ollama cục bộ + Python\\
+\hline
+Chiến lược dữ liệu & Sinh dữ liệu tiếng Việt tổng hợp qua API\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item Môi trường Ollama hoạt động cục bộ với \texttt{qwen3:1.7b}.
+    \item Môi trường Python cơ bản sẵn sàng cho tích hợp API.
+    \item Phác thảo phạm vi bài toán và cấu trúc JSON đầu vào/đầu ra sơ bộ.
+\end{itemize}
+
+\textbf{2.3. Trạng thái thực nghiệm mô hình}
+
+Trong tuần này chưa thực hiện đánh giá định lượng hay huấn luyện mô hình;
+mục tiêu tập trung ở hoàn tất thiết lập môi trường và chốt định hướng dữ liệu.
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Giới hạn bộ nhớ RAM cục bộ (8 GB):}
+    Không thể chạy mượt các mô hình 7B trở lên cùng lúc với backend
+    và khó thực hiện fine-tuning trực tiếp trên máy cá nhân.
+
+    \textit{Hướng xử lý:}
+    Chạy suy luận cục bộ bằng \texttt{Qwen3-1.7B} lượng tử hóa qua Ollama;
+    sử dụng Google Colab (GPU T4) cho bước fine-tuning QLoRA.
+
+    \item \textit{Thiếu dữ liệu tiếng Việt đa phương thức sẵn có:}
+    Các bộ dữ liệu công khai chủ yếu bằng tiếng Anh
+    hoặc chỉ gồm cảm biến nhị phân, thiếu lời nói và ngữ cảnh phòng/thiết bị.
+
+    \textit{Hướng xử lý:}
+    Chỉ tham khảo cấu trúc nhóm tình huống để tự thiết kế schema chuẩn
+    và sinh dữ liệu 100\% tiếng Việt thông qua Vilao API ở các tuần tiếp theo.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 2)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Thiết kế system prompt baseline.}
+    Viết prompt hướng dẫn \texttt{Qwen3-1.7B} trả về đúng cấu trúc JSON thuần túy.
+
+    \item \textbf{Nhiệm vụ 2: Xây dựng script Python gọi Ollama API.}
+    Tự động gửi tình huống đầu vào, nhận phản hồi và kiểm tra cú pháp JSON.
+
+    \item \textbf{Nhiệm vụ 3: Kiểm thử baseline trên 6 kịch bản mẫu.}
+    Đánh giá tính ổn định định dạng JSON trước khi thiết kế schema chi tiết.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Nghiên cứu tổng quan Edge AIoT \& SLM &
+Đã hoàn thành &
+Chốt hướng suy luận ngữ cảnh cục bộ.\\
+\hline
+
+02 &
+Khảo sát và chọn mô hình lõi &
+Đã hoàn thành &
+Chọn \texttt{Qwen3-1.7B} phù hợp RAM 8 GB.\\
+\hline
+
+03 &
+Cài đặt Ollama và môi trường Python &
+Đã hoàn thành &
+Sẵn sàng gọi \texttt{qwen3:1.7b} offline.\\
+\hline
+
+04 &
+Chốt hướng xây dựng dữ liệu tổng hợp &
+Đã hoàn thành &
+Không dùng dữ liệu cảm biến thô để train;
+chuyển sang sinh data tiếng Việt qua API.\\
+\hline
+
+05 &
+Xây dựng prompt baseline và gọi API &
+Chưa thực hiện &
+Triển khai trong tuần 2.\\
+\hline
+
+06 &
+Thiết kế schema chi tiết và sinh dữ liệu &
+Chưa thực hiện &
+Triển khai ở tuần 3--5.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 1 đã hoàn thành đầy đủ các bước khởi động:
+chốt định hướng đề tài, chọn mô hình \texttt{Qwen3-1.7B},
+cài đặt xong môi trường Ollama/Python và xác định rõ chiến lược
+tạo dữ liệu tiếng Việt tổng hợp qua API thay cho dữ liệu cảm biến thô.
+Trong tuần này chưa thực hiện đánh giá định lượng, huấn luyện mô hình
+hay tích hợp phần cứng IoT.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 26 tháng 10 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\newpage
+
+% ==============================================================================
+%                                   TUAN 2
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 2}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 02/11/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Khởi tạo cấu trúc kho mã nguồn và quản lý phụ thuộc:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Tổ chức các thư mục dự án gồm \texttt{data/scripts},
+        \texttt{server}, \texttt{training}, \texttt{evaluation},
+        và tệp cấu hình \texttt{.env.example}, \texttt{requirements.txt}.
+
+        \item Quản lý mã nguồn bằng Git và tách riêng khóa API
+        trong tệp môi trường \texttt{.env} để bảo mật.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Thiết kế system prompt baseline và gọi Ollama API:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Xây dựng prompt hướng dẫn \texttt{qwen3:1.7b} suy luận
+        trạng thái người dùng, cặp \texttt{arousal\_valence},
+        nhãn ngữ cảnh, lý do và gợi ý SmartHome dạng JSON thuần.
+
+        \item Kiểm thử nhanh trên 6 kịch bản mẫu tiếng Việt
+        bao gồm tình huống đồng nhất, mâu thuẫn hàm ý và thiếu dữ kiện;
+        ghi nhận hiện tượng \texttt{Qwen3} sinh khối \texttt{<think>...</think>}
+        làm tăng độ trễ và có lúc hỏng cú pháp JSON.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Xác minh kết nối Vilao API để chuẩn bị sinh dữ liệu:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Viết script \texttt{data/scripts/test\_vilao.py}
+        tương thích chuẩn OpenAI (\texttt{/models}, \texttt{/chat/completions}).
+
+        \item Kiểm thử sinh thử 5 mẫu JSON gồm 2 mẫu \texttt{dong\_nhat},
+        2 mẫu \texttt{mau\_thuan\_ham\_y} và 1 mẫu \texttt{thieu\_du\_kien};
+        xây dựng hàm tách khối JSON khỏi markdown fence.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Khảo sát khung phân loại và không gian thiết bị SmartHome:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Phác thảo danh mục 6 không gian sinh hoạt gồm:
+        phòng khách, phòng bếp, phòng ngủ, phòng làm việc, cửa nhà và phòng vệ sinh.
+
+        \item Nhận thấy bản nhãn ban đầu (7 \texttt{user\_state} $\times$ 7 \texttt{context\_label})
+        còn thô, chưa phủ hết các nhu cầu sinh hoạt thực tế như buồn ngủ,
+        đói/khát hay khó chịu môi trường.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Tổng hợp kết quả thiết lập và thử nghiệm tuần 2}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+\hline
+\textbf{Hạng mục} & \textbf{Kết quả tuần 2}\\
+\hline
+Cấu trúc kho mã nguồn & Khởi tạo đầy đủ phân hệ Python \& Git\\
+\hline
+Kết nối LLM sinh dữ liệu & Script \texttt{test\_vilao.py} gọi thành công Vilao API\\
+\hline
+Thử nghiệm Ollama cục bộ & Gọi được \texttt{qwen3:1.7b} trên 6 kịch bản mẫu\\
+\hline
+Khảo sát định dạng đầu ra & Xác định rõ lỗi khối \texttt{<think>} và bọc markdown\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item Kho mã nguồn \texttt{smarthome-slm} kèm tệp cấu hình
+    \texttt{requirements.txt}, \texttt{.gitignore}, \texttt{.env.example}.
+    \item Script \texttt{data/scripts/test\_vilao.py} kiểm tra API và trích xuất JSON.
+    \item Bản đặc tả sơ bộ hệ nhãn đầu vào/đầu ra và 6 kịch bản kiểm thử baseline.
+\end{itemize}
+
+\textbf{2.3. Trạng thái thực nghiệm mô hình}
+
+Chưa chạy benchmark quy mô lớn; các thử nghiệm trên 6 kịch bản mẫu chỉ mang tính
+định tính nhằm phát hiện sớm lỗi định dạng và lên kế hoạch mở rộng schema.
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Chế độ suy luận mặc định (\texttt{thinking}) của \texttt{Qwen3}:}
+    Mô hình thường sinh chuỗi suy nghĩ dài trước JSON, dẫn đến độ trễ cao
+    và đôi khi bị cắt cụt phản hồi nếu giới hạn token thấp.
+
+    \textit{Hướng xử lý:}
+    Đưa chế độ tắt thinking (\texttt{think: false}) kết hợp ràng buộc
+    JSON Schema vào quy trình đánh giá ở các tuần sau.
+
+    \item \textit{Hệ nhãn sơ bộ chưa đủ phân biệt ngữ cảnh:}
+    Nhãn cũ gom chung mệt mỏi và căng thẳng, đồng thời thiếu nhóm thiết bị chi tiết
+    theo từng phòng.
+
+    \textit{Hướng xử lý:}
+    Nâng cấp lên schema v3 chặt chẽ bằng Pydantic ở Tuần 3 trước khi sinh dữ liệu hàng loạt.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 3)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Thiết kế Pydantic schema v3 (\texttt{server/schemas.py}).}
+    Chuẩn hóa 10 \texttt{user\_state}, 12 \texttt{context\_label}, 6 phòng,
+    nhóm hiện diện, âm thanh môi trường và 7 đặc trưng âm học \texttt{vocal\_acoustics}.
+
+    \item \textbf{Nhiệm vụ 2: Xây dựng ma trận ngữ cảnh (\texttt{data/scripts/matrix.py}).}
+    Định nghĩa cấu hình thiết bị loại trừ nhau, persona người nói
+    và ràng buộc khóa đặc trưng âm học theo lớp yếu.
+
+    \item \textbf{Nhiệm vụ 3: Chuẩn bị kiểm định tự động.}
+    Viết quy tắc validation đảm bảo dữ liệu sinh ra khớp cấu trúc và không mâu thuẫn logic.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Khởi tạo repo và môi trường \texttt{.env} &
+Đã hoàn thành &
+Cấu trúc thư mục và \texttt{requirements.txt}.\\
+\hline
+
+02 &
+Viết system prompt baseline \& gọi Ollama &
+Đã hoàn thành &
+Chạy thử trên 6 kịch bản mẫu tiếng Việt.\\
+\hline
+
+03 &
+Kiểm thử Vilao API sinh mẫu JSON &
+Đã hoàn thành &
+\texttt{data/scripts/test\_vilao.py}.\\
+\hline
+
+04 &
+Xác định hạn chế hệ nhãn ban đầu &
+Đã hoàn thành &
+Chốt nâng cấp lên 10 state $\times$ 12 context.\\
+\hline
+
+05 &
+Xây dựng Pydantic schema v3 \& ma trận &
+Chưa thực hiện &
+Triển khai trong tuần 3.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 2 hoàn thành đầy đủ 3 nhiệm vụ đặt ra: xây dựng prompt baseline,
+script gọi Ollama API và kiểm thử trên 6 kịch bản mẫu; đồng thời xác minh thành công
+Vilao API để sẵn sàng bước vào giai đoạn thiết kế schema v3 và sinh dữ liệu quy mô lớn.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 02 tháng 11 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\newpage
+
+% ==============================================================================
+%                                   TUAN 3
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 3}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 09/11/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Thiết kế schema chuẩn hóa v3 bằng Pydantic (\texttt{server/schemas.py}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Định nghĩa 6 không gian (\texttt{LocationType}),
+        5 nhóm người hiện diện (\texttt{PresenceType}: ở một mình, có người thân ở cạnh,
+        có khách/bạn bè, trẻ nhỏ ở một mình, người cao tuổi ở một mình),
+        10 loại âm thanh môi trường (\texttt{EnvSoundType}) và bản đồ thiết bị
+        \texttt{ROOM\_DEVICE\_STATES}.
+
+        \item Bổ sung nhóm loại trừ nhau (\texttt{EXCLUSIVE\_GROUPS}) cho
+        đèn phòng khách (\texttt{white/warm/movie/off}),
+        đèn phòng ngủ (\texttt{white/relax/night/off})
+        và cửa chính (\texttt{locked/unlocked/open}).
+
+        \item Chuẩn hóa 7 đặc trưng âm học trong \texttt{VocalAcoustics}:
+        \texttt{pitch}, \texttt{pitch\_variation}, \texttt{energy},
+        \texttt{speaking\_rate}, \texttt{timbre}, \texttt{hesitation} và \texttt{non\_verbal}.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Mở rộng hệ nhãn đầu ra cho suy luận ngữ cảnh tinh hơn:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Chốt 10 nhãn \texttt{user\_state}: \texttt{binh\_thuong},
+        \texttt{thoai\_mai\_vui\_ve}, \texttt{met\_moi\_kiet\_suc},
+        \texttt{buon\_ngu\_nham\_mat}, \texttt{doi\_khat\_nhu\_cau\_co\_ban},
+        \texttt{kho\_chiu\_moi\_truong}, \texttt{lo\_au\_bat\_an},
+        \texttt{buc\_boi\_cang\_thang}, \texttt{khan\_cap\_nguy\_hiem},
+        \texttt{thieu\_thong\_tin}.
+
+        \item Chốt 12 nhãn \texttt{context\_label}: \texttt{dieu\_khien\_truc\_tiep},
+        \texttt{nau\_an\_an\_uong}, \texttt{nghi\_ngoi\_ngu\_nghi},
+        \texttt{lam\_viec\_hoc\_tap}, \texttt{giai\_tri\_thu\_gian},
+        \texttt{tiep\_khach\_sum\_hop}, \texttt{dieu\_chinh\_tien\_nghi},
+        \texttt{roi\_phong\_di\_vang}, \texttt{thuc\_day\_khoi\_dau},
+        \texttt{canh\_bao\_an\_ninh}, \texttt{su\_co\_an\_toan},
+        \texttt{thieu\_thong\_tin}.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Xây dựng ma trận sinh ngữ cảnh (\texttt{data/scripts/matrix.py}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Định nghĩa \texttt{ROOM\_DEVICE\_CONFIG} (exclusive/optional),
+        khung giờ sinh hoạt (\texttt{MORNING}, \texttt{DAY}, \texttt{MEAL},
+        \texttt{EVENING}, \texttt{NIGHT}, \texttt{LATE}) và 11 nhóm persona người nói
+        (người lớn đa vùng miền, trẻ nhỏ, người cao tuổi).
+
+        \item Lập bảng \texttt{STATE\_SITUATIONS} phủ đều 3 loại kịch bản:
+        \texttt{dong\_nhat}, \texttt{mau\_thuan\_ham\_y} và \texttt{thieu\_du\_kien}.
+
+        \item Thêm ràng buộc âm học (\texttt{ACOUSTIC\_LOCKS}) để tránh nhầm lẫn
+        giữa 3 lớp khó: \texttt{met\_moi\_kiet\_suc} (energy nhỏ/yếu, thở dài),
+        \texttt{kho\_chiu\_moi\_truong} và \texttt{buc\_boi\_cang\_thang} (timbre gắt/căng).
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Tổng hợp thông số Schema v3}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+\hline
+\textbf{Thành phần schema} & \textbf{Quy mô / Ràng buộc}\\
+\hline
+Không gian phòng (\texttt{LocationType}) & 6 phòng chuẩn hóa\\
+\hline
+Nhóm hiện diện (\texttt{PresenceType}) & 5 nhóm (gồm trẻ nhỏ, người cao tuổi)\\
+\hline
+Âm thanh môi trường (\texttt{EnvSoundType}) & 10 nhãn âm thanh nền\\
+\hline
+Đặc trưng âm học (\texttt{VocalAcoustics}) & 7 trường định tính (có thể \texttt{null})\\
+\hline
+Nhãn đầu ra & 10 \texttt{user\_state} $\times$ 12 \texttt{context\_label}\\
+\hline
+Loại kịch bản (\texttt{scenario\_type}) & 3 nhóm (đồng nhất, mâu thuẫn, thiếu dữ kiện)\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item Tệp \texttt{server/schemas.py} (276 dòng) làm hợp đồng dữ liệu dùng chung
+    cho sinh dữ liệu, huấn luyện, đánh giá và backend.
+    \item Tệp \texttt{data/scripts/matrix.py} (355 dòng) chứa ma trận thiết bị,
+    persona và khóa đặc trưng âm học.
+\end{itemize}
+
+\textbf{2.3. Trạng thái thực nghiệm mô hình}
+
+Tuần 3 tập trung hoàn thiện nền tảng dữ liệu và ràng buộc ngữ nghĩa;
+chưa tiến hành sinh dữ liệu hàng loạt hoặc huấn luyện mô hình.
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Mâu thuẫn trạng thái thiết bị trong cùng một phòng:}
+    Khi sinh ngẫu nhiên có thể xuất hiện đồng thời đèn trắng và đèn tắt,
+    hoặc cửa vừa khóa vừa mở.
+
+    \textit{Hướng xử lý:}
+    Định nghĩa \texttt{EXCLUSIVE\_GROUPS} và kiểm tra trực tiếp bằng validator
+    của Pydantic để tự động loại mẫu sai logic.
+
+    \item \textit{Ranh giới mờ giữa mệt mỏi, khó chịu môi trường và bực bội:}
+    Lời nói bề mặt giữa các lớp này dễ giống nhau nếu thiếu ràng buộc âm học rõ ràng.
+
+    \textit{Hướng xử lý:}
+    Thiết lập \texttt{ACOUSTIC\_LOCKS} và hàm kiểm tra \texttt{weak\_class\_violation}
+    để ép tính nhất quán giữa nhãn trạng thái và đặc trưng giọng nói.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 4)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Viết pipeline sinh dữ liệu đa luồng (\texttt{generate\_all.py}).}
+    Gọi Vilao API song song, tự đếm thiếu hụt theo từng lớp và sinh bù theo vòng.
+
+    \item \textbf{Nhiệm vụ 2: Viết script làm sạch và tách tập (\texttt{clean\_and\_split.py}).}
+    Loại mẫu lỗi schema, vi phạm lớp yếu và khử trùng lặp câu nói chéo giữa train/val/test.
+
+    \item \textbf{Nhiệm vụ 3: Hoàn tất bộ dữ liệu tiếng Việt sạch.}
+    Đạt mục tiêu xấp xỉ 2.600 mẫu phân bố cân bằng giữa 10 lớp trạng thái.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Thiết kế \texttt{server/schemas.py} v3 &
+Đã hoàn thành &
+10 state, 12 context, 6 phòng, 7 trường âm học.\\
+\hline
+
+02 &
+Định nghĩa ràng buộc thiết bị loại trừ &
+Đã hoàn thành &
+\texttt{EXCLUSIVE\_GROUPS} chống sai logic phòng.\\
+\hline
+
+03 &
+Xây dựng \texttt{data/scripts/matrix.py} &
+Đã hoàn thành &
+11 persona, 3 nhóm kịch bản, \texttt{ACOUSTIC\_LOCKS}.\\
+\hline
+
+04 &
+Sinh dữ liệu hàng loạt qua Vilao API &
+Chưa thực hiện &
+Triển khai trong tuần 4.\\
+\hline
+
+05 &
+Lọc sạch và khử trùng train/val/test &
+Chưa thực hiện &
+Triển khai trong tuần 4.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 3 đã hoàn thành đúng tiến độ việc thiết kế bộ schema v3 và ma trận sinh
+ngữ cảnh đầy đủ, tạo tiền đề kỹ thuật nhất quán cho pipeline sinh dữ liệu tự động
+và các bước đánh giá/huấn luyện tiếp theo.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 09 tháng 11 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\newpage
+
+% ==============================================================================
+%                                   TUAN 4
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 4}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 16/11/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Xây dựng pipeline sinh dữ liệu tự động (\texttt{data/scripts/generate\_all.py}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Triển khai đa luồng (\texttt{ThreadPoolExecutor}, 4 worker,
+        mỗi batch 5 mẫu, timeout 45s, tối đa 3 lần thử lại) gọi API tương thích OpenAI
+        với \texttt{temperature = 0.95} để tăng đa dạng câu nói tiếng Việt.
+
+        \item Đặt mục tiêu cân bằng theo lớp: \texttt{train} (200 mẫu/lớp, 130 mẫu thiếu thông tin),
+        \texttt{val} và \texttt{test} (35 mẫu/lớp, 25 mẫu thiếu thông tin);
+        tự động đếm thiếu hụt và sinh bù theo vòng.
+
+        \item Kiểm tra tức thời từng mẫu bằng \texttt{DatasetSample} (Pydantic),
+        \texttt{weak\_class\_violation} và bộ lọc từ cấm (\texttt{find\_banned\_word}).
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Xây dựng script làm sạch và khử trùng (\texttt{data/scripts/clean\_and\_split.py}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Chuẩn hóa Unicode NFC, hạ chữ thường và gộp khoảng trắng
+        để phát hiện các câu \texttt{utterance} trùng lặp giữa các tập.
+
+        \item Ưu tiên giữ mẫu theo thứ tự \texttt{test $\rightarrow$ val $\rightarrow$ train}
+        nhằm tránh rò rỉ dữ liệu đánh giá (data leakage).
+
+        \item Ghi nguyên tử bằng tệp tạm rồi thay thế (\texttt{os.replace})
+        để tránh mất dữ liệu khi dừng đột ngột; in bảng phân bố theo
+        \texttt{user\_state} và \texttt{context\_label}.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Thực thi sinh và lọc sạch toàn bộ bộ dữ liệu JSONL:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Sinh được tổng cộng 2.659 mẫu thô (\texttt{raw\_train}: 1.970,
+        \texttt{raw\_val}: 341, \texttt{raw\_test}: 348).
+
+        \item Sau bước lọc sạch và khử trùng còn 2.631 mẫu hợp lệ
+        (loại bỏ 28 mẫu ở tập \texttt{train}); không có rò rỉ câu nói sang \texttt{val}/\texttt{test}.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Thống kê bộ dữ liệu sau làm sạch}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\centering\arraybackslash}p{1.6cm}
+    |>{\centering\arraybackslash}p{1.6cm}
+    |>{\centering\arraybackslash}p{1.8cm}
+    |>{\centering\arraybackslash}p{2.2cm}
+    |>{\centering\arraybackslash}p{2.2cm}|}
+\hline
+\textbf{Tập dữ liệu} &
+\textbf{Thô} &
+\textbf{Sạch} &
+\textbf{Đồng nhất} &
+\textbf{Mâu thuẫn} &
+\textbf{Thiếu DK}\\
+\hline
+\texttt{train.jsonl} & 1.970 & 1.942 & 892 & 649 & 401\\
+\hline
+\texttt{val.jsonl} & 341 & 341 & 157 & 115 & 69\\
+\hline
+\texttt{test.jsonl} & 348 & 348 & 142 & 129 & 77\\
+\hline
+\textbf{Tổng cộng} & \textbf{2.659} & \textbf{2.631} & \textbf{1.191} & \textbf{893} & \textbf{547}\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item Tệp \texttt{data/scripts/generate\_all.py} (489 dòng) và
+    \texttt{data/scripts/clean\_and\_split.py} (123 dòng).
+    \item Bộ dữ liệu thô: \texttt{data/raw\_train.jsonl},
+    \texttt{data/raw\_val.jsonl}, \texttt{data/raw\_test.jsonl}.
+    \item Bộ dữ liệu sạch: \texttt{data/train.jsonl},
+    \texttt{data/val.jsonl}, \texttt{data/test.jsonl}.
+\end{itemize}
+
+\textbf{2.3. Trạng thái thực nghiệm mô hình}
+
+Dữ liệu đã đạt chuẩn Pydantic 100\% và sẵn sàng cho đánh giá baseline/tối ưu hóa
+suy luận ở Tuần 5 cũng như huấn luyện QLoRA ở Tuần 6.
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Tỉ lệ mẫu lỗi JSON hoặc trùng câu khi gọi API song song:}
+    Một số batch từ API chứa câu nói lặp lại hoặc vi phạm ràng buộc lớp yếu.
+
+    \textit{Hướng xử lý:}
+    Áp dụng cơ chế ghi có khóa luồng (\texttt{WRITE\_LOCK}), kiểm định tức thì
+    và chạy \texttt{clean\_and\_split.py} sau mỗi đợt sinh để lọc sạch 28 mẫu lỗi/trùng.
+
+    \item \textit{Giới hạn tốc độ và ngắt kết nối tạm thời từ API:}
+    Khi gọi đồng thời nhiều luồng đôi lúc gặp timeout.
+
+    \textit{Hướng xử lý:}
+    Giới hạn \texttt{MAX\_WORKERS = 4}, đặt \texttt{HTTP\_RETRIES = 3}
+    và lưu lũy tiến từng dòng vào JSONL để không mất tiến độ đã sinh.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 5)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Xây dựng bộ công cụ đánh giá định lượng.}
+    Viết \texttt{evaluation/metrics.py}, \texttt{evaluation/run\_benchmark.py}
+    và \texttt{evaluation/summarize\_experiments.py}.
+
+    \item \textbf{Nhiệm vụ 2: Chạy benchmark 4 cấu hình không huấn luyện (0--3).}
+    Đo trên toàn bộ 348 mẫu tập \texttt{test}: Baseline (Zero-shot, Thinking ON),
+    Tắt Thinking + Schema, Nén Input JSON, và Few-shot + JSON Schema.
+
+    \item \textbf{Nhiệm vụ 3: Phân tích độ trễ, VRAM và lỗi phân loại.}
+    Xác lập mốc đối chứng định lượng trước khi fine-tune QLoRA.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Xây dựng \texttt{generate\_all.py} đa luồng &
+Đã hoàn thành &
+4 worker, batch 5, retry 3, kiểm định Pydantic.\\
+\hline
+
+02 &
+Xây dựng \texttt{clean\_and\_split.py} &
+Đã hoàn thành &
+Chống rò rỉ dữ liệu \texttt{test $\rightarrow$ val $\rightarrow$ train}.\\
+\hline
+
+03 &
+Sinh và làm sạch bộ dữ liệu JSONL &
+Đã hoàn thành &
+2.631 mẫu sạch (1.942 / 341 / 348).\\
+\hline
+
+04 &
+Xây dựng framework benchmark &
+Chưa thực hiện &
+Triển khai trong tuần 5.\\
+\hline
+
+05 &
+Đánh giá tối ưu hóa suy luận (cấu hình 0--3) &
+Chưa thực hiện &
+Triển khai trong tuần 5.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 4 đã hoàn tất toàn bộ pipeline sinh và làm sạch dữ liệu tổng hợp tiếng Việt,
+thu được 2.631 mẫu hợp lệ phân chia rành mạch 3 tập \texttt{train/val/test}
+không trùng lặp câu nói, đảm bảo phủ tốt cả kịch bản đồng nhất (1.191),
+mâu thuẫn hàm ý (893) và thiếu dữ kiện (547).
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 16 tháng 11 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\newpage
+
+% ==============================================================================
+%                                   TUAN 5
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 5}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 23/11/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Xây dựng bộ công cụ đánh giá định lượng (\texttt{evaluation/}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Viết \texttt{metrics.py} tính tỷ lệ tuân thủ JSON/Schema,
+        Accuracy, Macro-Precision, Macro-Recall, Macro-F1 cho \texttt{user\_state},
+        độ chính xác \texttt{context\_label}, \texttt{valence}, F1 theo từng loại kịch bản
+        và ma trận nhầm lẫn.
+
+        \item Viết \texttt{run\_benchmark.py} gọi Ollama cục bộ theo từng chế độ tối ưu,
+        đo độ trễ trung bình, P50, P95, thông lượng token/s và VRAM sử dụng;
+        lưu tệp lỗi chi tiết (\texttt{*\_errors.jsonl}) để phân tích sau.
+
+        \item Viết \texttt{summarize\_experiments.py} tổng hợp kết quả ra
+        \texttt{results/comparison\_table.csv}.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Thực nghiệm các kỹ thuật tối ưu suy luận không huấn luyện (cấu hình 0--3):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item \textit{Cấu hình 0 (Baseline):} Zero-shot thô, giữ bật thinking mặc định của \texttt{Qwen3-1.7B}.
+
+        \item \textit{Cấu hình 1 (Tắt Thinking + Schema):} Tắt khối suy luận và truyền trực tiếp
+        JSON Schema sinh từ \texttt{SmartHomeOutput.model\_json\_schema()}.
+
+        \item \textit{Cấu hình 2 (Nén Input JSON):} Rút gọn cấu trúc đầu vào để giảm số token prompt.
+
+        \item \textit{Cấu hình 3 (Few-shot + JSON Schema):} Chèn 3 ví dụ đại diện v3
+        (đồng nhất, mâu thuẫn hàm ý, thiếu dữ kiện) vào prompt.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Kết quả benchmark trên tập \texttt{test.jsonl} (348 mẫu)}
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.1cm}
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.3cm}
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.4cm}
+    |>{\centering\arraybackslash}p{1.2cm}|}
+\hline
+\textbf{Cấu hình} &
+\textbf{Schema (\%)} &
+\textbf{Acc (\%)} &
+\textbf{Macro F1 (\%)} &
+\textbf{F1 Mâu thuẫn} &
+\textbf{Ctx Acc (\%)} &
+\textbf{Mean (ms)} &
+\textbf{VRAM (MB)}\\
+\hline
+0. Baseline (Thinking ON) & 67,24 & 10,63 & 7,52 & 9,14 & 12,64 & 15.541,27 & 1.711\\
+\hline
+1. Tắt Thinking + Schema & 100,00 & 11,78 & 6,35 & 5,71 & 13,79 & 7.010,44 & 1.711\\
+\hline
+2. Nén Input JSON & 100,00 & 16,67 & 8,53 & 6,98 & 15,52 & 7.322,67 & 1.711\\
+\hline
+3. Few-shot + Schema & 100,00 & 35,34 & 21,90 & 14,03 & 22,41 & 4.276,88 & 1.711\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item Mã nguồn \texttt{evaluation/metrics.py}, \texttt{evaluation/run\_benchmark.py},
+    \texttt{evaluation/summarize\_experiments.py}.
+    \item Các tệp kết quả \texttt{baseline\_*}, \texttt{opt1\_decoding\_*},
+    \texttt{opt2\_compact\_*}, \texttt{opt3\_full\_*} trong thư mục \texttt{results/}.
+\end{itemize}
+
+\textbf{2.3. Nhận xét thực nghiệm}
+
+Tắt thinking và ép JSON Schema đẩy tỷ lệ hợp lệ schema từ 67,24\% lên 100\%,
+đồng thời giảm độ trễ trung bình 3,6 lần ở cấu hình 3 (từ 15,54s xuống 4,28s;
+P50: 4,26s, P95: 4,64s, tốc độ 79,97 tok/s).
+Tuy nhiên, độ chính xác ngữ nghĩa chỉ đạt 35,34\% (Macro-F1 21,90\%,
+F1 mâu thuẫn 14,03\%) vì mô hình nền 1.7B chưa được học miền SmartHome đa phương thức.
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Khoảng cách lớn giữa đúng cú pháp và đúng ngữ nghĩa:}
+    Dù Schema OK đạt 100\%, mô hình chưa huấn luyện vẫn gán nhãn sai ở hầu hết
+    kịch bản mâu thuẫn hàm ý (chỉ 30,23\% accuracy ở cấu hình 3).
+
+    \textit{Hướng xử lý:}
+    Thực hiện fine-tuning có giám sát bằng QLoRA trên 1.942 mẫu sạch ở Tuần 6.
+
+    \item \textit{Nén input JSON (cấu hình 2) tăng nhẹ độ trễ trung bình:}
+    Độ trễ trung bình 7,32s so với 7,01s của cấu hình 1 do mô hình sinh chuỗi giải thích dài hơn.
+
+    \textit{Hướng xử lý:}
+    Khi fine-tune ở Tuần 6 giữ nguyên cấu trúc JSON gốc ngắn gọn và đồng bộ
+    100\% system prompt giữa huấn luyện và suy luận.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 6)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Viết script fine-tuning QLoRA (\texttt{training/train\_qlora\_colab.py}).}
+    Huấn luyện \texttt{unsloth/Qwen3-1.7B-unsloth-bnb-4bit} trên Google Colab GPU T4.
+
+    \item \textbf{Nhiệm vụ 2: Xuất GGUF Q8\_0 và đóng gói Ollama (\texttt{training/Modelfile}).}
+    Tạo mô hình cục bộ \texttt{qwen3-smarthome} chạy trên máy cá nhân.
+
+    \item \textbf{Nhiệm vụ 3: Đánh giá QLoRA và thí nghiệm Ablation.}
+    So sánh mô hình sau fine-tune khi có đủ và khi bỏ trường \texttt{vocal\_acoustics}.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Xây dựng bộ công cụ \texttt{evaluation/} &
+Đã hoàn thành &
+\texttt{metrics.py}, \texttt{run\_benchmark.py}, tổng hợp CSV.\\
+\hline
+
+02 &
+Chạy benchmark cấu hình 0--3 (348 mẫu) &
+Đã hoàn thành &
+Schema OK 100\%, độ trễ giảm từ 15,54s xuống 4,28s.\\
+\hline
+
+03 &
+Phân tích lỗi và chốt hướng fine-tune &
+Đã hoàn thành &
+Cần QLoRA để nâng Macro-F1 và F1 mâu thuẫn.\\
+\hline
+
+04 &
+Huấn luyện QLoRA trên Colab T4 &
+Chưa thực hiện &
+Triển khai trong tuần 6.\\
+\hline
+
+05 &
+Đóng gói GGUF \& chạy Ablation &
+Chưa thực hiện &
+Triển khai trong tuần 6.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 5 đã hoàn thành hệ thống đo lường khách quan và lượng hóa rõ hiệu quả
+của tối ưu decoding/prompting (Schema OK 100\%, độ trễ giảm 3,6 lần, VRAM 1.711 MB).
+Kết quả cũng chứng minh giới hạn của prompting đơn thuần (35,34\% Accuracy),
+tạo cơ sở vững chắc để bước sang huấn luyện QLoRA ở Tuần 6.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 23 tháng 11 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\newpage
+
+% ==============================================================================
+%                                   TUAN 6
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 6}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 30/11/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Huấn luyện QLoRA cho \texttt{Qwen3-1.7B} trên Google Colab T4 (\texttt{training/train\_qlora\_colab.py}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Nạp mô hình nền 4-bit \texttt{unsloth/Qwen3-1.7B-unsloth-bnb-4bit}
+        bằng thư viện Unsloth; gắn LoRA \texttt{r = 16}, \texttt{lora\_alpha = 32},
+        \texttt{lora\_dropout = 0.05} vào 7 lớp chiếu
+        (\texttt{q/k/v/o/gate/up/down\_proj}).
+
+        \item Tiền xử lý 1.942 mẫu \texttt{train} và 341 mẫu \texttt{val}
+        theo đúng mẫu chat Qwen3 có thẻ \texttt{<think></think>} rỗng;
+        chỉ tính loss trên phần JSON trả lời (gán nhãn \texttt{-100} cho prompt).
+
+        \item Cấu hình huấn luyện: \texttt{EPOCHS = 3}, \texttt{BATCH\_SIZE = 4},
+        \texttt{GRAD\_ACCUM = 4}, \texttt{lr = 2e-4}, \texttt{cosine},
+        \texttt{optim = adamw\_8bit}, \texttt{MAX\_SEQ\_LENGTH = 1024},
+        tự chọn checkpoint tốt nhất theo \texttt{eval\_loss}.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Xuất mô hình GGUF và đóng gói Ollama cục bộ:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Lưu adapter LoRA lên Google Drive và xuất định dạng GGUF
+        lượng tử hóa \texttt{Q8\_0} (\texttt{Qwen3-1.7B.Q8\_0.gguf}).
+
+        \item Tạo \texttt{training/Modelfile} để đóng gói thành mô hình cục bộ
+        \texttt{qwen3-smarthome} chạy trực tiếp trên Ollama.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Đánh giá mô hình QLoRA và thí nghiệm Ablation trên 348 mẫu \texttt{test}:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Chạy chế độ \texttt{qlora} (đủ đầu vào đa phương thức)
+        và chế độ \texttt{ablation\_no\_audio} (gán \texttt{vocal\_acoustics = null})
+        để định lượng đóng góp của đặc trưng âm học giọng nói.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. So sánh QLoRA đầy đủ và Ablation bỏ đặc trưng âm học (348 mẫu)}
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.1cm}
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.3cm}
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.4cm}
+    |>{\centering\arraybackslash}p{1.2cm}|}
+\hline
+\textbf{Cấu hình} &
+\textbf{Schema (\%)} &
+\textbf{Acc (\%)} &
+\textbf{Macro F1 (\%)} &
+\textbf{F1 Mâu thuẫn} &
+\textbf{Ctx Acc (\%)} &
+\textbf{Mean (ms)} &
+\textbf{VRAM (MB)}\\
+\hline
+3. Few-shot (mốc Tuần 5) & 100,00 & 35,34 & 21,90 & 14,03 & 22,41 & 4.276,88 & 1.711\\
+\hline
+4. Ablation (bỏ âm học) & 100,00 & 64,66 & 66,21 & 42,85 & 66,67 & 4.540,14 & 2.315\\
+\hline
+5. Fine-tune QLoRA & 100,00 & \textbf{78,16} & \textbf{78,85} & \textbf{63,32} & \textbf{70,69} & 4.927,61 & 2.315\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item Script huấn luyện \texttt{training/train\_qlora\_colab.py} (292 dòng)
+    và tệp đóng gói \texttt{training/Modelfile}.
+    \item Mô hình Ollama cục bộ \texttt{qwen3-smarthome} (GGUF \texttt{Q8\_0}).
+    \item Báo cáo kết quả \texttt{results/qlora\_*}, \texttt{results/ablation\_no\_audio\_*}
+    và bảng tổng hợp \texttt{results/comparison\_table.csv}.
+\end{itemize}
+
+\textbf{2.3. Phân tích đóng góp âm học và theo từng lớp}
+
+So với cấu hình Few-shot tốt nhất chưa huấn luyện, QLoRA nâng Accuracy từ
+35,34\% lên \textbf{78,16\%} (+42,82 điểm \%), Macro-F1 từ 21,90\% lên
+\textbf{78,85\%} (+56,95 điểm \%) và Valence Accuracy đạt \textbf{85,06\%}
+(tốc độ 65,61 tok/s, P50 4,90s, P95 5,46s).
+Khi bỏ \texttt{vocal\_acoustics} (Ablation), F1 kịch bản \texttt{mau\_thuan\_ham\_y}
+giảm mạnh 20,47 điểm \% (63,32\% $\rightarrow$ 42,85\%) và Accuracy kịch bản này giảm từ
+70,54\% xuống 44,96\%, chứng minh vai trò then chốt của tín hiệu âm học trong phát hiện
+trạng thái ẩn sau lời nói. Hai lớp đạt F1 cao nhất là \texttt{thieu\_thong\_tin}
+(96,15\%) và \texttt{buc\_boi\_cang\_thang} (92,75\%); lớp thấp nhất là
+\texttt{binh\_thuong} (56,00\%, dễ bị nhầm với \texttt{met\_moi\_kiet\_suc}).
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{GGUF \texttt{Q8\_0} tăng VRAM từ 1.711 MB lên 2.315 MB:}
+    Dung lượng bộ nhớ tăng nhẹ so với bản nền Q4 nhưng vẫn nằm trong ngưỡng
+    chạy mượt cùng backend trên laptop cá nhân.
+
+    \textit{Hướng xử lý:}
+    Giữ \texttt{Q8\_0} để bảo toàn chất lượng suy luận tiếng Việt; dự phòng tùy chọn
+    \texttt{q4\_k\_m} trong script huấn luyện nếu cần triển khai lên thiết bị biên nhỏ hơn.
+
+    \item \textit{Nguy cơ mất checkpoint khi Colab ngắt phiên:}
+    Phiên GPU miễn phí có thể bị thu hồi bất ngờ.
+
+    \textit{Hướng xử lý:}
+    Tự động sao lưu adapter LoRA và tệp \texttt{.gguf} lên Google Drive ngay sau khi
+    kết thúc từng giai đoạn.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 7)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Xây dựng module nhận dạng giọng nói và trích xuất âm học.}
+    Viết \texttt{server/transcribe.py} kết hợp \texttt{faster-whisper} (\texttt{small}, INT8 CPU)
+    và thuật toán ước lượng \texttt{F0}, năng lượng, tốc độ nói, ngắt nghỉ.
+
+    \item \textbf{Nhiệm vụ 2: Phát triển backend Spring Boot và lớp MQTT.}
+    Tích hợp REST API, gọi Ollama, điều phối thiết bị qua MQTT (\texttt{docs/MQTT\_TOPICS.md}).
+
+    \item \textbf{Nhiệm vụ 3: Xây dựng app di động Expo và firmware ESP32-S3.}
+    Hoàn thiện bản demo end-to-end với simulator MQTT và mạch ESP32-S3 DevKitC-1.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Huấn luyện QLoRA trên Colab T4 &
+Đã hoàn thành &
+\texttt{train\_qlora\_colab.py} (r=16, 3 epoch).\\
+\hline
+
+02 &
+Xuất GGUF Q8\_0 \& tạo Ollama model &
+Đã hoàn thành &
+\texttt{training/Modelfile}, \texttt{qwen3-smarthome}.\\
+\hline
+
+03 &
+Chạy đánh giá \texttt{qlora} \& \texttt{ablation} &
+Đã hoàn thành &
+Acc 78,16\%, Macro-F1 78,85\%, F1 mâu thuẫn 63,32\%.\\
+\hline
+
+04 &
+Xây dựng ASR + backend + MQTT &
+Chưa thực hiện &
+Triển khai trong tuần 7.\\
+\hline
+
+05 &
+App Expo \& firmware ESP32-S3 &
+Chưa thực hiện &
+Triển khai trong tuần 7.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 6 đạt cột mốc cốt lõi của đề tài: fine-tune thành công \texttt{Qwen3-1.7B}
+bằng QLoRA, đóng gói chạy offline qua Ollama và chứng minh bằng thực nghiệm Ablation
+vai trò quyết định của đặc trưng âm học trong bài toán suy luận hàm ý SmartHome.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 30 tháng 11 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\newpage
+
+% ==============================================================================
+%                                   TUAN 7
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 7}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 07/12/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Xây dựng pipeline ASR và trích xuất âm học (\texttt{server/transcribe.py}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Giải mã âm thanh bằng PyAV về mono 16 kHz,
+        chạy \texttt{faster-whisper} (\texttt{small}, \texttt{device="cpu"},
+        \texttt{compute\_type="int8"}) kèm \texttt{vad\_filter=True}
+        và \texttt{SMARTHOME\_PROMPT} tối ưu nhận dạng từ vựng tiếng Việt SmartHome.
+
+        \item Trích xuất đặc trưng âm học trực tiếp từ tín hiệu sóng:
+        ước lượng tần số cơ bản \texttt{F0} bằng tự tương quan cửa sổ Hanning (75--320 Hz),
+        biên độ \texttt{rms\_db}, độ biến thiên cao độ, âm sắc (\texttt{timbre}),
+        tốc độ nói (\texttt{syllables\_per\_sec}) và tỷ lệ ngắt nghỉ (\texttt{pause\_ratio}).
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Xây dựng backend Spring Boot 3.4.13 / Java 17 (\texttt{backend-springboot/}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Cung cấp các REST API: \texttt{GET /api/health}, \texttt{GET /api/presets},
+        \texttt{POST /api/infer}, \texttt{POST /api/transcribe},
+        \texttt{POST /api/transcribe-base64}, \texttt{GET /api/mqtt/status},
+        \texttt{POST /api/mqtt/publish} và \texttt{POST /api/mqtt/commands}.
+
+        \item Tích hợp Eclipse Paho MQTT (\texttt{broker.emqx.io:1883},
+        hỗ trợ chuyển sang Mosquitto cục bộ) với prefix \texttt{smarthome/gnaoh05}
+        và allowlist ma trận thiết bị 6 phòng (\texttt{docs/MQTT\_TOPICS.md}).
+
+        \item Cấu hình warm-up Ollama khi khởi động ứng dụng,
+        \texttt{keep-alive: 30m} để giảm độ trễ lần gọi đầu.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Phát triển ứng dụng di động Expo, simulator và firmware ESP32-S3:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Xây dựng app React Native / Expo (\texttt{mobile-expo/App.js},
+        Expo 58, \texttt{expo-audio}/\texttt{expo-av}) cho phép ghi âm giọng nói,
+        chọn kịch bản mẫu và điều khiển/giám sát 6 phòng.
+
+        \item Viết \texttt{server/mqtt\_sim\_device.py} mô phỏng các thiết bị ảo
+        chưa gắn chân phần cứng và phản hồi topic \texttt{/state} (retained).
+
+        \item Phát triển firmware PlatformIO cho \texttt{esp32-s3-devkitc-1}
+        (\texttt{esp32-mqtt/src/main.cpp}, \texttt{PubSubClient}) ánh xạ 11 thiết bị vật lý
+        vào dải GPIO 4--14 và tự động báo trạng thái \texttt{online/offline}.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Tổng hợp kiến trúc tích hợp End-to-End}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\raggedright\arraybackslash}p{7.2cm}|}
+\hline
+\textbf{Thành phần} & \textbf{Công nghệ \& Cấu hình chính}\\
+\hline
+Nhận dạng giọng nói + Âm học & \texttt{faster-whisper small} (INT8 CPU) + tự tương quan F0\\
+\hline
+Backend trung tâm & Spring Boot 3.4.13 (Java 17), cổng 8000, MQTT QoS 1\\
+\hline
+Mô hình suy luận & Ollama \texttt{qwen3-smarthome} (GGUF \texttt{Q8\_0})\\
+\hline
+Ứng dụng người dùng & Expo 58 / React Native 0.88.2 (chỉ gọi REST)\\
+\hline
+Điều khiển IoT & ESP32-S3 DevKitC-1 (GPIO 4--14, 11 thiết bị) + Simulator\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \texttt{server/transcribe.py} (263 dòng) và \texttt{server/mqtt\_sim\_device.py} (100 dòng).
+    \item Toàn bộ project \texttt{backend-springboot/} và tài liệu \texttt{docs/MQTT\_TOPICS.md}.
+    \item Ứng dụng \texttt{mobile-expo/} và firmware \texttt{esp32-mqtt/} hoàn chỉnh.
+\end{itemize}
+
+\textbf{2.3. Trạng thái tích hợp hệ thống}
+
+Luồng ghi âm từ điện thoại $\rightarrow$ Whisper + trích xuất âm học $\rightarrow$
+Ollama \texttt{qwen3-smarthome} $\rightarrow$ MQTT $\rightarrow$ ESP32-S3/Simulator
+đã hoạt động thông suốt. Tuy nhiên, phiên bản ban đầu còn chứa logic rule-based dày
+trong backend và app, cần tái cấu trúc để ưu tiên suy luận từ SLM.
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Giới hạn số chân GPIO trên ESP32-S3 (dải GPIO 4--14):}
+    Chỉ đủ nối trực tiếp 11 thiết bị vật lý, trong khi ma trận app có 24+ mục thiết bị.
+
+    \textit{Hướng xử lý:}
+    Ánh xạ 11 thiết bị ưu tiên (đèn, điều hòa, quạt hút mùi, thông gió, bình nóng lạnh, cửa)
+    ra GPIO 4--14; các thiết bị còn lại đồng bộ qua \texttt{mqtt\_sim\_device.py}.
+
+    \item \textit{Logic rule-based phình to trong \texttt{SlmInferenceService} và \texttt{App.js}:}
+    Khó kiểm chứng đâu là quyết định thực sự của SLM và đâu là luật cứng đè lên.
+
+    \textit{Hướng xử lý:}
+    Tái cấu trúc sang kiến trúc \textbf{SLM-first} ở Tuần 8 với thin client và cổng an toàn mỏng.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 8)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Tái cấu trúc kiến trúc SLM-first.}
+    Thu gọn \texttt{mobile-expo/App.js} và tách cổng an toàn tất định \texttt{SafetyGate.java}.
+
+    \item \textbf{Nhiệm vụ 2: Hoàn thiện cầu nối hành động \texttt{SuggestionActionPlanner.java}.}
+    Chuyển gợi ý ngôn ngữ tự nhiên từ mô hình đã train thành danh sách delta thiết bị hợp lệ.
+
+    \item \textbf{Nhiệm vụ 3: Kiểm thử unit test, live probe và hoàn thiện báo cáo đồ án.}
+    Chạy bộ test guardrail, probe 8 tình huống thực tế trên \texttt{qwen3-smarthome:latest}
+    và đóng gói script khởi chạy tự động \texttt{setup\_stack.py}.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Module ASR + trích xuất âm học &
+Đã hoàn thành &
+\texttt{server/transcribe.py} (Whisper small INT8).\\
+\hline
+
+02 &
+Backend Spring Boot + REST + MQTT &
+Đã hoàn thành &
+\texttt{backend-springboot/}, \texttt{docs/MQTT\_TOPICS.md}.\\
+\hline
+
+03 &
+App di động Expo \& simulator MQTT &
+Đã hoàn thành &
+\texttt{mobile-expo/App.js}, \texttt{mqtt\_sim\_device.py}.\\
+\hline
+
+04 &
+Firmware ESP32-S3 DevKitC-1 &
+Đã hoàn thành &
+\texttt{esp32-mqtt/src/main.cpp} (GPIO 4--14).\\
+\hline
+
+05 &
+Tái cấu trúc SLM-first \& live probe &
+Chưa thực hiện &
+Triển khai trong tuần 8.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 7 đã kết nối thành công toàn bộ chuỗi Edge AIoT từ thu âm giọng nói trên di động,
+phân tích âm học cục bộ, suy luận SLM qua Spring Boot cho tới điều khiển thiết bị thực
+qua MQTT và ESP32-S3.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 07 tháng 12 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\newpage
+
+% ==============================================================================
+%                                   TUAN 8
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 8}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 14/12/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Tái cấu trúc sang kiến trúc SLM-first và mỏng hóa client:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Loại bỏ logic rule-based suy luận nặng trong \texttt{SlmInferenceService.java}
+        và thu gọn mạnh \texttt{mobile-expo/App.js} thành giao diện mỏng (thin client),
+        để toàn bộ quyết định ngữ nghĩa xuất phát từ SLM.
+
+        \item Tách lớp \texttt{SafetyGate.java} (131 dòng) đóng vai trò chốt chặn tất định
+        sau suy luận: không tự tạo hành động mới, chỉ lọc sai ma trận thiết bị, khử trùng,
+        loại bỏ lệnh no-op so với \texttt{device\_states}, hạ đèn phòng ngủ từ \texttt{off}
+        xuống \texttt{night} khi người cao tuổi ở một mình, chặn mở khóa cửa khi trẻ nhỏ ở một mình
+        hoặc thiếu ý định mở cửa rõ ràng, và chặn bật bếp/bình nóng lạnh khi trẻ nhỏ ở một mình.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Xây dựng cầu nối \texttt{SuggestionActionPlanner.java} (280 dòng):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Chuyển trường \texttt{smarthome\_suggestion} từ mô hình đã fine-tune 5 trường
+        thành danh sách hành động delta hợp lệ theo allowlist và trạng thái hiện tại.
+
+        \item Hỗ trợ kế hoạch làm mát phụ thuộc trạng thái (chọn phương án phù hợp giữa
+        điều hòa/quạt/rèm) và ưu tiên phương án khả thi đầu tiên khi gợi ý chứa từ ``hoặc''.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Kiểm thử tự động, live probe và hoàn thiện script vận hành:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Cập nhật và bổ sung unit test: \texttt{SlmInferenceServiceGuardrailTest.java}
+        và \texttt{SuggestionActionPlannerTest.java}.
+
+        \item Ghi nhận log thực tế trên \texttt{qwen3-smarthome:latest} với 8 tình huống probe
+        (nóng tắt/bật điều hòa, họp sớm, câu ``ổn'' giọng trung tính vs thở dài yếu,
+        ẩn dụ deadline, phủ định tắt đèn khách, tắt đèn phòng ngủ trực tiếp) trong các tệp
+        \texttt{docs/slm-first-qwen3-probes-*.json} và \texttt{docs/slm-bridge-probes.json}.
+
+        \item Hoàn thiện script tự động dựng và kiểm tra toàn bộ stack
+        (\texttt{setup\_stack.py}) và tổng hợp bảng đối sánh 6 cấu hình cho khóa luận.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Bảng tổng hợp thực nghiệm toàn đồ án (tập \texttt{test}, 348 mẫu)}
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.05cm}
+    |>{\centering\arraybackslash}p{1.15cm}
+    |>{\centering\arraybackslash}p{1.25cm}
+    |>{\centering\arraybackslash}p{1.1cm}
+    |>{\centering\arraybackslash}p{1.35cm}
+    |>{\centering\arraybackslash}p{1.1cm}|}
+\hline
+\textbf{Cấu hình} &
+\textbf{Schema (\%)} &
+\textbf{Acc (\%)} &
+\textbf{Macro F1 (\%)} &
+\textbf{F1 Mâu thuẫn} &
+\textbf{Ctx Acc (\%)} &
+\textbf{Mean (ms)} &
+\textbf{VRAM (MB)}\\
+\hline
+0. Baseline (Thinking ON) & 67,24 & 10,63 & 7,52 & 9,14 & 12,64 & 15.541,27 & 1.711\\
+\hline
+1. Tắt Thinking + Schema & 100,00 & 11,78 & 6,35 & 5,71 & 13,79 & 7.010,44 & 1.711\\
+\hline
+2. Nén Input JSON & 100,00 & 16,67 & 8,53 & 6,98 & 15,52 & 7.322,67 & 1.711\\
+\hline
+3. Few-shot + Schema & 100,00 & 35,34 & 21,90 & 14,03 & 22,41 & 4.276,88 & 1.711\\
+\hline
+4. Ablation (bỏ âm học) & 100,00 & 64,66 & 66,21 & 42,85 & 66,67 & 4.540,14 & 2.315\\
+\hline
+5. Fine-tune QLoRA & \textbf{100,00} & \textbf{78,16} & \textbf{78,85} & \textbf{63,32} & \textbf{70,69} & 4.927,61 & 2.315\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \texttt{SafetyGate.java}, \texttt{SuggestionActionPlanner.java}
+    cùng bộ test \texttt{SlmInferenceServiceGuardrailTest.java},
+    \texttt{SuggestionActionPlannerTest.java}.
+    \item Bộ nhật ký kiểm chứng \texttt{docs/slm-first-qwen3-probes-*.json}
+    và \texttt{docs/slm-bridge-probes.json}.
+    \item Script tự động hóa \texttt{setup\_stack.py} tích hợp chạy trọn hệ thống demo.
+\end{itemize}
+
+\textbf{2.3. Kết quả kiểm chứng live probe và an toàn}
+
+Ở tình huống phủ định tắt đèn phòng khách (\texttt{negated\_guest\_light\_off}),
+\texttt{SafetyGate} đã chặn đúng hành động sai khi đề xuất không hợp lệ;
+ở tình huống ra lệnh rõ ràng tắt đèn phòng ngủ (\texttt{explicit\_bedroom\_light\_off}),
+lệnh hợp lệ được chấp nhận chuyển xuống MQTT.
+\texttt{SuggestionActionPlanner} ánh xạ chính xác các gợi ý làm mát/chiếu sáng
+sang đúng thiết bị đang khả dụng theo \texttt{device\_states}.
+
+\textbf{3. Khó khăn, vướng mắc và hướng phát triển}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Lệch nhẹ giữa nhãn prompt và schema sau nhiều lần chỉnh sửa:}
+    Cần tiếp tục rà soát đồng bộ tuyệt đối danh sách \texttt{context\_label} giữa
+    \texttt{SYSTEM\_PROMPT} trong backend Java và tệp huấn luyện Python để tránh sai khác nhỏ.
+
+    \item \textit{Đánh giá từ mô hình 5 trường sang hành động thiết bị trực tiếp:}
+    Cầu nối \texttt{SuggestionActionPlanner} vẫn là giải pháp trung gian tất định;
+    hướng phát triển tiếp theo là bổ sung trực tiếp trường \texttt{actions} chuẩn hóa vào
+    bộ dữ liệu huấn luyện QLoRA thế hệ kế tiếp, đồng thời thử nghiệm lượng tử hóa \texttt{q4\_k\_m}
+    và bổ sung nhận dạng âm thanh môi trường tự động thay vì nhập tay.
+\end{itemize}
+
+\textbf{4. Kế hoạch hoàn thiện sau Tuần 8}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1:} Đồng bộ lại chuỗi \texttt{SYSTEM\_PROMPT} trong backend Java
+    và kiểm tra lại toàn bộ kịch bản demo trực tiếp trên phần cứng ESP32-S3.
+
+    \item \textbf{Nhiệm vụ 2:} Hoàn chỉnh quyển báo cáo đồ án tốt nghiệp, biểu đồ
+    ma trận nhầm lẫn và slide bảo vệ.
+
+    \item \textbf{Nhiệm vụ 3:} Quay video demo end-to-end đầy đủ các kịch bản
+    đồng nhất, mâu thuẫn hàm ý, thiếu dữ kiện và chặn an toàn \texttt{SafetyGate}.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Tái cấu trúc SLM-first \& \texttt{SafetyGate} &
+Đã hoàn thành &
+Tách chốt chặn an toàn mỏng, tinh gọn \texttt{App.js}.\\
+\hline
+
+02 &
+Hoàn thiện \texttt{SuggestionActionPlanner} &
+Đã hoàn thành &
+Ánh xạ gợi ý 5 trường sang delta thiết bị.\\
+\hline
+
+03 &
+Unit test \& live probe 8 kịch bản &
+Đã hoàn thành &
+Log \texttt{slm-first-*} và \texttt{slm-bridge-probes.json}.\\
+\hline
+
+04 &
+Tổng hợp bảng thực nghiệm \& \texttt{setup\_stack.py} &
+Đã hoàn thành &
+Đủ 6 cấu hình, sẵn sàng đưa vào báo cáo.\\
+\hline
+
+05 &
+Hoàn chỉnh quyển báo cáo \& slide bảo vệ &
+Chưa thực hiện &
+Thực hiện ở giai đoạn viết khóa luận.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Sau 8 tuần triển khai, đồ án đã hoàn thành trọn vẹn từ khâu nghiên cứu,
+xây dựng bộ dữ liệu tổng hợp tiếng Việt 2.631 mẫu sạch, tối ưu suy luận
+(\textbf{Schema OK 100\%}), huấn luyện QLoRA (\textbf{Accuracy 78,16\%, Macro-F1 78,85\%,
+F1 mâu thuẫn 63,32\%}), kiểm chứng Ablation âm học, cho đến tích hợp hoàn chỉnh
+hệ thống Edge AIoT (Whisper + Spring Boot + Ollama + MQTT + Expo + ESP32-S3)
+kèm lớp bảo vệ \texttt{SafetyGate} và cầu nối \texttt{SuggestionActionPlanner}.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 14 tháng 12 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\end{document}

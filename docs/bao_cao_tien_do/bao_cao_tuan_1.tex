@@ -1,0 +1,279 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== GOI THU VIEN ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[
+    left=2.5cm,
+    right=2cm,
+    top=2cm,
+    bottom=2cm
+]{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{hyperref}
+
+% ==================== DINH DANG ====================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.25}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\begin{document}
+
+% ==============================================================================
+%                                   TUAN 1
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 1}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 26/10/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Nghiên cứu tổng quan đề tài
+    và xác lập phạm vi bài toán SmartHome:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Tìm hiểu kiến trúc Edge AIoT và vai trò của mô hình
+        ngôn ngữ nhỏ (SLM) trong suy luận ngữ cảnh cục bộ,
+        giảm phụ thuộc đám mây và bảo vệ quyền riêng tư trong nhà.
+
+        \item Xác định đầu vào đa phương thức tiếng Việt gồm:
+        thời gian, vị trí phòng, hiện diện, trạng thái thiết bị,
+        âm thanh môi trường, lời nói và đặc trưng âm học giọng nói.
+
+        \item Tham khảo cách phân loại hoạt động sinh hoạt
+        từ các nghiên cứu nhà thông minh công khai
+        chỉ để định hình khung kịch bản,
+        không dùng trực tiếp dữ liệu cảm biến thô để huấn luyện mô hình.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Khảo sát và lựa chọn SLM
+    phù hợp cấu hình máy tính cá nhân:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Đánh giá các mô hình SLM mã nguồn mở gọn nhẹ
+        có khả năng chạy cục bộ trên laptop Acer Nitro 5 (8 GB RAM)
+        và hỗ trợ tiếng Việt tốt.
+
+        \item Chọn \texttt{Qwen3-1.7B} làm mô hình lõi
+        do kích thước phù hợp giới hạn bộ nhớ cục bộ
+        và hỗ trợ đầu ra có cấu trúc JSON.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Thiết lập môi trường phát triển cục bộ:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Cài đặt Ollama cục bộ và tải mô hình \texttt{qwen3:1.7b}
+        phục vụ thử nghiệm suy luận offline.
+
+        \item Chuẩn bị môi trường Python để xây dựng script
+        gọi API cục bộ và quản lý quy trình sinh dữ liệu.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Định hướng phương pháp xây dựng dữ liệu
+    bằng API mô hình lớn:}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Ghi nhận hạn chế thiếu bộ dữ liệu tiếng Việt chuẩn
+        có đủ lời nói tự nhiên, âm học và trạng thái thiết bị đồng bộ.
+
+        \item Đề xuất hướng tự xây dựng bộ dữ liệu tổng hợp
+        (synthetic dataset) tiếng Việt dựa trên khung kịch bản chuẩn
+        kết hợp gọi LLM API để sinh đa dạng câu nói và lý luận.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Tổng hợp lựa chọn kỹ thuật ban đầu}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+\hline
+\textbf{Hạng mục} & \textbf{Kết quả tuần 1}\\
+\hline
+Mô hình nền lựa chọn & \texttt{Qwen3-1.7B} (Ollama \texttt{qwen3:1.7b})\\
+\hline
+Phần cứng phát triển cục bộ & Laptop Acer Nitro 5, 8 GB RAM\\
+\hline
+Môi trường thực thi SLM & Ollama cục bộ + Python\\
+\hline
+Chiến lược dữ liệu & Sinh dữ liệu tiếng Việt tổng hợp qua API\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item Môi trường Ollama hoạt động cục bộ với \texttt{qwen3:1.7b}.
+    \item Môi trường Python cơ bản sẵn sàng cho tích hợp API.
+    \item Phác thảo phạm vi bài toán và cấu trúc JSON đầu vào/đầu ra sơ bộ.
+\end{itemize}
+
+\textbf{2.3. Trạng thái thực nghiệm mô hình}
+
+Trong tuần này chưa thực hiện đánh giá định lượng hay huấn luyện mô hình;
+mục tiêu tập trung ở hoàn tất thiết lập môi trường và chốt định hướng dữ liệu.
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Giới hạn bộ nhớ RAM cục bộ (8 GB):}
+    Không thể chạy mượt các mô hình 7B trở lên cùng lúc với backend
+    và khó thực hiện fine-tuning trực tiếp trên máy cá nhân.
+
+    \textit{Hướng xử lý:}
+    Chạy suy luận cục bộ bằng \texttt{Qwen3-1.7B} lượng tử hóa qua Ollama;
+    sử dụng Google Colab (GPU T4) cho bước fine-tuning QLoRA.
+
+    \item \textit{Thiếu dữ liệu tiếng Việt đa phương thức sẵn có:}
+    Các bộ dữ liệu công khai chủ yếu bằng tiếng Anh
+    hoặc chỉ gồm cảm biến nhị phân, thiếu lời nói và ngữ cảnh phòng/thiết bị.
+
+    \textit{Hướng xử lý:}
+    Chỉ tham khảo cấu trúc nhóm tình huống để tự thiết kế schema chuẩn
+    và sinh dữ liệu 100\% tiếng Việt thông qua Vilao API ở các tuần tiếp theo.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 2)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Thiết kế system prompt baseline.}
+    Viết prompt hướng dẫn \texttt{Qwen3-1.7B} trả về đúng cấu trúc JSON thuần túy.
+
+    \item \textbf{Nhiệm vụ 2: Xây dựng script Python gọi Ollama API.}
+    Tự động gửi tình huống đầu vào, nhận phản hồi và kiểm tra cú pháp JSON.
+
+    \item \textbf{Nhiệm vụ 3: Kiểm thử baseline trên 6 kịch bản mẫu.}
+    Đánh giá tính ổn định định dạng JSON trước khi thiết kế schema chi tiết.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Nghiên cứu tổng quan Edge AIoT \& SLM &
+Đã hoàn thành &
+Chốt hướng suy luận ngữ cảnh cục bộ.\\
+\hline
+
+02 &
+Khảo sát và chọn mô hình lõi &
+Đã hoàn thành &
+Chọn \texttt{Qwen3-1.7B} phù hợp RAM 8 GB.\\
+\hline
+
+03 &
+Cài đặt Ollama và môi trường Python &
+Đã hoàn thành &
+Sẵn sàng gọi \texttt{qwen3:1.7b} offline.\\
+\hline
+
+04 &
+Chốt hướng xây dựng dữ liệu tổng hợp &
+Đã hoàn thành &
+Không dùng dữ liệu cảm biến thô để train;
+chuyển sang sinh data tiếng Việt qua API.\\
+\hline
+
+05 &
+Xây dựng prompt baseline và gọi API &
+Chưa thực hiện &
+Triển khai trong tuần 2.\\
+\hline
+
+06 &
+Thiết kế schema chi tiết và sinh dữ liệu &
+Chưa thực hiện &
+Triển khai ở tuần 3--5.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 1 đã hoàn thành đầy đủ các bước khởi động:
+chốt định hướng đề tài, chọn mô hình \texttt{Qwen3-1.7B},
+cài đặt xong môi trường Ollama/Python và xác định rõ chiến lược
+tạo dữ liệu tiếng Việt tổng hợp qua API thay cho dữ liệu cảm biến thô.
+Trong tuần này chưa thực hiện đánh giá định lượng, huấn luyện mô hình
+hay tích hợp phần cứng IoT.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 26 tháng 10 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\end{document}

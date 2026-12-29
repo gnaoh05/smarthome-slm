@@ -1,0 +1,261 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== GOI THU VIEN ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[
+    left=2.5cm,
+    right=2cm,
+    top=2cm,
+    bottom=2cm
+]{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{hyperref}
+
+% ==================== DINH DANG ====================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.25}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\begin{document}
+
+% ==============================================================================
+%                                   TUAN 5
+% ==============================================================================
+\begin{center}
+    {\large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TUẦN 5}\\[10pt]
+\end{center}
+
+\textbf{Họ và tên sinh viên:} Võ Viết Hoàng\\[4pt]
+\textbf{MSSV:} 23020817\\[4pt]
+\textbf{Ngành học:} Kỹ thuật máy tính
+\hspace{1.5cm}
+\textbf{Lớp:} K68E-CE1\\[4pt]
+\textbf{Tên đề tài dự kiến:}
+Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)
+cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức
+dựa trên tín hiệu âm học trong SmartHome\\[4pt]
+\textbf{Người hướng dẫn:} TS. Nguyễn Kiêm Hùng\\[4pt]
+\textbf{Ngày báo cáo:} 23/11/2026
+
+\textbf{1. Công việc đã thực hiện trong tuần}
+
+\begin{itemize}[leftmargin=*]
+
+    \item[\ding{51}]
+    \textbf{Xây dựng bộ công cụ đánh giá định lượng (\texttt{evaluation/}):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item Viết \texttt{metrics.py} tính tỷ lệ tuân thủ JSON/Schema,
+        Accuracy, Macro-Precision, Macro-Recall, Macro-F1 cho \texttt{user\_state},
+        độ chính xác \texttt{context\_label}, \texttt{valence}, F1 theo từng loại kịch bản
+        và ma trận nhầm lẫn.
+
+        \item Viết \texttt{run\_benchmark.py} gọi Ollama cục bộ theo từng chế độ tối ưu,
+        đo độ trễ trung bình, P50, P95, thông lượng token/s và VRAM sử dụng;
+        lưu tệp lỗi chi tiết (\texttt{*\_errors.jsonl}) để phân tích sau.
+
+        \item Viết \texttt{summarize\_experiments.py} tổng hợp kết quả ra
+        \texttt{results/comparison\_table.csv}.
+    \end{itemize}
+
+    \item[\ding{51}]
+    \textbf{Thực nghiệm các kỹ thuật tối ưu suy luận không huấn luyện (cấu hình 0--3):}
+
+    \begin{itemize}[leftmargin=*,label=--]
+        \item \textit{Cấu hình 0 (Baseline):} Zero-shot thô, giữ bật thinking mặc định của \texttt{Qwen3-1.7B}.
+
+        \item \textit{Cấu hình 1 (Tắt Thinking + Schema):} Tắt khối suy luận và truyền trực tiếp
+        JSON Schema sinh từ \texttt{SmartHomeOutput.model\_json\_schema()}.
+
+        \item \textit{Cấu hình 2 (Nén Input JSON):} Rút gọn cấu trúc đầu vào để giảm số token prompt.
+
+        \item \textit{Cấu hình 3 (Few-shot + JSON Schema):} Chèn 3 ví dụ đại diện v3
+        (đồng nhất, mâu thuẫn hàm ý, thiếu dữ kiện) vào prompt.
+    \end{itemize}
+
+\end{itemize}
+
+\textbf{2. Kết quả đạt được}
+
+\textbf{2.1. Kết quả benchmark trên tập \texttt{test.jsonl} (348 mẫu)}
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}X
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.1cm}
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.3cm}
+    |>{\centering\arraybackslash}p{1.2cm}
+    |>{\centering\arraybackslash}p{1.4cm}
+    |>{\centering\arraybackslash}p{1.2cm}|}
+\hline
+\textbf{Cấu hình} &
+\textbf{Schema (\%)} &
+\textbf{Acc (\%)} &
+\textbf{Macro F1 (\%)} &
+\textbf{F1 Mâu thuẫn} &
+\textbf{Ctx Acc (\%)} &
+\textbf{Mean (ms)} &
+\textbf{VRAM (MB)}\\
+\hline
+0. Baseline (Thinking ON) & 67,24 & 10,63 & 7,52 & 9,14 & 12,64 & 15.541,27 & 1.711\\
+\hline
+1. Tắt Thinking + Schema & 100,00 & 11,78 & 6,35 & 5,71 & 13,79 & 7.010,44 & 1.711\\
+\hline
+2. Nén Input JSON & 100,00 & 16,67 & 8,53 & 6,98 & 15,52 & 7.322,67 & 1.711\\
+\hline
+3. Few-shot + Schema & 100,00 & 35,34 & 21,90 & 14,03 & 22,41 & 4.276,88 & 1.711\\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{2.2. Các sản phẩm đã tạo}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item Mã nguồn \texttt{evaluation/metrics.py}, \texttt{evaluation/run\_benchmark.py},
+    \texttt{evaluation/summarize\_experiments.py}.
+    \item Các tệp kết quả \texttt{baseline\_*}, \texttt{opt1\_decoding\_*},
+    \texttt{opt2\_compact\_*}, \texttt{opt3\_full\_*} trong thư mục \texttt{results/}.
+\end{itemize}
+
+\textbf{2.3. Nhận xét thực nghiệm}
+
+Tắt thinking và ép JSON Schema đẩy tỷ lệ hợp lệ schema từ 67,24\% lên 100\%,
+đồng thời giảm độ trễ trung bình 3,6 lần ở cấu hình 3 (từ 15,54s xuống 4,28s;
+P50: 4,26s, P95: 4,64s, tốc độ 79,97 tok/s).
+Tuy nhiên, độ chính xác ngữ nghĩa chỉ đạt 35,34\% (Macro-F1 21,90\%,
+F1 mâu thuẫn 14,03\%) vì mô hình nền 1.7B chưa được học miền SmartHome đa phương thức.
+
+\textbf{3. Khó khăn, vướng mắc và hướng xử lý}
+
+\begin{itemize}[leftmargin=*,label=--]
+
+    \item \textit{Khoảng cách lớn giữa đúng cú pháp và đúng ngữ nghĩa:}
+    Dù Schema OK đạt 100\%, mô hình chưa huấn luyện vẫn gán nhãn sai ở hầu hết
+    kịch bản mâu thuẫn hàm ý (chỉ 30,23\% accuracy ở cấu hình 3).
+
+    \textit{Hướng xử lý:}
+    Thực hiện fine-tuning có giám sát bằng QLoRA trên 1.942 mẫu sạch ở Tuần 6.
+
+    \item \textit{Nén input JSON (cấu hình 2) tăng nhẹ độ trễ trung bình:}
+    Độ trễ trung bình 7,32s so với 7,01s của cấu hình 1 do mô hình sinh chuỗi giải thích dài hơn.
+
+    \textit{Hướng xử lý:}
+    Khi fine-tune ở Tuần 6 giữ nguyên cấu trúc JSON gốc ngắn gọn và đồng bộ
+    100\% system prompt giữa huấn luyện và suy luận.
+\end{itemize}
+
+\textbf{4. Kế hoạch tuần tiếp theo (Tuần 6)}
+
+\begin{itemize}[leftmargin=*,label=--]
+    \item \textbf{Nhiệm vụ 1: Viết script fine-tuning QLoRA (\texttt{training/train\_qlora\_colab.py}).}
+    Huấn luyện \texttt{unsloth/Qwen3-1.7B-unsloth-bnb-4bit} trên Google Colab GPU T4.
+
+    \item \textbf{Nhiệm vụ 2: Xuất GGUF Q8\_0 và đóng gói Ollama (\texttt{training/Modelfile}).}
+    Tạo mô hình cục bộ \texttt{qwen3-smarthome} chạy trên máy cá nhân.
+
+    \item \textbf{Nhiệm vụ 3: Đánh giá QLoRA và thí nghiệm Ablation.}
+    So sánh mô hình sau fine-tune khi có đủ và khi bỏ trường \texttt{vocal\_acoustics}.
+\end{itemize}
+
+\textbf{5. Checklist theo dõi tiến độ}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\raggedright\arraybackslash}p{4.3cm}
+    |>{\centering\arraybackslash}p{2.1cm}
+    |>{\raggedright\arraybackslash}p{6.5cm}|}
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{STT} &
+\textbf{Nội dung công việc} &
+\textbf{Trạng thái} &
+\textbf{Sản phẩm / Ghi chú}\\
+\hline
+\endhead
+
+01 &
+Xây dựng bộ công cụ \texttt{evaluation/} &
+Đã hoàn thành &
+\texttt{metrics.py}, \texttt{run\_benchmark.py}, tổng hợp CSV.\\
+\hline
+
+02 &
+Chạy benchmark cấu hình 0--3 (348 mẫu) &
+Đã hoàn thành &
+Schema OK 100\%, độ trễ giảm từ 15,54s xuống 4,28s.\\
+\hline
+
+03 &
+Phân tích lỗi và chốt hướng fine-tune &
+Đã hoàn thành &
+Cần QLoRA để nâng Macro-F1 và F1 mâu thuẫn.\\
+\hline
+
+04 &
+Huấn luyện QLoRA trên Colab T4 &
+Chưa thực hiện &
+Triển khai trong tuần 6.\\
+\hline
+
+05 &
+Đóng gói GGUF \& chạy Ablation &
+Chưa thực hiện &
+Triển khai trong tuần 6.\\
+\hline
+
+\end{longtable}
+\endgroup
+
+\textbf{6. Đánh giá tiến độ so với kế hoạch}
+
+Tuần 5 đã hoàn thành hệ thống đo lường khách quan và lượng hóa rõ hiệu quả
+của tối ưu decoding/prompting (Schema OK 100\%, độ trễ giảm 3,6 lần, VRAM 1.711 MB).
+Kết quả cũng chứng minh giới hạn của prompting đơn thuần (35,34\% Accuracy),
+tạo cơ sở vững chắc để bước sang huấn luyện QLoRA ở Tuần 6.
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ý kiến của Người hướng dẫn}\\[45pt]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textit{Ngày 23 tháng 11 năm 2026}\\
+    \textbf{Sinh viên thực hiện}\\[45pt]
+    \textbf{Võ Viết Hoàng}
+\end{minipage}
+
+\end{document}
