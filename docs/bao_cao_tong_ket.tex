@@ -170,11 +170,6 @@ Võ Viết Hoàng \newline (Lớp K68E-CE1) &
 tối ưu suy luận và tinh chỉnh QLoRA, tích hợp Whisper, Spring Boot, MQTT,
 Expo, ESP32-S3, tái cấu trúc SLM-first, kiểm thử và hoàn thiện báo cáo.\\
 \hline
-Thành viên 2 (Member 2) &
-Không có &
--- &
-Đồ án thực hiện cá nhân.\\
-\hline
 Tên/Địa chỉ Repo trên GitHub hoặc Google Drive &
 \multicolumn{3}{>{\raggedright\arraybackslash}X|}{
     Kho mã nguồn cục bộ: \code{smarthome-slm}\newline
@@ -216,12 +211,12 @@ cảnh và 7 đặc trưng âm học), xây dựng bộ dữ liệu tổng hợp
 2.631 mẫu (\code{train}: 1.942, \code{val}: 341, \code{test}: 348), đồng thời
 đánh giá định lượng 6 cấu hình từ zero-shot đến tinh chỉnh QLoRA và thực nghiệm
 cắt bỏ đặc trưng âm học (ablation study). Trên 348 mẫu kiểm thử, mô hình QLoRA
-đạt tỷ lệ hợp lệ lược đồ JSON \textbf{100\%}, độ chính xác phân loại trạng thái
-\textbf{78,16\%}, Macro-F1 \textbf{78,85\%} và F1 kịch bản mâu thuẫn hàm ý
-\textbf{63,32\%} (cao hơn 20,47 điểm \% so với cấu hình loại bỏ âm học), với
-mức tiêu thụ VRAM 2.315 MB. Giải pháp hoàn chỉnh tích hợp \code{faster-whisper},
-Spring Boot, Ollama, MQTT, ứng dụng Expo và phần cứng ESP32-S3 theo kiến trúc
-SLM-first kèm cổng kiểm soát an toàn tất định \code{SafetyGate}.
+đạt tỷ lệ hợp lệ lược đồ JSON 100\%, độ chính xác phân loại trạng thái
+78,16\%, Macro-F1 78,85\% và F1 kịch bản mâu thuẫn hàm ý 63,32\% (cao hơn
+20,47 điểm \% so với cấu hình loại bỏ âm học), với mức tiêu thụ VRAM
+2.315 MB. Giải pháp hoàn chỉnh tích hợp \code{faster-whisper}, Spring Boot,
+Ollama, MQTT, ứng dụng Expo và phần cứng ESP32-S3 theo kiến trúc SLM-first kèm
+cổng kiểm soát an toàn tất định \code{SafetyGate}.
 \vspace{4pt}\\
 \hline
 \end{tabularx}
@@ -258,10 +253,6 @@ Suy luận ngữ cảnh đa phương thức; Tinh chỉnh QLoRA.
     |>{\raggedright\arraybackslash}X|}
 \hline
 \textbf{Version} & \textbf{Time} & \textbf{Revised by} & \textbf{Description}\\
-\hline
-V0.1 & 27/04/2021 & Nguyễn Kiêm Hùng & Biểu mẫu báo cáo gốc (Original Template)\\
-\hline
-V0.2 & 14/12/2026 & Võ Viết Hoàng & Bản thảo tổng hợp kết quả sau 8 tuần thực hiện đồ án\\
 \hline
 V1.0 & 30/12/2026 & Võ Viết Hoàng & Bản báo cáo tổng kết hoàn chỉnh (kiến trúc, thực nghiệm, biểu đồ và kiểm chứng SLM-first)\\
 \hline
@@ -313,7 +304,7 @@ ngắn, thiếu ngữ cảnh. Việc kết hợp một mô hình ngôn ngữ nh�
     với mô hình \code{Qwen3-1.7B} trong giới hạn bộ nhớ máy tính cá nhân (8 GB RAM).
     \item Tích hợp hệ thống Edge AIoT hoàn chỉnh gồm ứng dụng di động Expo, bộ
     nhận dạng giọng nói \code{faster-whisper}, máy chủ Spring Boot, giao thức MQTT
-    và vi điều khiển ESP32-S3 theo kiến trúc \textbf{SLM-first} có cổng kiểm soát
+    và vi điều khiển ESP32-S3 theo kiến trúc SLM-first có cổng kiểm soát
     an toàn tất định.
 \end{itemize}
 
@@ -452,7 +443,7 @@ hoàn toàn hiện tượng rò rỉ dữ liệu đánh giá.
 Quá trình tối ưu hóa mô hình \code{Qwen3-1.7B} được thực hiện tăng tiến theo 4
 bậc: (1) vô hiệu hóa chế độ suy luận nội bộ mặc định (\code{thinking}) kết hợp
 ràng buộc JSON Schema; (2) đánh giá kỹ thuật nén JSON đầu vào; (3) bổ sung kỹ thuật
-Few-shot gồm 3 ví dụ chuẩn v3; (4) tinh chỉnh có giám sát bằng \textbf{QLoRA}
+Few-shot gồm 3 ví dụ chuẩn v3; (4) tinh chỉnh có giám sát bằng QLoRA
 4-bit trên Google Colab (GPU T4) thông qua thư viện Unsloth với cấu hình
 \code{r = 16}, \code{lora_alpha = 32}, \code{lora_dropout = 0.05}, tác động lên
 7 lớp chiếu (\code{q_proj}, \code{k_proj}, \code{v_proj}, \code{o_proj},
@@ -468,7 +459,7 @@ dạng GGUF \code{Q8_0} để triển khai trên Ollama cục bộ dưới tên
 
 \subsection{Cầu nối hành động và cổng kiểm soát an toàn \texttt{SafetyGate}}
 
-Theo kiến trúc \textbf{SLM-first}, toàn bộ suy luận ngữ nghĩa do mô hình đảm
+Theo kiến trúc SLM-first, toàn bộ suy luận ngữ nghĩa do mô hình đảm
 nhiệm, trong khi hai lớp tất định hậu xử lý đảm bảo tính hợp lệ và an toàn vận hành:
 \begin{enumerate}[leftmargin=*]
     \item \textbf{\code{SuggestionActionPlanner}:} chuẩn hóa chuỗi gợi ý
@@ -636,9 +627,9 @@ Bảng~\ref{tab:stack} tổng hợp các phân hệ mã nguồn và công nghệ
 \end{tabularx}
 \end{table}
 
-\textbf{Minh họa cơ chế bảo vệ trong \code{SafetyGate.java}:} Đoạn mã sau thể
-hiện quy tắc tất định nhằm hạ mức chiếu sáng cho người cao tuổi và từ chối các
-lệnh mở khóa cửa hoặc bật thiết bị sinh nhiệt trong tình huống rủi ro.
+Đoạn mã dưới đây minh họa quy tắc kiểm soát tất định trong \code{SafetyGate.java}
+nhằm hạ mức chiếu sáng cho người cao tuổi và từ chối các lệnh mở khóa cửa hoặc
+bật thiết bị sinh nhiệt trong tình huống rủi ro:
 
 \begin{lstlisting}[language=Java, caption={Logic kiem soat an toan chinh trong SafetyGate.java}]
 if (elderAlone && "phong ngu".equals(room) && "light".equals(device)
@@ -674,11 +665,11 @@ if (childAlone && "on".equals(action.state())
     \item \textbf{Đánh giá cục bộ:} Thực hiện trên laptop Acer Nitro 5 (8 GB RAM)
     qua Ollama với mô hình nền \code{qwen3:1.7b} (cấu hình 0--3) và mô hình tinh
     chỉnh \code{qwen3-smarthome} lượng tử hóa GGUF \code{Q8_0} (cấu hình 4--5).
-    Tập kiểm thử gồm \textbf{348 mẫu} trong \code{data/test.jsonl}
+    Tập kiểm thử gồm 348 mẫu trong \code{data/test.jsonl}
     (142 mẫu \code{dong_nhat}, 129 mẫu \code{mau_thuan_ham_y}, 77 mẫu
     \code{thieu_du_kien}).
     \item \textbf{Kiểm thử đơn vị tự động:} Bộ kiểm thử JUnit trên Spring Boot
-    gồm \textbf{23 trường hợp} (14 ca trong
+    gồm 23 trường hợp (14 ca trong
     \code{SlmInferenceServiceGuardrailTest.java} và 9 ca trong
     \code{SuggestionActionPlannerTest.java}), bao phủ kiểm tra allowlist, khử trùng,
     lọc no-op, phủ định và ràng buộc an toàn cho trẻ nhỏ/người cao tuổi.
@@ -785,9 +776,8 @@ thời hỗ trợ chuyển đổi sang Mosquitto nội bộ.
 Các thiết bị ngoài dải chân GPIO 4--14 (quạt, tivi/loa, rèm, bếp, máy tính và
 đèn bàn) được đồng bộ trạng thái thông qua tiến trình giả lập
 \code{server/mqtt_sim_device.py}. Kết quả đo tài nguyên khi vận hành mô hình
-\code{qwen3-smarthome} cục bộ ghi nhận \textbf{2.315 MB VRAM},
-\textbf{7.394,1 MB RAM hệ thống} và thông lượng trung bình
-\textbf{65,61 token/giây}.
+\code{qwen3-smarthome} cục bộ ghi nhận 2.315 MB VRAM, 7.394,1 MB RAM hệ thống
+và thông lượng trung bình 65,61 token/giây.
 
 % ==============================================================================
 %                            8. DANH GIA KET QUA
@@ -797,8 +787,7 @@ Các thiết bị ngoài dải chân GPIO 4--14 (quạt, tivi/loa, rèm, bếp, 
 \subsection{So sánh định lượng 6 cấu hình thực nghiệm}
 
 Bảng~\ref{tab:comparison} tổng hợp kết quả đánh giá trên cùng 348 mẫu thuộc tập
-\code{data/test.jsonl} (nguồn: \code{results/comparison_table.csv}). Bảng được tự
-động co giãn vừa khít bề rộng trang nhằm đảm bảo dễ đọc và không tràn lề.
+\code{data/test.jsonl} (nguồn: \code{results/comparison_table.csv}).
 
 \begin{table}[H]
 \centering
@@ -834,11 +823,11 @@ Bảng~\ref{tab:comparison} tổng hợp kết quả đánh giá trên cùng 348
 \hline
 2. Nén Input JSON & 100,00 & 16,67 & 8,53 & 6,98 & 15,52 & 7.322,67 & 12.144,84 & 1.711\\
 \hline
-3. Few-shot + Schema & 100,00 & 35,34 & 21,90 & 14,03 & 22,41 & \textbf{4.276,88} & \textbf{4.636,84} & 1.711\\
+3. Few-shot + Schema & 100,00 & 35,34 & 21,90 & 14,03 & 22,41 & 4.276,88 & 4.636,84 & 1.711\\
 \hline
 4. Ablation (bỏ âm học) & 100,00 & 64,66 & 66,21 & 42,85 & 66,67 & 4.540,14 & 5.038,18 & 2.315\\
 \hline
-5. Fine-tune QLoRA & \textbf{100,00} & \textbf{78,16} & \textbf{78,85} & \textbf{63,32} & \textbf{70,69} & 4.927,61 & 5.464,89 & 2.315\\
+5. Fine-tune QLoRA & 100,00 & 78,16 & 78,85 & 63,32 & 70,69 & 4.927,61 & 5.464,89 & 2.315\\
 \hline
 \end{tabular}%
 }
@@ -893,10 +882,10 @@ Bảng~\ref{tab:per-class} đối sánh chỉ số F1 theo từng lớp giữa m
 nhóm kịch bản, việc loại bỏ tín hiệu âm học khiến độ chính xác của nhóm
 \code{dong_nhat} giảm từ 87,32\% xuống 80,28\% ($-7{,}04$ điểm \%), nhóm
 \code{thieu_du_kien} giảm từ 74,03\% xuống 68,83\% ($-5{,}20$ điểm \%), trong khi
-nhóm khó nhất \code{mau_thuan_ham_y} suy giảm đáng kể từ \textbf{70,54\% xuống
-44,96\% ($-25{,}58$ điểm \%)}, và độ chính xác cực cảm xúc (Valence Accuracy)
-giảm từ \textbf{85,06\% xuống 64,37\%}. Kết quả này khẳng định vai trò quyết định
-của đặc trưng âm học trong việc nhận diện trạng thái ẩn sau phát ngôn bề mặt.
+nhóm khó nhất \code{mau_thuan_ham_y} suy giảm đáng kể từ 70,54\% xuống 44,96\%
+($-25{,}58$ điểm \%), và độ chính xác cực cảm xúc (Valence Accuracy) giảm từ
+85,06\% xuống 64,37\%. Kết quả này khẳng định vai trò quyết định của đặc trưng
+âm học trong việc nhận diện trạng thái ẩn sau phát ngôn bề mặt.
 
 \begin{table}[H]
 \centering
@@ -937,7 +926,7 @@ của đặc trưng âm học trong việc nhận diện trạng thái ẩn sau 
 \hline
 \code{khan_cap_nguy_hiem} & 39 & 84,62 & 84,62 & 84,62 & 84,21\\
 \hline
-\code{thieu_thong_tin} & 25 & 92,59 & 100,00 & \textbf{96,15} & 74,19\\
+\code{thieu_thong_tin} & 25 & 92,59 & 100,00 & 96,15 & 74,19\\
 \hline
 \end{tabularx}
 \end{table}
@@ -951,8 +940,8 @@ của đặc trưng âm học trong việc nhận diện trạng thái ẩn sau 
     (\code{qwen3-smarthome}) trên máy tính cá nhân 8 GB RAM.
     \item Tỷ lệ hợp lệ cú pháp JSON/Schema đạt 100\%, đồng thời giảm độ trễ suy
     luận trung bình 3,15 lần so với mốc cơ sở (từ 15,54~s xuống 4,93~s).
-    \item Kiến trúc \textbf{SLM-first} kết hợp \code{SafetyGate} phân tách rõ
-    ràng giữa năng lực suy luận ngữ nghĩa của mô hình và lớp ràng buộc an toàn tất định.
+    \item Kiến trúc SLM-first kết hợp \code{SafetyGate} phân tách rõ ràng giữa
+    năng lực suy luận ngữ nghĩa của mô hình và lớp ràng buộc an toàn tất định.
 \end{itemize}
 
 \textbf{Hạn chế:}
@@ -979,12 +968,12 @@ của đặc trưng âm học trong việc nhận diện trạng thái ẩn sau 
 Đồ án đã hoàn thiện quy trình nghiên cứu, tối ưu hóa và triển khai hệ thống
 SmartHome dựa trên mô hình ngôn ngữ nhỏ \code{Qwen3-1.7B}. Các đóng góp chính
 bao gồm: xây dựng bộ dữ liệu đa phương thức tiếng Việt sạch gồm 2.631 mẫu; đạt
-tỷ lệ tuân thủ JSON Schema \textbf{100\%} với độ trễ suy luận giảm hơn 3 lần;
-tinh chỉnh QLoRA đạt độ chính xác \textbf{78,16\%}, Macro-F1 \textbf{78,85\%}
-và Valence Accuracy \textbf{85,06\%}; chứng minh bằng thực nghiệm cắt bỏ vai trò
-then chốt của đặc trưng âm học đối với kịch bản mâu thuẫn hàm ý ($+20{,}47$ điểm \%
-F1); đồng thời tích hợp hoàn chỉnh nền tảng Edge AIoT (Whisper, Spring Boot, Ollama,
-MQTT, Expo và ESP32-S3) theo kiến trúc SLM-first kèm \code{SafetyGate}.
+tỷ lệ tuân thủ JSON Schema 100\% với độ trễ suy luận giảm hơn 3 lần; tinh chỉnh
+QLoRA đạt độ chính xác 78,16\%, Macro-F1 78,85\% và Valence Accuracy 85,06\%;
+chứng minh bằng thực nghiệm cắt bỏ vai trò then chốt của đặc trưng âm học đối
+với kịch bản mâu thuẫn hàm ý ($+20{,}47$ điểm \% F1); đồng thời tích hợp hoàn
+chỉnh nền tảng Edge AIoT (Whisper, Spring Boot, Ollama, MQTT, Expo và ESP32-S3)
+theo kiến trúc SLM-first kèm \code{SafetyGate}.
 
 \textbf{Hướng phát triển tiếp theo:}
 \begin{enumerate}[leftmargin=*]
@@ -994,7 +983,7 @@ MQTT, Expo và ESP32-S3) theo kiến trúc SLM-first kèm \code{SafetyGate}.
     luyện QLoRA thế hệ kế tiếp nhằm giảm dần sự phụ thuộc vào cầu nối trung gian.
     \item Kết hợp mô hình phân loại âm thanh môi trường gọn nhẹ và khảo sát mức
     lượng tử hóa \code{q4_k_m} hướng tới triển khai trên máy tính nhúng như
-    Raspberry Pi hoặc NVIDIA Jetson Orin Nano.
+    Raspberry Pi.
 \end{enumerate}
 
 % ==============================================================================
@@ -1086,7 +1075,7 @@ smarthome-slm/
 |   `-- scripts/          # matrix.py, generate_all.py, clean_and_split.py
 |-- docs/                 # MQTT_TOPICS.md, probe logs, bao cao LaTeX
 |-- esp32-mqtt/           # PlatformIO firmware for ESP32-S3 DevKitC-1
-|-- evaluation/           # metrics.py, run_benchmark.py, summarize_experiments.py
+|-- evaluation/             # metrics.py, run_benchmark.py, summarize_experiments.py
 |-- mobile-expo/          # Expo / React Native thin client (App.js)
 |-- results/              # comparison_table.csv, *_summary.json, *_errors.jsonl
 |-- server/               # schemas.py, transcribe.py, mqtt_sim_device.py
@@ -1100,15 +1089,6 @@ smarthome-slm/
 # 4. cd mobile-expo && npm start
 # 5. cd esp32-mqtt && pio run -t upload && pio device monitor
 \end{lstlisting}
-
-\newpage
-\section{Đóng gói và nộp bài}
-
-Hồ sơ nộp đồ án bao gồm tệp báo cáo PDF này, kho mã nguồn đã loại bỏ các tệp
-chứa thông tin bảo mật (\code{.env}, \code{config.local.h}) và toàn bộ kết quả
-thực nghiệm (\code{results/}, \code{docs/slm-bridge-probes.json}). Toàn bộ được
-nén thành một tệp duy nhất, đặt tên tiếng Việt có dấu theo họ tên sinh viên thực
-hiện và gửi theo địa chỉ tiếp nhận của học phần (\code{hungnvnu@gmail.com}).
 
 % ==============================================================================
 %                            TAI LIEU THAM KHAO

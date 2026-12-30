@@ -1305,7 +1305,7 @@ dựa trên tín hiệu âm học trong SmartHome\\[4pt]
 \hline
 4. Ablation (bỏ âm học) & 100,00 & 64,66 & 66,21 & 42,85 & 66,67 & 4.540,14 & 2.315\\
 \hline
-5. Fine-tune QLoRA & 100,00 & \textbf{78,16} & \textbf{78,85} & \textbf{63,32} & \textbf{70,69} & 4.927,61 & 2.315\\
+5. Fine-tune QLoRA & 100,00 & 78,16 & 78,85 & 63,32 & 70,69 & 4.927,61 & 2.315\\
 \hline
 \end{tabularx}
 \end{center}
@@ -1323,8 +1323,8 @@ dựa trên tín hiệu âm học trong SmartHome\\[4pt]
 \textbf{2.3. Phân tích đóng góp âm học và theo từng lớp}
 
 So với cấu hình Few-shot tốt nhất chưa huấn luyện, QLoRA nâng Accuracy từ
-35,34\% lên \textbf{78,16\%} (+42,82 điểm \%), Macro-F1 từ 21,90\% lên
-\textbf{78,85\%} (+56,95 điểm \%) và Valence Accuracy đạt \textbf{85,06\%}
+35,34\% lên 78,16\% (+42,82 điểm \%), Macro-F1 từ 21,90\% lên
+78,85\% (+56,95 điểm \%) và Valence Accuracy đạt 85,06\%
 (tốc độ 65,61 tok/s, P50 4,90s, P95 5,46s).
 Khi bỏ \texttt{vocal\_acoustics} (Ablation), F1 kịch bản \texttt{mau\_thuan\_ham\_y}
 giảm mạnh 20,47 điểm \% (63,32\% $\rightarrow$ 42,85\%) và Accuracy kịch bản này giảm từ
@@ -1579,7 +1579,7 @@ trong backend và app, cần tái cấu trúc để ưu tiên suy luận từ SL
     Khó kiểm chứng đâu là quyết định thực sự của SLM và đâu là luật cứng đè lên.
 
     \textit{Hướng xử lý:}
-    Tái cấu trúc sang kiến trúc \textbf{SLM-first} ở Tuần 8 với thin client và cổng an toàn mỏng.
+    Tái cấu trúc sang kiến trúc SLM-first ở Tuần 8 với thin client và cổng an toàn mỏng.
 \end{itemize}
 
 \textbf{4. Kế hoạch tuần tiếp theo (Tuần 8)}
@@ -1783,7 +1783,7 @@ dựa trên tín hiệu âm học trong SmartHome\\[4pt]
 \hline
 4. Ablation (bỏ âm học) & 100,00 & 64,66 & 66,21 & 42,85 & 66,67 & 4.540,14 & 2.315\\
 \hline
-5. Fine-tune QLoRA & \textbf{100,00} & \textbf{78,16} & \textbf{78,85} & \textbf{63,32} & \textbf{70,69} & 4.927,61 & 2.315\\
+5. Fine-tune QLoRA & 100,00 & 78,16 & 78,85 & 63,32 & 70,69 & 4.927,61 & 2.315\\
 \hline
 \end{tabularx}
 \end{center}
@@ -1901,8 +1901,8 @@ Thực hiện ở giai đoạn viết khóa luận.\\
 
 Sau 8 tuần triển khai, đồ án đã hoàn thành trọn vẹn từ khâu nghiên cứu,
 xây dựng bộ dữ liệu tổng hợp tiếng Việt 2.631 mẫu sạch, tối ưu suy luận
-(\textbf{Schema OK 100\%}), huấn luyện QLoRA (\textbf{Accuracy 78,16\%, Macro-F1 78,85\%,
-F1 mâu thuẫn 63,32\%}), kiểm chứng Ablation âm học, cho đến tích hợp hoàn chỉnh
+(Schema OK 100\%), huấn luyện QLoRA (Accuracy 78,16\%, Macro-F1 78,85\%,
+F1 mâu thuẫn 63,32\%), kiểm chứng Ablation âm học, cho đến tích hợp hoàn chỉnh
 hệ thống Edge AIoT (Whisper + Spring Boot + Ollama + MQTT + Expo + ESP32-S3)
 kèm lớp bảo vệ \texttt{SafetyGate} và cầu nối \texttt{SuggestionActionPlanner}.
 

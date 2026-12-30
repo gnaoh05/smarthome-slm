@@ -1,0 +1,765 @@
+\documentclass[aspectratio=169,9pt]{beamer}
+
+% ==================== GOI THU VIEN ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{url}
+
+% ==================== BANG MAU ====================
+\definecolor{navy}{RGB}{23,54,93}
+\definecolor{midblue}{RGB}{47,85,151}
+\definecolor{teal}{RGB}{13,148,136}
+\definecolor{orange}{RGB}{217,119,6}
+\definecolor{slate}{RGB}{100,116,139}
+\definecolor{softbg}{RGB}{244,247,251}
+\definecolor{softteal}{RGB}{240,253,250}
+\definecolor{softorange}{RGB}{255,247,237}
+\definecolor{bordergray}{RGB}{203,213,225}
+
+% ==================== GIAO DIEN BEAMER ====================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamercolor{normal text}{fg=black!85, bg=white}
+\setbeamercolor{frametitle}{fg=navy, bg=white}
+\setbeamercolor{structure}{fg=navy}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamersize{text margin left=0.7cm, text margin right=0.7cm}
+
+% Giam khoang cach itemize cho gon gang tren 16:9
+\setlist[itemize]{leftmargin=1.1em, itemsep=2.2pt, topsep=2pt, parsep=0pt, label=\textcolor{teal}{$\bullet$}}
+\setlist[enumerate]{leftmargin=1.3em, itemsep=2.2pt, topsep=2pt, parsep=0pt}
+
+% Frametitle ngan gon (ton ~1.0cm chieu cao)
+\setbeamertemplate{frametitle}{%
+    \vspace{0.18cm}%
+    \insertframetitle%
+    \par\vspace{0.05cm}%
+    {\color{navy}\rule{\textwidth}{1.0pt}}%
+    \vspace{0.04cm}%
+}
+
+% Footline gon (ton ~0.5cm chieu cao)
+\setbeamertemplate{footline}{%
+    \leavevmode%
+    \hbox{%
+        \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.0ex,dp=0.9ex,leftskip=0.7cm]{}%
+            \fontsize{6.5}{8}\selectfont\color{slate}Võ Viết Hoàng (23020817) -- SmartHome Edge AIoT SLM
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.0ex,dp=0.9ex,rightskip=0.7cm]{}%
+            \hfill\fontsize{6.5}{8}\selectfont\color{navy}\insertframenumber{} / \inserttotalframenumber
+        \end{beamercolorbox}%
+    }%
+}
+
+% Hop noi dung tcolorbox: chinh xac 100% be rong \linewidth, khong bao gio tran
+\newtcolorbox{card}[2]{
+    enhanced,
+    colback=#1,
+    colframe=bordergray,
+    boxrule=0.55pt,
+    arc=3pt,
+    left=6pt, right=6pt, top=5pt, bottom=5pt,
+    boxsep=0pt,
+    before skip=0pt, after skip=4pt,
+    fonttitle=\footnotesize\bfseries,
+    coltitle=navy,
+    colbacktitle=#1,
+    titlerule=0pt,
+    toptitle=4pt, bottomtitle=1pt,
+    title={#2},
+    fontupper=\scriptsize
+}
+
+% Hop KPI gon gang
+\newtcolorbox{kpibox}[1]{
+    enhanced,
+    colback=#1,
+    colframe=#1,
+    arc=3pt,
+    left=4pt, right=4pt, top=6pt, bottom=6pt,
+    boxsep=0pt,
+    halign=center,
+    colupper=white
+}
+
+% Dinh dang dinh danh/duong dan tu ngat dong
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+% Kieu nut TikZ
+\tikzset{
+    sblock/.style={
+        rectangle, rounded corners=3pt, draw=navy, thick,
+        fill=softbg, text width=2.9cm, align=center,
+        minimum height=1.0cm, inner sep=4pt, font=\scriptsize
+    },
+    sgate/.style={
+        rectangle, rounded corners=3pt, draw=orange, thick,
+        fill=softorange, text width=3.1cm, align=center,
+        minimum height=1.0cm, inner sep=4pt, font=\scriptsize
+    },
+    shw/.style={
+        rectangle, rounded corners=3pt, draw=teal, thick,
+        fill=softteal, text width=2.8cm, align=center,
+        minimum height=0.95cm, inner sep=4pt, font=\scriptsize
+    },
+    sarrow/.style={-{Stealth[length=2mm]}, thick, color=navy}
+}
+
+\setlength{\emergencystretch}{2.5em}
+\renewcommand{\arraystretch}{1.18}
+
+\begin{document}
+
+% ==============================================================================
+%                               SLIDE 1: BIA
+% ==============================================================================
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture, overlay]
+        \fill[navy] (current page.south west) rectangle (current page.north east);
+        \fill[teal] (current page.south west) rectangle ([xshift=0.35cm]current page.north west);
+        \fill[midblue, opacity=0.35] (current page.north east) circle (4.0cm);
+        \fill[teal, opacity=0.18] ([xshift=-2.3cm, yshift=0.4cm]current page.south east) circle (3.0cm);
+    \end{tikzpicture}
+
+    \vspace{0.85cm}
+    \hspace{0.55cm}\begin{minipage}{0.86\textwidth}
+        {\footnotesize\color{white!80}BÁO CÁO TỔNG KẾT ĐỒ ÁN -- KỸ THUẬT MÁY TÍNH (K68E-CE1)}\\[0.55cm]
+        {\LARGE\bfseries\color{white}
+            Nghiên cứu và tối ưu hóa mô hình ngôn ngữ nhỏ (SLM)\\[5pt]
+            cho hệ thống Edge AIoT suy luận ngữ cảnh đa phương thức\\[5pt]
+            dựa trên tín hiệu âm học trong SmartHome
+        }\\[0.6cm]
+        {\color{teal}\rule{4.0cm}{2pt}}\\[0.55cm]
+        {\normalsize\color{white!92}
+            Sinh viên thực hiện: Võ Viết Hoàng \quad|\quad MSSV: 23020817\\[4pt]
+            Người hướng dẫn: TS. Nguyễn Kiêm Hùng\\[4pt]
+            Ngày báo cáo: 30/12/2026
+        }
+    \end{minipage}
+\end{frame}
+}
+
+% ==============================================================================
+%                     SLIDE 2: DAT VAN DE & DONG LUC
+% ==============================================================================
+\begin{frame}{1. Đặt vấn đề và động lực nghiên cứu}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.485\textwidth}
+            \begin{card}{softbg}{Hạn chế của SmartHome truyền thống}
+                \begin{itemize}
+                    \item Phụ thuộc đám mây: rủi ro quyền riêng tư dữ liệu âm thanh và độ trễ truyền thông.
+                    \item Tập luật từ khóa cố định: chỉ hiểu nghĩa đen, bỏ qua ngữ điệu, âm sắc và bối cảnh phòng.
+                    \item Phát ngôn ngắn, mơ hồ dễ gây tác động nhầm lên thiết bị gia đình.
+                \end{itemize}
+            \end{card}
+            \vspace{0.2cm}
+            \begin{card}{softteal}{Giải pháp đề xuất}
+                Kết hợp mô hình ngôn ngữ nhỏ (\code{Qwen3-1.7B}) chạy ngoại tuyến trên thiết bị biên với đặc trưng âm học giọng nói tiếng Việt và cổng kiểm soát an toàn tất định \code{SafetyGate}.
+            \end{card}
+        \end{column}
+        \begin{column}{0.485\textwidth}
+            \begin{card}{softorange}{Ví dụ kịch bản mâu thuẫn hàm ý}
+                \textit{Bối cảnh:} 23:15, phòng làm việc, có người thân ở cạnh.\\[3pt]
+                \textit{Lời nói:} ``Ừ anh ổn mà, em ngủ trước đi đừng đợi.''\\[3pt]
+                \textit{Âm học:} giọng thấp, đều đều, năng lượng yếu, nói chậm, khàn/hụt hơi, có tiếng thở dài.\\[5pt]
+                $\rightarrow$ Chỉ đọc văn bản: dễ gán nhầm \code{binh_thuong}.\\[2pt]
+                $\rightarrow$ Kết hợp âm học: nhận diện \code{met_moi_kiet_suc} và khuyến nghị nghỉ ngơi.
+            \end{card}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==============================================================================
+%                       SLIDE 3: MUC TIEU & PHAM VI
+% ==============================================================================
+\begin{frame}{2. Mục tiêu và phạm vi đề tài}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.485\textwidth}
+            \begin{card}{softbg}{Thiết kế dữ liệu và tối ưu mô hình}
+                \begin{itemize}
+                    \item Xây dựng lược đồ v3 chuẩn hóa đa phương thức tiếng Việt.
+                    \item Sinh và làm sạch dữ liệu tổng hợp qua API, ngăn rò rỉ dữ liệu đánh giá.
+                    \item Tối ưu suy luận và tinh chỉnh QLoRA cho \code{Qwen3-1.7B} trên máy 8 GB RAM.
+                    \item Đánh giá định lượng vai trò âm học bằng thực nghiệm ablation.
+                \end{itemize}
+            \end{card}
+        \end{column}
+        \begin{column}{0.485\textwidth}
+            \begin{card}{softteal}{Tích hợp hệ thống Edge AIoT}
+                \begin{itemize}
+                    \item Chạy ngoại tuyến ASR (\code{faster-whisper}) và trích xuất âm học trên CPU.
+                    \item Backend Spring Boot điều phối Ollama, REST API và MQTT.
+                    \item Ứng dụng Expo (thin client) và phần cứng ESP32-S3 (GPIO 4--14).
+                    \item Kiến trúc SLM-first kèm lớp chốt chặn tất định \code{SafetyGate}.
+                \end{itemize}
+            \end{card}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.35cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.235\textwidth}
+            \begin{kpibox}{navy}
+                {\Large\bfseries 2.631}\\[2pt]{\scriptsize mẫu dữ liệu sạch}
+            \end{kpibox}
+        \end{column}
+        \begin{column}{0.235\textwidth}
+            \begin{kpibox}{teal}
+                {\Large\bfseries 100\%}\\[2pt]{\scriptsize hợp lệ JSON Schema}
+            \end{kpibox}
+        \end{column}
+        \begin{column}{0.235\textwidth}
+            \begin{kpibox}{midblue}
+                {\Large\bfseries 78,85\%}\\[2pt]{\scriptsize Macro-F1 (QLoRA)}
+            \end{kpibox}
+        \end{column}
+        \begin{column}{0.235\textwidth}
+            \begin{kpibox}{orange}
+                {\Large\bfseries 11 TB}\\[2pt]{\scriptsize vật lý ESP32-S3}
+            \end{kpibox}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==============================================================================
+%                   SLIDE 4: KIEN TRUC TONG THE HE THONG
+% ==============================================================================
+\begin{frame}{3. Kiến trúc tổng thể hệ thống Edge AIoT}
+    \begin{center}
+    \resizebox{0.99\textwidth}{!}{%
+    \begin{tikzpicture}[node distance=0.6cm and 0.8cm]
+        \node[sblock, fill=blue!7, text width=2.9cm] (expo)
+            {\textbf{Expo Mobile App}\\(Thin Client)\\Ghi âm / Preset / UI};
+
+        \node[sblock, right=1.3cm of expo, yshift=1.1cm, text width=4.3cm, fill=teal!6] (rest)
+            {\textbf{REST Controllers}\\\texttt{/infer}, \texttt{/transcribe}, \texttt{/mqtt}};
+        \node[sblock, below=0.75cm of rest, xshift=-2.1cm, text width=3.2cm] (whisper)
+            {\texttt{transcribe.py}\\Whisper small INT8};
+        \node[sblock, below=0.75cm of rest, xshift=2.1cm, text width=3.2cm] (ollama)
+            {Ollama cục bộ\\\texttt{qwen3-smarthome}};
+        \node[sgate, below=0.75cm of whisper, xshift=2.1cm, text width=7.0cm] (ctrl)
+            {\texttt{SuggestionActionPlanner} + \texttt{SafetyGate} + \texttt{MqttService}};
+
+        \node[shw, right=1.4cm of ctrl, yshift=0.9cm, text width=2.8cm] (broker)
+            {\textbf{MQTT Broker}\\\texttt{emqx:1883}};
+        \node[shw, right=0.8cm of broker, yshift=0.78cm, text width=3.0cm] (esp)
+            {\textbf{ESP32-S3}\\GPIO 4--14 (11 TB)};
+        \node[shw, right=0.8cm of broker, yshift=-0.78cm, text width=3.0cm] (sim)
+            {\textbf{MQTT Simulator}\\\texttt{mqtt\_sim\_device.py}};
+
+        \begin{scope}[on background layer]
+            \node[draw=midblue, dashed, rounded corners=5pt, fill=blue!2, inner sep=9pt,
+                  fit=(rest) (whisper) (ollama) (ctrl),
+                  label={[font=\scriptsize\bfseries, color=midblue, yshift=3pt]above:Edge Host (Laptop Acer Nitro 5, 8 GB RAM, Spring Boot 3.4.13)}] {};
+        \end{scope}
+
+        \draw[sarrow] (expo.east) -- ++(0.45,0) |- (rest.west);
+        \draw[sarrow] (rest.south) -- ++(0,-0.32) -| (whisper.north);
+        \draw[sarrow] (rest.south) -- ++(0,-0.32) -| (ollama.north);
+        \draw[sarrow] (whisper.south) -- (ctrl.north -| whisper.south);
+        \draw[sarrow] (ollama.south) -- (ctrl.north -| ollama.south);
+        \draw[sarrow] (ctrl.east) -- ++(0.55,0) |- (broker.west);
+        \draw[sarrow] (broker.east) -- ++(0.35,0) |- (esp.west);
+        \draw[sarrow] (broker.east) -- ++(0.35,0) |- (sim.west);
+    \end{tikzpicture}%
+    }
+    \end{center}
+    \vspace{0.18cm}
+    \begin{center}
+    \scriptsize\color{slate}
+        Chu trình xử lý: \code{IDLE} $\rightarrow$ \code{CAPTURING} $\rightarrow$ \code{TRANSCRIBING} $\rightarrow$ \code{INFERRING} $\rightarrow$ \code{GATING} $\rightarrow$ \code{DISPATCHING} (MQTT QoS 1, retained \code{/state}).
+    \end{center}
+\end{frame}
+
+% ==============================================================================
+%                   SLIDE 5: SCHEMA V3 & BO DU LIEU
+% ==============================================================================
+\begin{frame}{4. Thiết kế Schema v3 và phân bố bộ dữ liệu}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.51\textwidth}
+            {\footnotesize\bfseries\color{navy}Lược đồ chuẩn hóa \texttt{server/schemas.py}}\vspace{0.12cm}
+            \scriptsize
+            \begin{tabularx}{\linewidth}{@{}lX@{}}
+                \toprule
+                \textbf{Thành phần} & \textbf{Quy mô / Ràng buộc}\\
+                \midrule
+                Không gian phòng & 6 phòng chuẩn hóa\\
+                Nhóm hiện diện & 5 nhóm (trẻ nhỏ, người cao tuổi)\\
+                Âm thanh nền & 10 nhãn môi trường\\
+                Đặc trưng âm học & 7 trường (\code{object/null})\\
+                \code{user_state} & 10 lớp trạng thái\\
+                \code{context_label} & 12 nhãn ngữ cảnh\\
+                Ràng buộc logic & \code{EXCLUSIVE_GROUPS}\\
+                \bottomrule
+            \end{tabularx}
+            \vspace{0.2cm}
+            {\scriptsize
+            \begin{itemize}
+                \item 7 trường âm học: \code{pitch}, \code{pitch_variation}, \code{energy}, \code{speaking_rate}, \code{timbre}, \code{hesitation}, \code{non_verbal}.
+                \item Loại bỏ mẫu mâu thuẫn thiết bị (ví dụ: cửa vừa khóa vừa mở).
+            \end{itemize}}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            {\footnotesize\bfseries\color{navy}Phân bố 2.631 mẫu sạch}\vspace{0.08cm}
+            \begin{center}
+            \begin{tikzpicture}
+                \begin{axis}[
+                    ybar stacked,
+                    bar width=20pt,
+                    width=0.95\linewidth,
+                    height=4.3cm,
+                    ymin=0, ymax=2250,
+                    enlarge x limits=0.28,
+                    symbolic x coords={Train, Val, Test},
+                    xtick=data,
+                    tick label style={font=\scriptsize},
+                    legend style={
+                        at={(0.5,1.06)}, anchor=south,
+                        legend columns=3, font=\fontsize{6}{7}\selectfont,
+                        /tikz/every even column/.append style={column sep=4pt}
+                    },
+                    grid=major, grid style={dashed, gray!35}
+                ]
+                    \addplot[fill=navy!85] coordinates {(Train,892) (Val,157) (Test,142)};
+                    \addplot[fill=orange!88] coordinates {(Train,649) (Val,115) (Test,129)};
+                    \addplot[fill=teal!80] coordinates {(Train,401) (Val,69) (Test,77)};
+                    \legend{Đồng nhất, Mâu thuẫn, Thiếu DK}
+                \end{axis}
+            \end{tikzpicture}
+            \end{center}
+            \begin{center}
+                \scriptsize\color{slate}Train: 1.942 \quad|\quad Val: 341 \quad|\quad Test: 348
+            \end{center}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==============================================================================
+%                   SLIDE 6: PIPELINE SINH & LOC DU LIEU
+% ==============================================================================
+\begin{frame}{5. Pipeline sinh và làm sạch dữ liệu tổng hợp}
+    \begin{center}
+    \resizebox{0.98\textwidth}{!}{%
+    \begin{tikzpicture}[node distance=0.5cm and 0.55cm]
+        \node[sblock, text width=2.7cm] (m) {\textbf{Ma trận ngữ cảnh}\\\texttt{matrix.py}\\11 persona, 6 phòng};
+        \node[sblock, right=of m, text width=2.7cm, fill=teal!6] (g) {\textbf{Sinh đa luồng}\\\texttt{generate\_all.py}\\4 worker, batch 5};
+        \node[sgate, right=of g, text width=2.8cm] (v) {\textbf{Kiểm định}\\\texttt{Pydantic} +\\\texttt{ACOUSTIC\_LOCKS}};
+        \node[sblock, right=of v, text width=2.8cm, fill=blue!7] (c) {\textbf{Lọc trùng NFC}\\\texttt{clean\_and\_split.py}\\test $\rightarrow$ val $\rightarrow$ train};
+        \node[shw, right=of c, text width=2.4cm] (o) {\textbf{Dữ liệu sạch}\\2.631 mẫu\\JSONL};
+
+        \draw[sarrow] (m) -- (g);
+        \draw[sarrow] (g) -- (v);
+        \draw[sarrow] (v) -- (c);
+        \draw[sarrow] (c) -- (o);
+    \end{tikzpicture}%
+    }
+    \end{center}
+
+    \vspace{0.35cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.485\textwidth}
+            \begin{card}{softbg}{Kiểm soát chất lượng qua khóa âm học}
+                Phân tách rõ 3 lớp dễ chồng lấn lời nói bề mặt:
+                \begin{itemize}
+                    \item \code{met_moi_kiet_suc}: energy nhỏ/yếu, thở dài.
+                    \item \code{kho_chiu_moi_truong}: không mang dấu hiệu kiệt sức.
+                    \item \code{buc_boi_cang_thang}: timbre gắt/căng.
+                \end{itemize}
+            \end{card}
+        \end{column}
+        \begin{column}{0.485\textwidth}
+            \begin{card}{softteal}{Chống rò rỉ dữ liệu đánh giá}
+                \begin{itemize}
+                    \item Gọi Vilao API (\code{temperature = 0.95}), tự động sinh bù theo lớp thiếu.
+                    \item Tổng thô: 2.659 mẫu $\rightarrow$ loại 28 mẫu lỗi/trùng ở \code{train} $\rightarrow$ 2.631 mẫu sạch.
+                    \item Không trùng lặp câu nói giữa \code{train}, \code{val} và \code{test}.
+                \end{itemize}
+            \end{card}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==============================================================================
+%                   SLIDE 7: TRICH XUAT AM HOC & ASR
+% ==============================================================================
+\begin{frame}{6. Nhận dạng giọng nói và trích xuất âm học (\texttt{transcribe.py})}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.50\textwidth}
+            \begin{card}{softbg}{Xử lý tín hiệu sóng cục bộ}
+                \begin{itemize}
+                    \item Giải mã PyAV về mono 16 kHz; khung 1024 mẫu (64 ms), bước nhảy 320 mẫu (20 ms).
+                    \item Năng lượng khung theo dB:
+                    \[
+                        E_{\text{dB}}(m) = 20\log_{10}\!\left(\max\!\left(\text{RMS}_m,\, 10^{-6}\right)\right)
+                    \]
+                    Lọc im lặng khi phân vị thứ 95 dưới $-42$ dB.
+                    \item Ước lượng $F_0 \in [75, 320]$ Hz bằng tự tương quan bù cửa sổ Hanning:
+                    \[
+                        \tilde{R}_{xx}(k) = \frac{R_{xx}(k)}{R_{ww}(k)/R_{ww}(0)}
+                    \]
+                \end{itemize}
+            \end{card}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \begin{card}{softteal}{ASR tiếng Việt và chỉ số nói}
+                \begin{itemize}
+                    \item Mô hình: \code{faster-whisper} (\code{small}, INT8 CPU) kèm \code{vad_filter=True}.
+                    \item Sử dụng \code{SMARTHOME_PROMPT} tăng độ chính xác từ vựng phòng và thiết bị.
+                    \item Tốc độ nói: $\text{sps} = N_{\text{từ}} / T_{\text{voiced}}$\\
+                    (chậm $< 2{,}8$; nhanh $> 5{,}6$ âm tiết/giây).
+                    \item Tỷ lệ ngắt nghỉ \code{pause_ratio}\\
+                    (vừa $> 0{,}20$; nhiều $> 0{,}38$).
+                \end{itemize}
+            \end{card}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==============================================================================
+%                   SLIDE 8: TOI UU SUY LUAN & QLORA
+% ==============================================================================
+\begin{frame}{7. Chiến lược tối ưu suy luận và tinh chỉnh QLoRA}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.50\textwidth}
+            \begin{card}{softteal}{Lộ trình tối ưu tăng tiến (6 cấu hình)}
+                \begin{enumerate}
+                    \item Cấu hình 0 (Baseline): Zero-shot thô, bật \code{thinking} của \code{Qwen3-1.7B}.
+                    \item Cấu hình 1: Tắt \code{thinking}, ràng buộc JSON Schema.
+                    \item Cấu hình 2: Nén JSON đầu vào để giảm token prompt.
+                    \item Cấu hình 3: Few-shot 3 ví dụ chuẩn v3.
+                    \item Cấu hình 4 (Ablation): QLoRA nhưng gán \code{vocal_acoustics = null}.
+                    \item Cấu hình 5 (QLoRA): Tinh chỉnh đầy đủ, xuất GGUF \code{Q8_0}.
+                \end{enumerate}
+            \end{card}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \begin{card}{softbg}{Cấu hình huấn luyện QLoRA (Colab T4)}
+                \begin{itemize}
+                    \item Mô hình nền: \code{Qwen3-1.7B-unsloth-bnb-4bit}.
+                    \item LoRA: \code{r = 16}, \code{alpha = 32}, \code{dropout = 0.05} trên 7 lớp chiếu (\code{q/k/v/o/gate/up/down}).
+                    \item \code{epochs = 3}, batch hiệu dụng 16 (\code{4 x 4}), \code{lr = 2e-4}, \code{cosine}, \code{adamw_8bit}.
+                    \item Chỉ tính loss trên JSON trả lời (prompt gán $-100$).
+                    \item Đóng gói Ollama: \code{qwen3-smarthome} (GGUF \code{Q8_0}).
+                \end{itemize}
+            \end{card}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==============================================================================
+%                   SLIDE 9: BANG KET QUA 6 CAU HINH
+% ==============================================================================
+\begin{frame}{8. Kết quả thực nghiệm trên tập kiểm thử (348 mẫu)}
+    \begin{center}
+    \resizebox{0.99\textwidth}{!}{%
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{lcccccccc}
+        \toprule
+        \textbf{Cấu hình} & \textbf{Schema (\%)} & \textbf{Acc (\%)} & \textbf{Macro-F1 (\%)} & \textbf{F1 Mâu thuẫn} & \textbf{Ctx Acc (\%)} & \textbf{Mean (ms)} & \textbf{P95 (ms)} & \textbf{VRAM (MB)}\\
+        \midrule
+        0. Baseline (Thinking ON) & 67,24 & 10,63 & 7,52 & 9,14 & 12,64 & 15.541,27 & 24.166,69 & 1.711\\
+        1. Tắt Thinking + Schema & 100,00 & 11,78 & 6,35 & 5,71 & 13,79 & 7.010,44 & 11.414,05 & 1.711\\
+        2. Nén Input JSON & 100,00 & 16,67 & 8,53 & 6,98 & 15,52 & 7.322,67 & 12.144,84 & 1.711\\
+        3. Few-shot + Schema & 100,00 & 35,34 & 21,90 & 14,03 & 22,41 & 4.276,88 & 4.636,84 & 1.711\\
+        4. Ablation (bỏ âm học) & 100,00 & 64,66 & 66,21 & 42,85 & 66,67 & 4.540,14 & 5.038,18 & 2.315\\
+        \rowcolor{softteal}
+        5. Fine-tune QLoRA & 100,00 & 78,16 & 78,85 & 63,32 & 70,69 & 4.927,61 & 5.464,89 & 2.315\\
+        \bottomrule
+    \end{tabular}%
+    }
+    \end{center}
+
+    \vspace{0.3cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.315\textwidth}
+            \begin{card}{softbg}{Định dạng \& độ trễ}
+                Schema OK tăng từ 67,24\% lên 100\%; độ trễ trung bình giảm 3,15 lần ở QLoRA (15,54 s $\rightarrow$ 4,93 s).
+            \end{card}
+        \end{column}
+        \begin{column}{0.315\textwidth}
+            \begin{card}{softteal}{Hiệu quả QLoRA}
+                So với Few-shot: Acc tăng 42,82 điểm \%, Macro-F1 tăng 56,95 điểm \%, Valence Acc đạt 85,06\%.
+            \end{card}
+        \end{column}
+        \begin{column}{0.315\textwidth}
+            \begin{card}{softorange}{Tài nguyên biên}
+                Tiêu thụ 2.315 MB VRAM, 7.394,1 MB RAM hệ thống, tốc độ 65,61 token/giây trên máy 8 GB RAM.
+            \end{card}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==============================================================================
+%                   SLIDE 10: BIEU DO & ABLATION AM HOC
+% ==============================================================================
+\begin{frame}{9. Biểu đồ so sánh và vai trò của đặc trưng âm học}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.535\textwidth}
+            \begin{tikzpicture}
+            \begin{axis}[
+                ybar, bar width=5pt,
+                width=0.98\linewidth, height=4.6cm,
+                ymin=0, ymax=96,
+                enlarge x limits=0.12,
+                ylabel={(\%)},
+                symbolic x coords={Base,NoThink,Compact,FewShot,Ablation,QLoRA},
+                xtick=data,
+                xticklabel style={font=\fontsize{6.2}{7}\selectfont},
+                yticklabel style={font=\scriptsize},
+                label style={font=\scriptsize},
+                legend style={
+                    at={(0.5,1.06)}, anchor=south,
+                    legend columns=3, font=\fontsize{6}{7}\selectfont,
+                    /tikz/every even column/.append style={column sep=4pt}
+                },
+                grid=major, grid style={dashed, gray!35}
+            ]
+                \addplot[fill=navy!88] coordinates {
+                    (Base,10.63)(NoThink,11.78)(Compact,16.67)(FewShot,35.34)(Ablation,64.66)(QLoRA,78.16)
+                };
+                \addplot[fill=teal!85] coordinates {
+                    (Base,7.52)(NoThink,6.35)(Compact,8.53)(FewShot,21.90)(Ablation,66.21)(QLoRA,78.85)
+                };
+                \addplot[fill=orange!90] coordinates {
+                    (Base,9.14)(NoThink,5.71)(Compact,6.98)(FewShot,14.03)(Ablation,42.85)(QLoRA,63.32)
+                };
+                \legend{Accuracy, Macro-F1, F1 Mâu thuẫn}
+            \end{axis}
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \begin{card}{softorange}{Sụt giảm khi bỏ \code{vocal_acoustics}}
+                \resizebox{\linewidth}{!}{%
+                \begin{tabular}{@{}lr@{}}
+                    \toprule
+                    \textbf{Nhóm / Chỉ số} & \textbf{QLoRA $\rightarrow$ Abl. (chênh)}\\
+                    \midrule
+                    Đồng nhất (Acc) & 87,32 $\rightarrow$ 80,28\% ($-7{,}04$)\\
+                    Thiếu DK (Acc) & 74,03 $\rightarrow$ 68,83\% ($-5{,}20$)\\
+                    Mâu thuẫn (Acc) & 70,54 $\rightarrow$ 44,96\% ($-25{,}58$)\\
+                    Mâu thuẫn (F1) & 63,32 $\rightarrow$ 42,85\% ($-20{,}47$)\\
+                    Valence Acc & 85,06 $\rightarrow$ 64,37\% ($-20{,}69$)\\
+                    \bottomrule
+                \end{tabular}%
+                }
+            \end{card}
+            \vspace{0.18cm}
+            \begin{card}{softbg}{Nhận xét}
+                Đặc trưng âm học đóng vai trò quyết định khi lời nói bề mặt mang tính trấn an hoặc trung tính nhưng cảm xúc thật trái ngược.
+            \end{card}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==============================================================================
+%                   SLIDE 11: PHAN TICH 10 LOP USER_STATE
+% ==============================================================================
+\begin{frame}{10. Kết quả phân loại theo 10 lớp \texttt{user\_state}}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.64\textwidth}
+            \begin{tikzpicture}
+            \begin{axis}[
+                xbar, bar width=3.4pt,
+                width=0.98\linewidth, height=4.95cm,
+                xmin=0, xmax=108,
+                xlabel={F1-score (\%)},
+                symbolic y coords={c1,c2,c3,c4,c5,c6,c7,c8,c9,c10},
+                ytick={c1,c2,c3,c4,c5,c6,c7,c8,c9,c10},
+                yticklabels={
+                    \texttt{binh\_thuong},
+                    \texttt{lo\_au\_bat\_an},
+                    \texttt{thoai\_mai\_vui\_ve},
+                    \texttt{met\_moi\_kiet\_suc},
+                    \texttt{doi\_khat\_nhu\_cau\_co\_ban},
+                    \texttt{buon\_ngu\_nham\_mat},
+                    \texttt{khan\_cap\_nguy\_hiem},
+                    \texttt{kho\_chiu\_moi\_truong},
+                    \texttt{buc\_boi\_cang\_thang},
+                    \texttt{thieu\_thong\_tin}
+                },
+                yticklabel style={font=\fontsize{5.4}{6.2}\selectfont},
+                xticklabel style={font=\scriptsize},
+                label style={font=\scriptsize},
+                legend style={
+                    at={(0.5,1.05)}, anchor=south,
+                    legend columns=2, font=\fontsize{6.2}{7}\selectfont
+                },
+                grid=major, grid style={dashed, gray!35}
+            ]
+                \addplot[fill=teal!80] coordinates {
+                    (48.18,c1)(60.71,c2)(41.18,c3)(77.14,c4)(64.15,c5)
+                    (54.55,c6)(84.21,c7)(77.19,c8)(80.65,c9)(74.19,c10)
+                };
+                \addplot[fill=navy!88] coordinates {
+                    (56.00,c1)(69.70,c2)(74.36,c3)(74.73,c4)(75.00,c5)
+                    (80.00,c6)(84.62,c7)(85.25,c8)(92.75,c9)(96.15,c10)
+                };
+                \legend{Ablation (bỏ âm học), Fine-tune QLoRA}
+            \end{axis}
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.335\textwidth}
+            \begin{card}{softteal}{Nhóm đạt F1 cao nhất}
+                \begin{itemize}
+                    \item \code{thieu_thong_tin}: 96,15\% (recall 100\%).
+                    \item \code{buc_boi_cang_thang}: 92,75\%.
+                    \item \code{kho_chiu_moi_truong}: 85,25\%.
+                \end{itemize}
+            \end{card}
+            \vspace{0.18cm}
+            \begin{card}{softorange}{Tác động nổi bật của âm học}
+                \begin{itemize}
+                    \item \code{thoai_mai_vui_ve}: +33,18 điểm \% F1.
+                    \item \code{buon_ngu_nham_mat}: +25,45 điểm \% F1.
+                    \item \code{binh_thuong}: 56,00\% (dễ nhầm sang \code{met_moi_kiet_suc}).
+                \end{itemize}
+            \end{card}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==============================================================================
+%                SLIDE 12: KIEN TRUC SLM-FIRST & SAFETYGATE
+% ==============================================================================
+\begin{frame}{11. Kiến trúc SLM-first và cơ chế an toàn \texttt{SafetyGate}}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.485\textwidth}
+            \begin{card}{softbg}{Cầu nối \code{SuggestionActionPlanner}}
+                \begin{itemize}
+                    \item Chuyển gợi ý tiếng Việt từ mô hình 5 trường thành tập delta \texttt{\{room, device, state\}}.
+                    \item Chuẩn hóa bỏ dấu, đối chiếu đúng allowlist phòng/thiết bị.
+                    \item Mục tiêu làm mát phụ thuộc \code{device_states}; ưu tiên phương án khả thi đầu tiên khi có ``hoặc''.
+                \end{itemize}
+            \end{card}
+            \vspace{0.18cm}
+            \begin{card}{softteal}{Kiểm thử đơn vị JUnit (23 trường hợp)}
+                \begin{itemize}
+                    \item 14 test: \code{SlmInferenceServiceGuardrailTest}.
+                    \item 9 test: \code{SuggestionActionPlannerTest}.
+                    \item Bao phủ: allowlist, khử trùng, no-op, phủ định và an toàn trẻ nhỏ/người cao tuổi.
+                \end{itemize}
+            \end{card}
+        \end{column}
+        \begin{column}{0.485\textwidth}
+            \begin{card}{softorange}{Chốt chặn tất định \code{SafetyGate}}
+                Nguyên tắc: không tự sinh hành động mới từ lời nói; chỉ lọc, khử trùng hoặc hạ cấp đề xuất của SLM:
+                \begin{itemize}
+                    \item Loại bỏ lệnh ngoài ma trận thiết bị hoặc no-op.
+                    \item Người cao tuổi ở một mình: hạ đèn phòng ngủ \code{off} $\rightarrow$ \code{night}.
+                    \item Trẻ nhỏ ở một mình: chặn mở khóa cửa và chặn bật \code{stove}, \code{heater}.
+                    \item Chặn mở khóa cửa khi phát ngôn không thể hiện ý định mở cửa rõ ràng.
+                \end{itemize}
+            \end{card}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==============================================================================
+%                   SLIDE 13: ESP32-S3 & LIVE PROBE
+% ==============================================================================
+\begin{frame}{12. Triển khai phần cứng ESP32-S3 và Live Probe}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.43\textwidth}
+            {\footnotesize\bfseries\color{navy}Ánh xạ GPIO 4--14 (11 thiết bị)}\vspace{0.1cm}
+            \resizebox{\linewidth}{!}{%
+            \begin{tabular}{@{}llc@{}}
+                \toprule
+                \textbf{Phòng / Thiết bị} & \textbf{Chế độ} & \textbf{GPIO}\\
+                \midrule
+                \code{phong_khach/light, ac} & mode / on-off & 4, 5\\
+                \code{phong_ve_sinh/light, vent} & on-off & 6, 7\\
+                \code{phong_ve_sinh/heater} & relay cách ly & 8\\
+                \code{phong_bep/light, hood} & on-off & 9, 10\\
+                \code{phong_ngu/light, ac} & mode / on-off & 11, 12\\
+                \code{phong_lam_viec/light} & on-off & 13\\
+                \code{cua_nha/door} & locked/open & 14\\
+                \bottomrule
+            \end{tabular}%
+            }
+            \vspace{0.18cm}
+            \begin{card}{softbg}{Thông tin kết nối}
+                Thiết bị còn lại chạy qua \code{mqtt_sim_device.py}.\\
+                Broker: \code{broker.emqx.io:1883}\\
+                Prefix: \code{smarthome/gnaoh05}
+            \end{card}
+        \end{column}
+        \begin{column}{0.54\textwidth}
+            {\footnotesize\bfseries\color{navy}Live Probe trên \texttt{qwen3-smarthome:latest}}\vspace{0.1cm}
+            \resizebox{\linewidth}{!}{%
+            \begin{tabular}{@{}lll@{}}
+                \toprule
+                \textbf{Kịch bản} & \textbf{\code{user_state}} & \textbf{\code{final_actions}}\\
+                \midrule
+                Nóng quá / AC tắt & \code{binh_thuong} & \code{ac -> on}\\
+                Nóng quá / AC bật & \code{kho_chiu_moi_truong} & \code{fan -> on, curtain -> off}\\
+                Mai 6h họp sớm & \code{binh_thuong} & \code{light -> night}\\
+                Tôi ổn (trung tính) & \code{thieu_thong_tin} & \code{[]} (giữ nguyên)\\
+                Tôi ổn (yếu, thở dài) & \code{buon_ngu_nham_mat} & \code{[]} (nhắc nghỉ)\\
+                Đừng tắt đèn khách & \code{binh_thuong} & \code{[]} (chặn phủ định)\\
+                Tắt đèn phòng ngủ & \code{binh_thuong} & \code{light -> off}\\
+                Cháy deadline (ẩn dụ) & \code{khan_cap_nguy_hiem} & \code{[]} (hạn chế*)\\
+                \bottomrule
+            \end{tabular}%
+            }
+            \vspace{0.16cm}
+            {\fontsize{6.2}{7.5}\selectfont\color{slate}
+                *Ghi nhận trung thực hạn chế nhận nhầm ẩn dụ thành sự cố; không thêm quy tắc ngoại lệ cục bộ cho cụm từ này.
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==============================================================================
+%                   SLIDE 14: KET LUAN & HUONG PHAT TRIEN
+% ==============================================================================
+\begin{frame}{13. Kết luận, hạn chế và hướng phát triển}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.485\textwidth}
+            \begin{card}{softteal}{Kết quả chính đạt được}
+                \begin{itemize}
+                    \item Bộ dữ liệu tiếng Việt tổng hợp sạch: 2.631 mẫu, không rò rỉ dữ liệu.
+                    \item Hợp lệ JSON Schema 100\%, độ trễ suy luận giảm 3,15 lần.
+                    \item QLoRA đạt Acc 78,16\%, Macro-F1 78,85\%, Valence Acc 85,06\%.
+                    \item Chứng minh bằng ablation vai trò quyết định của âm học (+20,47 điểm \% F1 mâu thuẫn).
+                    \item Tích hợp hoàn chỉnh Edge AIoT với ESP32-S3 theo kiến trúc SLM-first.
+                \end{itemize}
+            \end{card}
+        \end{column}
+        \begin{column}{0.485\textwidth}
+            \begin{card}{softorange}{Hạn chế và hướng phát triển}
+                \begin{itemize}
+                    \item Thu thập bản ghi âm thực tế đa vùng miền, bổ sung dữ liệu ẩn dụ/thành ngữ.
+                    \item Huấn luyện mô hình sinh trực tiếp mảng \code{actions} thay thế cầu nối trung gian.
+                    \item Tích hợp phân loại âm thanh môi trường tự động.
+                    \item Khảo sát lượng tử hóa \code{q4_k_m} để triển khai trên Raspberry Pi.
+                \end{itemize}
+            \end{card}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.5cm}
+    \begin{center}
+        {\Large\bfseries\color{navy}Cảm ơn thầy và các bạn đã lắng nghe!}\\[3pt]
+        {\footnotesize\color{slate}Kính mời thảo luận và đặt câu hỏi (Q\&A)}
+    \end{center}
+\end{frame}
+
+\end{document}
